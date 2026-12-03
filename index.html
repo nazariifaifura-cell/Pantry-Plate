@@ -404,7 +404,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin: 10px 0 14px;
+      margin: 8px 0;
     }
 
     .day-pill {
@@ -447,6 +447,83 @@
       background: var(--green-soft);
       border-color: var(--green);
       color: var(--green);
+    }
+
+    .chip.custom-avoid {
+      background: var(--danger-bg);
+      border-color: #F3BDBD;
+      color: var(--danger-ink);
+    }
+
+    .inline-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .inline-add-row .input {
+      flex: 1;
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+
+    .med-card-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .med-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .med-pill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .med-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .med-tag.avoid {
+      background: var(--warn-bg);
+      border-color: #EED492;
+      color: var(--warn-ink);
+    }
+
+    .interaction-hint-box {
+      background: var(--green-soft);
+      border: 1px solid #C8DDD0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--green-dark);
+      line-height: 1.4;
+    }
+
+    .disclaimer-note {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      line-height: 1.4;
     }
 
     .mode-switch {
@@ -710,21 +787,19 @@
       display: none;
     }
 
-    .med-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .med-row:last-child { border-bottom: none; }
-
     .link-btn {
       background: none;
       border: none;
       color: var(--danger-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn-edit {
+      background: none;
+      border: none;
+      color: var(--green);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -844,28 +919,53 @@
     <!-- 3. RULES & SAFETY -->
     <section id="screen-rules" class="screen">
       <h1 class="screen-title">Rules &amp; safety</h1>
-      <p class="screen-sub">Medication schedules, food allergies &amp; preferences</p>
+      <p class="screen-sub">Per-medication schedules, food interactions &amp; household allergies</p>
 
+      <!-- MEDICATIONS CARD -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3 style="font-size:15px;">💊 Meds &amp; allergies</h3>
-          <span style="font-size:11px;color:var(--muted);">Tap active days</span>
+          <div>
+            <h3 style="font-size:15px;">💊 Medications &amp; timing</h3>
+            <p style="font-size:11px;color:var(--muted);margin-top:2px;">Each med has its own days &amp; meal slot</p>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="openMedModal()">+ Add med</button>
         </div>
 
-        <div class="days-row" id="medDaysRow"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <span style="font-size:11px;font-weight:700;color:var(--muted);">YOUR MEDICATIONS</span>
-          <button class="btn btn-soft btn-sm" onclick="openAddMed()">+ Add medication</button>
-        </div>
         <div id="medList" style="margin-top:6px;"></div>
+
+        <div class="disclaimer-note">
+          ℹ️ Meal filters follow the schedules and food rules you set here. Always verify medication-food interactions with a pharmacist or doctor.
+        </div>
+      </div>
+
+      <!-- ALLERGIES & CUSTOM AVOIDED INGREDIENTS CARD -->
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:4px;">🚫 Allergies &amp; avoided ingredients</h3>
+        <p style="font-size:11px;color:var(--muted);">Blocked across all days and meals</p>
+
+        <div style="margin-top:10px;">
+          <span style="font-size:11px;font-weight:700;color:var(--muted);">COMMON ALLERGIES</span>
+          <div class="chip-wrap" id="allergyChips"></div>
+        </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
 
-        <span style="font-size:11px;font-weight:700;color:var(--muted);">ALLERGIES &amp; SENSITIVITIES</span>
-        <div class="chip-wrap" id="allergyChips"></div>
+        <div>
+          <span style="font-size:11px;font-weight:700;color:var(--muted);">CUSTOM ALLERGIES OR HOUSEHOLD AVOID LIST</span>
+          <div class="inline-add-row">
+            <input
+              id="customAllergyInput"
+              class="input"
+              placeholder="e.g. Soy sauce, Caraway, Spicy chili, Millet"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}"
+            />
+            <button type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()">Add</button>
+          </div>
+          <div class="chip-wrap" id="customAllergyChips"></div>
+        </div>
       </div>
 
+      <!-- MEAL PREFERENCES CARD -->
       <div class="card">
         <h3 style="font-size:15px;margin-bottom:8px;">🍽️ Meal preferences</h3>
         <div id="prefGroups" class="stack-gap"></div>
@@ -989,6 +1089,7 @@
         </div>
       </div>
       <canvas id="ocrCanvas" style="display:none;"></canvas>
+      <canvas id="ocrCanvasAlt" style="display:none;"></canvas>
 
       <!-- STEP 1 CONTROLS -->
       <div id="step1BarcodeControls" class="stack-gap">
@@ -1017,7 +1118,7 @@
         </div>
       </div>
 
-      <!-- STEP 2 CONTROLS: BEST BEFORE DATE (IN-APP HD CAPTURE + OCR OR MANUAL) -->
+      <!-- STEP 2 CONTROLS: BEST BEFORE DATE (IN-APP HD CAPTURE + MULTI-PASS OCR OR MANUAL) -->
       <div id="step2BBDControls" class="bbd-step-card stack-gap" style="display:none;">
         <div>
           <span class="step-pill">STEP 2 OF 2 • BEST BEFORE DATE</span>
@@ -1032,12 +1133,16 @@
         <img id="ocrCropPreview" class="ocr-preview-strip" alt="Captured date crop" />
 
         <p id="ocrStatusText" style="font-size:12px;color:var(--green-dark);font-weight:600;"></p>
+        <p id="ocrRawDebug" style="font-size:11px;color:var(--muted);word-break:break-word;"></p>
 
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
             OR PICK / ADJUST BEST BEFORE DATE MANUALLY
           </label>
           <input id="scannedBbdInput" type="date" class="input" />
+          <p style="font-size:11px;color:var(--muted);margin-top:4px;">
+            Foil, curved pouches, and embossed dates often need manual pick or quick presets.
+          </p>
         </div>
 
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1099,21 +1204,61 @@
     </div>
   </div>
 
-  <!-- ADD MED MODAL -->
+  <!-- ADD / EDIT MEDICATION MODAL -->
   <div id="medModal" class="modal-backdrop">
     <div class="modal-card stack-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="font-size:16px;">Add Medication Rule</h3>
-        <button class="link-btn" onclick="closeAddMed()">Close</button>
+        <h3 id="medModalTitle" style="font-size:16px;">Add Medication Rule</h3>
+        <button class="link-btn" onclick="closeMedModal()">Close</button>
       </div>
-      <input id="newMedName" class="input" placeholder="Medication name (e.g. Morning med)" />
-      <input id="newMedSchedule" class="input" placeholder="Schedule (e.g. Daily morning)" />
-      <select id="newMedAvoid">
-        <option value="none">No food restriction</option>
-        <option value="dairy">Avoid dairy</option>
-        <option value="grapefruit">Avoid grapefruit</option>
-      </select>
-      <button class="btn btn-primary" onclick="saveMedRule()">Save Medication</button>
+
+      <div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
+          MEDICATION NAME OR LABEL
+        </label>
+        <input id="newMedName" class="input" placeholder="e.g. Morning antibiotic, Thyroid pill, Statin" />
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="font-size:11px;font-weight:700;color:var(--muted);">ACTIVE DAYS</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('daily')">Daily</button>
+            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('weekdays')">Weekdays</button>
+          </div>
+        </div>
+        <div class="days-row" id="modalMedDaysRow"></div>
+      </div>
+
+      <div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
+          MEAL SLOT TIMING
+        </label>
+        <select id="newMedSlot">
+          <option value="Breakfast">🌅 Breakfast (Morning dose)</option>
+          <option value="Lunch">☀️ Lunch (Midday dose)</option>
+          <option value="Dinner">🌙 Dinner (Evening dose)</option>
+          <option value="All Day">🕒 All Day (Applies to all meals)</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
+          FOOD-DRUG INTERACTION RULE
+        </label>
+        <select id="newMedAvoid" onchange="updateMedInteractionHint()">
+          <option value="dairy">Avoid dairy &amp; high-calcium foods</option>
+          <option value="grapefruit">Avoid grapefruit &amp; Seville orange</option>
+          <option value="vitamin_k">Avoid high-Vitamin K leafy greens</option>
+          <option value="tyramine">Avoid aged / fermented tyramine foods</option>
+          <option value="caffeine">Avoid high-caffeine / acidic drinks</option>
+          <option value="none">No food restriction (reminder only)</option>
+        </select>
+      </div>
+
+      <div id="medInteractionHint" class="interaction-hint-box"></div>
+
+      <button class="btn btn-primary" onclick="saveMedRule()">Save Medication Rule</button>
     </div>
   </div>
 
@@ -1124,6 +1269,33 @@
       Breakfast: ['Balanced', 'Quick', 'High protein'],
       Lunch: ['Balanced', 'Quick & savory', 'Light'],
       Dinner: ['Balanced', 'Quick', 'High protein']
+    };
+
+    const MED_INTERACTIONS = {
+      dairy: {
+        shortLabel: 'Avoid dairy / calcium',
+        hint: 'Calcium in milk, yogurt, and cheese can bind certain antibiotics or thyroid medications and reduce absorption around dose time.'
+      },
+      grapefruit: {
+        shortLabel: 'Avoid grapefruit / citrus',
+        hint: 'Grapefruit blocks digestive enzymes (CYP3A4), which can raise blood levels of several cholesterol and blood-pressure medications.'
+      },
+      vitamin_k: {
+        shortLabel: 'Avoid high-Vitamin K greens',
+        hint: 'Sudden spikes in Vitamin K (spinach, kale, broccoli) can interfere with blood-thinning medications.'
+      },
+      tyramine: {
+        shortLabel: 'Avoid aged / fermented foods',
+        hint: 'Tyramine in aged cheeses, cured meats, and soy sauce can cause blood-pressure spikes with certain medications.'
+      },
+      caffeine: {
+        shortLabel: 'Avoid caffeine / acidic drinks',
+        hint: 'Coffee, tea, and acidic juices can speed up or reduce absorption of certain medications when taken together.'
+      },
+      none: {
+        shortLabel: 'No food restriction',
+        hint: 'Tracked on your schedule without blocking any ingredients from your meal plan.'
+      }
     };
 
     const AUTO_COLLAPSE_THRESHOLD = 12;
@@ -1187,7 +1359,7 @@
         ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'],
         extraNeeded: [],
         allergens: [],
-        avoids: [],
+        avoids: ['vitamin_k'],
         steps: [
           'Cook brown rice until fluffy.',
           'Season chicken breast with salt, garlic, and herbs; sear until golden and cooked through.',
@@ -1218,7 +1390,7 @@
         ingredients: ['Eggs', 'Spinach'],
         extraNeeded: ['Whole-grain toast'],
         allergens: ['Eggs'],
-        avoids: [],
+        avoids: ['vitamin_k'],
         steps: [
           'Wilt spinach in a lightly oiled skillet over medium heat.',
           'Pour in beaten eggs and stir gently until softly set.'
@@ -1227,7 +1399,7 @@
     ];
 
     const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV3';
-    const APP_STATE_KEY = 'pantryPlateAppStateV2';
+    const APP_STATE_KEY = 'pantryPlateAppStateV3';
     const SESSION_NAV_KEY = 'pantryPlateSessionNavV1';
 
     function loadBarcodeCache() {
@@ -1306,11 +1478,19 @@
       pantry: DEFAULT_PANTRY,
       collapsedSections: {},
       manualCollapseOverride: false,
-      medDays: ['Mon', 'Wed', 'Fri'],
       meds: [
-        { id: 'm1', name: 'Morning med', schedule: 'Mon, Wed, Fri • Morning', avoid: 'dairy' }
+        {
+          id: 'm1',
+          name: 'Morning med',
+          days: ['Mon', 'Wed', 'Fri'],
+          slot: 'Breakfast',
+          avoid: 'dairy'
+        }
       ],
+      editingMedId: null,
+      modalMedDays: ['Mon', 'Wed', 'Fri'],
       allergies: ['Peanuts'],
+      customAllergies: [],
       prefs: {
         Breakfast: 'Balanced',
         Lunch: 'Quick & savory',
@@ -1340,6 +1520,16 @@
       });
     }
 
+    function normalizeMedRecord(m) {
+      return {
+        id: m.id || String(Date.now() + Math.random()),
+        name: m.name || 'Medication',
+        days: Array.isArray(m.days) && m.days.length ? m.days : [...DAYS],
+        slot: m.slot || 'Breakfast',
+        avoid: m.avoid || 'none'
+      };
+    }
+
     function persistAppState() {
       try {
         localStorage.setItem(APP_STATE_KEY, JSON.stringify({
@@ -1347,9 +1537,9 @@
           pantry: state.pantry,
           collapsedSections: state.collapsedSections,
           manualCollapseOverride: state.manualCollapseOverride,
-          medDays: state.medDays,
           meds: state.meds,
           allergies: state.allergies,
+          customAllergies: state.customAllergies,
           prefs: state.prefs,
           generationMode: state.generationMode,
           cookedMeals: state.cookedMeals,
@@ -1368,9 +1558,9 @@
         if (Array.isArray(saved.pantry) && saved.pantry.length) state.pantry = saved.pantry;
         if (saved.collapsedSections) state.collapsedSections = saved.collapsedSections;
         if (typeof saved.manualCollapseOverride === 'boolean') state.manualCollapseOverride = saved.manualCollapseOverride;
-        if (Array.isArray(saved.medDays)) state.medDays = saved.medDays;
-        if (Array.isArray(saved.meds)) state.meds = saved.meds;
+        if (Array.isArray(saved.meds)) state.meds = saved.meds.map(normalizeMedRecord);
         if (Array.isArray(saved.allergies)) state.allergies = saved.allergies;
+        if (Array.isArray(saved.customAllergies)) state.customAllergies = saved.customAllergies;
         if (saved.prefs) state.prefs = saved.prefs;
         if (saved.generationMode) state.generationMode = saved.generationMode;
         if (saved.cookedMeals) state.cookedMeals = saved.cookedMeals;
@@ -1643,6 +1833,7 @@
       document.getElementById('step2BBDControls').style.display = 'none';
       document.getElementById('bbdAimOverlay').classList.remove('active');
       document.getElementById('ocrCropPreview').style.display = 'none';
+      document.getElementById('ocrRawDebug').textContent = '';
       document.getElementById('unknownBarcodeBox').style.display = 'none';
       document.getElementById('scannerModal').classList.add('open');
 
@@ -1723,6 +1914,7 @@
       document.getElementById('pendingProductBanner').textContent = `${state.pendingScannedItem.icon} ${name}`;
       document.getElementById('pendingProductSub').textContent = `${normalizedCat} • ${state.pendingScannedItem.qty}`;
       document.getElementById('ocrStatusText').textContent = '';
+      document.getElementById('ocrRawDebug').textContent = '';
       document.getElementById('scannedBbdInput').value = '';
     }
 
@@ -1793,15 +1985,12 @@
 
       const monthPattern = '(?:JAN|JA|FEB|FEV|FE|MAR|MR|APR|AL|AVR|MAY|MA|MAI|JUN|JN|JUIN|JUL|JL|JUIL|AUG|AU|AOU|SEP|SEPT|SE|OCT|OC|NOV|NO|DEC|DE)';
 
-      // 1) YYYY-MM-DD or YYYY/MM/DD or YYYY.MM.DD or YYYY MM DD
       let m = cleaned.match(/\b(202\d|203\d)[\/\-\.\s]+(0[1-9]|1[0-2])[\/\-\.\s]+(0[1-9]|[12]\d|3[01])\b/);
       if (m) return `${m[1]}-${m[2]}-${m[3]}`;
 
-      // 2) Compact 8-digit YYYYMMDD (e.g. 20261215)
       m = cleaned.match(/\b(202\d|203\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/);
       if (m) return `${m[1]}-${m[2]}-${m[3]}`;
 
-      // 3) Canadian bilingual format: 2026 NO 24, 26NO24, 2026-JN-15, 26/DEC/08
       m = cleaned.match(new RegExp(`\\b(202\\d|203\\d|2\\d)[\\s\\-\\/\\.]*(${monthPattern})[\\s\\-\\/\\.]*(0[1-9]|[12]\\d|3[01])\\b`));
       if (m) {
         const yr = m[1].length === 2 ? `20${m[1]}` : m[1];
@@ -1809,7 +1998,6 @@
         if (mo) return `${yr}-${mo}-${m[3]}`;
       }
 
-      // 4) Day-Month-Year: 24 NO 2026, 24NO26, 05-DEC-2026
       m = cleaned.match(new RegExp(`\\b(0[1-9]|[12]\\d|3[01])[\\s\\-\\/\\.]*(${monthPattern})[\\s\\-\\/\\.]*(202\\d|203\\d|2\\d)\\b`));
       if (m) {
         const yr = m[3].length === 2 ? `20${m[3]}` : m[3];
@@ -1817,7 +2005,6 @@
         if (mo) return `${yr}-${mo}-${m[1]}`;
       }
 
-      // 5) Month + Year only (common on canned goods & spices, e.g., NO 2027, 05/2027, 2027-08)
       m = cleaned.match(new RegExp(`\\b(${monthPattern})[\\s\\-\\/\\.]*(202\\d|203\\d)\\b`));
       if (m) {
         const mo = months[m[1]];
@@ -1826,7 +2013,6 @@
       m = cleaned.match(/\b(0[1-9]|1[0-2])[\/\-\.](202\d|203\d)\b/);
       if (m) return `${m[2]}-${m[1]}-28`;
 
-      // 6) Numeric MM/DD/YY or DD/MM/YY
       m = cleaned.match(/\b(0[1-9]|[12]\d|3[01])[\/\-\.](0[1-9]|[12]\d|3[01])[\/\-\.](202\d|203\d|2\d)\b/);
       if (m) {
         const yr = m[3].length === 2 ? `20${m[3]}` : m[3];
@@ -1841,57 +2027,73 @@
       return null;
     }
 
-    function buildEnhancedDateCropCanvas(sourceDrawable, srcWidth, srcHeight) {
-      // Crop the center region matching the green aiming box (82% wide x 34% tall) and upscale 2x
+    function buildEnhancedDateCanvases(sourceDrawable, srcWidth, srcHeight) {
       const cropW = Math.max(120, Math.round(srcWidth * 0.84));
       const cropH = Math.max(60, Math.round(srcHeight * 0.36));
       const cropX = Math.round((srcWidth - cropW) / 2);
       const cropY = Math.round((srcHeight - cropH) / 2);
 
       const scale = cropW < 900 ? 2 : 1;
-      const canvas = document.getElementById('ocrCanvas');
-      canvas.width = cropW * scale;
-      canvas.height = cropH * scale;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(sourceDrawable, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
+      const w = cropW * scale;
+      const h = cropH * scale;
 
-      // Convert to high-contrast grayscale so faint dot-matrix ink stands out clearly
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const d = imgData.data;
+      const softCanvas = document.getElementById('ocrCanvas');
+      softCanvas.width = w;
+      softCanvas.height = h;
+      const softCtx = softCanvas.getContext('2d', { willReadFrequently: true });
+      softCtx.imageSmoothingEnabled = true;
+      softCtx.drawImage(sourceDrawable, cropX, cropY, cropW, cropH, 0, 0, w, h);
+
+      const softData = softCtx.getImageData(0, 0, w, h);
+      const sd = softData.data;
+
+      const hardCanvas = document.getElementById('ocrCanvasAlt');
+      hardCanvas.width = w;
+      hardCanvas.height = h;
+      const hardCtx = hardCanvas.getContext('2d', { willReadFrequently: true });
+      const hardData = hardCtx.createImageData(w, h);
+      const hd = hardData.data;
+
       let minLum = 255;
       let maxLum = 0;
-      const lums = new Uint8Array(d.length / 4);
+      const lums = new Uint8Array(w * h);
 
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        const lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      for (let i = 0, p = 0; i < sd.length; i += 4, p++) {
+        const lum = Math.round(0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]);
         lums[p] = lum;
         if (lum < minLum) minLum = lum;
         if (lum > maxLum) maxLum = lum;
       }
 
       const range = Math.max(1, maxLum - minLum);
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        // Stretch contrast across full 0..255 range
-        let norm = ((lums[p] - minLum) * 255) / range;
-        // Boost contrast curve
-        norm = norm < 115 ? norm * 0.55 : Math.min(255, norm * 1.25);
-        d[i] = norm;
-        d[i + 1] = norm;
-        d[i + 2] = norm;
+      for (let i = 0, p = 0; i < sd.length; i += 4, p++) {
+        const norm = ((lums[p] - minLum) * 255) / range;
+        const softVal = norm < 120 ? norm * 0.5 : Math.min(255, norm * 1.25);
+        sd[i] = softVal;
+        sd[i + 1] = softVal;
+        sd[i + 2] = softVal;
+
+        const hardVal = norm < 145 ? 0 : 255;
+        hd[i] = hardVal;
+        hd[i + 1] = hardVal;
+        hd[i + 2] = hardVal;
+        hd[i + 3] = 255;
       }
-      ctx.putImageData(imgData, 0, 0);
+
+      softCtx.putImageData(softData, 0, 0);
+      hardCtx.putImageData(hardData, 0, 0);
 
       const previewImg = document.getElementById('ocrCropPreview');
-      previewImg.src = canvas.toDataURL('image/png');
+      previewImg.src = softCanvas.toDataURL('image/png');
       previewImg.style.display = 'block';
 
-      return canvas;
+      return { softCanvas, hardCanvas };
     }
 
     async function scanBBDFromCamera() {
       const video = document.getElementById('cameraPreview');
       const statusEl = document.getElementById('ocrStatusText');
+      const rawDebugEl = document.getElementById('ocrRawDebug');
       const snapBtn = document.getElementById('snapBbdBtn');
 
       if (typeof Tesseract === 'undefined') {
@@ -1900,52 +2102,67 @@
       }
 
       snapBtn.disabled = true;
-      statusEl.textContent = 'Capturing high-res frame & reading date...';
+      rawDebugEl.textContent = '';
+      statusEl.textContent = 'Capturing high-res frame & running AI read...';
 
       try {
-        let processedCanvas = null;
+        let softCanvas = null;
+        let hardCanvas = null;
 
-        // Prefer hardware still-photo capture (full sensor resolution without leaving the webpage)
         if (state.imageCapture) {
           try {
             const blob = await state.imageCapture.takePhoto();
             const bitmap = await createImageBitmap(blob);
-            processedCanvas = buildEnhancedDateCropCanvas(bitmap, bitmap.width, bitmap.height);
+            const built = buildEnhancedDateCanvases(bitmap, bitmap.width, bitmap.height);
+            softCanvas = built.softCanvas;
+            hardCanvas = built.hardCanvas;
             bitmap.close();
           } catch (_) {
-            processedCanvas = null;
+            softCanvas = null;
           }
         }
 
-        // Fallback to high-res video frame if takePhoto isn't supported
-        if (!processedCanvas) {
+        if (!softCanvas) {
           if (!video || video.readyState < 2) {
             statusEl.textContent = 'Camera not ready yet — wait 1 second or pick date below.';
             return;
           }
-          processedCanvas = buildEnhancedDateCropCanvas(
+          const built = buildEnhancedDateCanvases(
             video,
             video.videoWidth || 1280,
             video.videoHeight || 720
           );
+          softCanvas = built.softCanvas;
+          hardCanvas = built.hardCanvas;
         }
 
-        const result = await Tesseract.recognize(processedCanvas, 'eng', {
+        const resSoft = await Tesseract.recognize(softCanvas, 'eng', {
           tessedit_pageseg_mode: '6',
           tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: '
         });
+        const textSoft = (resSoft && resSoft.data && resSoft.data.text) ? resSoft.data.text : '';
+        let parsedIso = parsePrintedDateFromText(textSoft);
+        let combinedRaw = textSoft.replace(/\s+/g, ' ').trim();
 
-        const text = (result && result.data && result.data.text) ? result.data.text : '';
-        const parsedIso = parsePrintedDateFromText(text);
+        if (!parsedIso && hardCanvas) {
+          statusEl.textContent = 'Trying high-contrast threshold pass...';
+          const resHard = await Tesseract.recognize(hardCanvas, 'eng', {
+            tessedit_pageseg_mode: '6',
+            tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: '
+          });
+          const textHard = (resHard && resHard.data && resHard.data.text) ? resHard.data.text : '';
+          parsedIso = parsePrintedDateFromText(textHard);
+          const hardClean = textHard.replace(/\s+/g, ' ').trim();
+          if (hardClean) combinedRaw = combinedRaw ? `${combinedRaw} | ${hardClean}` : hardClean;
+        }
+
+        rawDebugEl.textContent = combinedRaw ? `AI saw: "${combinedRaw.slice(0, 70)}"` : 'AI saw: [blank]';
 
         if (parsedIso) {
           document.getElementById('scannedBbdInput').value = parsedIso;
           statusEl.textContent = `✓ Detected ${formatBbdLabel(parsedIso)} — confirm or adjust below.`;
         } else {
-          const snippet = text.replace(/\s+/g, ' ').trim().slice(0, 42);
-          statusEl.textContent = snippet
-            ? `Read "${snippet}" — move slightly closer/further or pick date below.`
-            : 'Could not read text inside box — hold steady in good light or pick date below.';
+          statusEl.textContent = 'Could not confirm a date from packaging — pick below or use quick presets.';
         }
       } catch (_) {
         statusEl.textContent = 'Could not read photo — please pick date manually below.';
@@ -2036,29 +2253,55 @@
       prepareStep2BBD(name, category, '1 item');
     }
 
-    function renderRules() {
-      const daysRow = document.getElementById('medDaysRow');
-      daysRow.innerHTML = DAYS.map(d => {
-        const active = state.medDays.includes(d);
-        return `<button class="day-pill ${active ? 'active' : ''}" onclick="toggleMedDay('${d}')">${d}</button>`;
-      }).join('');
+    function formatDaysSummary(days) {
+      if (!days || days.length === 7) return 'Daily';
+      if (days.length === 5 && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].every(d => days.includes(d))) return 'Weekdays';
+      return days.join(', ');
+    }
 
+    function renderRules() {
       const medList = document.getElementById('medList');
-      medList.innerHTML = state.meds.map(m => `
-        <div class="med-row">
-          <div>
-            <div style="font-size:13px;font-weight:600;">${m.name}</div>
-            <div style="font-size:12px;color:var(--muted);">${m.schedule}${m.avoid !== 'none' ? ` • Avoid ${m.avoid}` : ''}</div>
+      medList.innerHTML = state.meds.map(m => {
+        const med = normalizeMedRecord(m);
+        const ruleInfo = MED_INTERACTIONS[med.avoid] || MED_INTERACTIONS.none;
+        const slotText = med.slot === 'All Day' ? 'All meals' : `${med.slot} only`;
+        return `
+          <div class="med-card-item">
+            <div class="med-card-top">
+              <div>
+                <div style="font-size:14px;font-weight:700;">${med.name}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                  ${formatDaysSummary(med.days)} • ${slotText}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button>
+                <button class="link-btn" onclick="removeMed('${med.id}')">Remove</button>
+              </div>
+            </div>
+            <div class="med-pill-tags">
+              <span class="med-tag ${med.avoid !== 'none' ? 'avoid' : ''}">${ruleInfo.shortLabel}</span>
+            </div>
           </div>
-          <button class="link-btn" onclick="removeMed('${m.id}')">Remove</button>
-        </div>
-      `).join('') || '<p style="font-size:12px;color:var(--muted);padding:8px 0;">No medications added.</p>';
+        `;
+      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:10px 0;">No medications added yet. Tap "+ Add med" above.</p>';
 
       const chips = document.getElementById('allergyChips');
       chips.innerHTML = ALLERGIES.map(a => {
         const sel = state.allergies.includes(a);
         return `<button class="chip ${sel ? 'selected' : ''}" onclick="toggleAllergy('${a}')">${sel ? '✓ ' : ''}${a}</button>`;
       }).join('');
+
+      const customChips = document.getElementById('customAllergyChips');
+      if (state.customAllergies.length === 0) {
+        customChips.innerHTML = '<span style="font-size:11px;color:var(--muted);">No custom avoided ingredients added yet.</span>';
+      } else {
+        customChips.innerHTML = state.customAllergies.map((item, idx) => `
+          <button class="chip custom-avoid" onclick="removeCustomAllergy(${idx})" title="Tap to remove">
+            ✕ ${item}
+          </button>
+        `).join('');
+      }
 
       const prefGroups = document.getElementById('prefGroups');
       prefGroups.innerHTML = Object.keys(PREF_OPTIONS).map(slot => `
@@ -2074,36 +2317,96 @@
       `).join('');
     }
 
-    function toggleMedDay(day) {
-      if (state.medDays.includes(day)) {
-        state.medDays = state.medDays.filter(d => d !== day);
-      } else {
-        state.medDays.push(day);
-      }
-      persistAppState();
-      renderRules();
+    function renderModalMedDays() {
+      const row = document.getElementById('modalMedDaysRow');
+      row.innerHTML = DAYS.map(d => {
+        const active = state.modalMedDays.includes(d);
+        return `<button type="button" class="day-pill ${active ? 'active' : ''}" onclick="toggleModalMedDay('${d}')">${d}</button>`;
+      }).join('');
     }
 
-    function openAddMed() { document.getElementById('medModal').classList.add('open'); }
-    function closeAddMed() { document.getElementById('medModal').classList.remove('open'); }
+    function toggleModalMedDay(day) {
+      if (state.modalMedDays.includes(day)) {
+        if (state.modalMedDays.length > 1) {
+          state.modalMedDays = state.modalMedDays.filter(d => d !== day);
+        }
+      } else {
+        state.modalMedDays.push(day);
+      }
+      renderModalMedDays();
+    }
+
+    function setModalMedDaysPreset(preset) {
+      if (preset === 'daily') {
+        state.modalMedDays = [...DAYS];
+      } else if (preset === 'weekdays') {
+        state.modalMedDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      }
+      renderModalMedDays();
+    }
+
+    function updateMedInteractionHint() {
+      const code = document.getElementById('newMedAvoid').value;
+      const info = MED_INTERACTIONS[code] || MED_INTERACTIONS.none;
+      document.getElementById('medInteractionHint').textContent = info.hint;
+    }
+
+    function openMedModal(editId = null) {
+      state.editingMedId = editId;
+      if (editId) {
+        const existing = state.meds.find(m => m.id === editId);
+        if (existing) {
+          const med = normalizeMedRecord(existing);
+          document.getElementById('medModalTitle').textContent = 'Edit Medication Rule';
+          document.getElementById('newMedName').value = med.name;
+          state.modalMedDays = [...med.days];
+          document.getElementById('newMedSlot').value = med.slot;
+          document.getElementById('newMedAvoid').value = med.avoid;
+        }
+      } else {
+        document.getElementById('medModalTitle').textContent = 'Add Medication Rule';
+        document.getElementById('newMedName').value = '';
+        state.modalMedDays = ['Mon', 'Wed', 'Fri'];
+        document.getElementById('newMedSlot').value = 'Breakfast';
+        document.getElementById('newMedAvoid').value = 'dairy';
+      }
+      renderModalMedDays();
+      updateMedInteractionHint();
+      document.getElementById('medModal').classList.add('open');
+    }
+
+    function closeMedModal() {
+      state.editingMedId = null;
+      document.getElementById('medModal').classList.remove('open');
+    }
 
     function saveMedRule() {
       const name = document.getElementById('newMedName').value.trim();
       if (!name) return;
-      const schedule = document.getElementById('newMedSchedule').value.trim() || 'Daily';
+      const days = state.modalMedDays.length ? [...state.modalMedDays] : [...DAYS];
+      const slot = document.getElementById('newMedSlot').value;
       const avoid = document.getElementById('newMedAvoid').value;
-      state.meds.push({ id: String(Date.now()), name, schedule, avoid });
-      document.getElementById('newMedName').value = '';
-      document.getElementById('newMedSchedule').value = '';
+
+      if (state.editingMedId) {
+        const idx = state.meds.findIndex(m => m.id === state.editingMedId);
+        if (idx !== -1) {
+          state.meds[idx] = { id: state.editingMedId, name, days, slot, avoid };
+        }
+      } else {
+        state.meds.push({ id: String(Date.now()), name, days, slot, avoid });
+      }
+
       persistAppState();
-      closeAddMed();
+      closeMedModal();
       renderRules();
+      generateWeeklyMenu();
     }
 
     function removeMed(id) {
       state.meds = state.meds.filter(m => m.id !== id);
       persistAppState();
       renderRules();
+      generateWeeklyMenu();
     }
 
     function toggleAllergy(allergy) {
@@ -2114,6 +2417,28 @@
       }
       persistAppState();
       renderRules();
+      generateWeeklyMenu();
+    }
+
+    function addCustomAllergy() {
+      const input = document.getElementById('customAllergyInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const exists = state.customAllergies.some(x => x.toLowerCase() === val.toLowerCase());
+      if (!exists) {
+        state.customAllergies.push(val);
+        persistAppState();
+        renderRules();
+        generateWeeklyMenu();
+      }
+      input.value = '';
+    }
+
+    function removeCustomAllergy(idx) {
+      state.customAllergies.splice(idx, 1);
+      persistAppState();
+      renderRules();
+      generateWeeklyMenu();
     }
 
     function setPref(slot, opt) {
@@ -2134,14 +2459,39 @@
       return state.pantry.filter(i => !i.used).map(i => i.name.toLowerCase());
     }
 
-    function isMealSafeForDay(recipe, day) {
+    function getActiveMedRulesForSlot(day, slot) {
+      return state.meds
+        .map(normalizeMedRecord)
+        .filter(m => m.avoid !== 'none' && m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
+    }
+
+    function isMealSafeForSlot(recipe, day, slot) {
+      // 1) Standard allergies
       const hasAllergy = recipe.allergens.some(a => state.allergies.includes(a));
       if (hasAllergy) return false;
-      const medActiveToday = state.medDays.includes(day);
-      if (medActiveToday) {
-        const avoidsDairy = state.meds.some(m => m.avoid === 'dairy');
-        if (avoidsDairy && recipe.avoids.includes('dairy')) return false;
+
+      // 2) Custom allergies / avoided ingredients matched against title, ingredients, and steps
+      if (state.customAllergies.length > 0) {
+        const recipeText = [
+          recipe.title,
+          ...recipe.ingredients,
+          ...(recipe.extraNeeded || []),
+          ...(recipe.steps || [])
+        ].join(' ').toLowerCase();
+        const hitsCustom = state.customAllergies.some(term => {
+          const clean = term.toLowerCase().trim();
+          return clean && recipeText.includes(clean);
+        });
+        if (hitsCustom) return false;
       }
+
+      // 3) Per-medication schedule + meal-slot interaction rules
+      const activeRules = getActiveMedRulesForSlot(day, slot);
+      for (const med of activeRules) {
+        if ((recipe.avoids || []).includes(med.avoid)) return false;
+        if (med.avoid === 'dairy' && recipe.allergens.includes('Dairy')) return false;
+      }
+
       return true;
     }
 
@@ -2152,7 +2502,7 @@
 
       DAYS.forEach((day, idx) => {
         nextMenu[day] = slots.map((slot, sIdx) => {
-          const safeCandidates = RECIPES.filter(r => r.slot === slot && isMealSafeForDay(r, day));
+          const safeCandidates = RECIPES.filter(r => r.slot === slot && isMealSafeForSlot(r, day, slot));
           const pool = safeCandidates.length ? safeCandidates : RECIPES.filter(r => r.slot === slot);
 
           let chosen = pool[(idx + sIdx) % pool.length];
@@ -2176,13 +2526,16 @@
             ? [...missing, ...chosen.extraNeeded]
             : missing;
 
+          const activeSlotMeds = getActiveMedRulesForSlot(day, slot);
+
           return {
             key: `${day}-${slot}`,
             day,
             slot,
             recipe: chosen,
             matched,
-            extraItems
+            extraItems,
+            activeSlotMeds
           };
         });
       });
@@ -2213,6 +2566,10 @@
         const slotClass = entry.slot === 'Breakfast' ? 'slot-breakfast' : entry.slot === 'Lunch' ? 'slot-lunch' : 'slot-dinner';
         const fb = state.feedback[entry.recipe.id];
         const fbBadge = fb === 'like' ? ' • 👍 Liked' : fb === 'dislike' ? ' • 👎 Skipped' : '';
+        const allBlocked = [...state.allergies, ...state.customAllergies];
+        const medNote = entry.activeSlotMeds && entry.activeSlotMeds.length
+          ? ` • Checked against ${entry.activeSlotMeds.map(m => m.name).join(', ')}`
+          : '';
 
         return `
           <div class="card">
@@ -2223,8 +2580,7 @@
               ${entry.extraItems.map(x => `<span class="badge badge-need">+ Need: ${x}</span>`).join('')}
             </div>
             <p class="safety-note">
-              ✓ Matches ${state.allergies.length ? state.allergies.join(', ') + ' free' : 'allergy rules'}
-              ${state.medDays.includes(entry.day) ? ' • Med schedule active today' : ''}
+              ✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}${medNote}
             </p>
             <div class="cooked-bar">
               <label class="cooked-toggle">
@@ -2347,7 +2703,6 @@
     renderRules();
     generateWeeklyMenu();
 
-    // Restore active tab if Android reloaded the tab after backgrounding
     const sessionNav = loadSessionNav();
     if (sessionNav && sessionNav.screen && sessionNav.screen !== 'welcome') {
       showScreen(sessionNav.screen);
