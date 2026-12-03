@@ -7,848 +7,140 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #FAF9F6;
-      --card: #FFFFFF;
-      --ink: #1D2620;
-      --muted: #5F6E64;
-      --green: #3B6249;
-      --green-dark: #2C4B37;
-      --green-soft: #EBF2ED;
-      --border: #E5E7E2;
-      --danger-bg: #FDECEC;
-      --danger-ink: #A62B2B;
-      --warn-bg: #FFF6DF;
-      --warn-ink: #8F6408;
-      --ok-bg: #E8F4EC;
-      --ok-ink: #2A613E;
+      --bg: #FAF9F6; --card: #FFFFFF; --ink: #1D2620; --muted: #5F6E64;
+      --green: #3B6249; --green-dark: #2C4B37; --green-soft: #EBF2ED;
+      --border: #E5E7E2; --danger-bg: #FDECEC; --danger-ink: #A62B2B;
+      --warn-bg: #FFF6DF; --warn-ink: #8F6408; --ok-bg: #E8F4EC; --ok-ink: #2A613E;
+      --med-bg: #EEF4FA; --med-ink: #255378; --med-border: #C6DCF0;
       --shadow: 0 6px 20px rgba(29, 38, 32, 0.05);
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #ECEAE3;
-      color: var(--ink);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px 10px;
-      background: var(--bg);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(229, 231, 226, 0.65);
-    }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .leaf-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--green-soft);
-      color: var(--green);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .lang-pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .screen {
-      flex: 1;
-      padding: 14px 18px 92px;
-      display: none;
-    }
-
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ECEAE3; color: var(--ink); display: flex; justify-content: center; min-height: 100vh; }
+    .phone-frame { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; position: relative; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 10px; background: var(--bg); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(229, 231, 226, 0.65); }
+    .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+    .leaf-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    .lang-pill { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .screen { flex: 1; padding: 14px 18px 92px; display: none; }
     .screen.active { display: block; }
-
     h1, h2, h3, p { margin: 0; }
-
-    .screen-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .screen-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.06s ease, background 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.99); }
+    .screen-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .screen-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 10px; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--green);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover { background: var(--green-dark); }
-
-    .btn-secondary {
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .btn-soft {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 7px 11px;
-      font-size: 12px;
-      border-radius: 999px;
-    }
-
+    .btn-primary { background: var(--green); color: #FFF; }
+    .btn-secondary { background: var(--card); color: var(--ink); border: 1px solid var(--border); }
+    .btn-soft { background: var(--green-soft); color: var(--green); }
+    .btn-med-soft { background: var(--med-bg); color: var(--med-ink); border: 1px solid var(--med-border); }
+    .btn-sm { width: auto; padding: 7px 11px; font-size: 12px; border-radius: 999px; }
     .stack-gap > * + * { margin-top: 8px; }
-
-    .input, select {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
+    .input, select { width: 100%; border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
     .search-box { margin-bottom: 10px; }
-
-    .pantry-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 8px 0 4px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .mini-action-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Pantry 5-Section Collapsible Groups */
-    .pantry-section {
-      margin-top: 12px;
-    }
-
-    .section-header {
-      width: 100%;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .section-header-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .section-header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .chev {
-      display: inline-block;
-      font-size: 12px;
-      transition: transform 0.16s ease;
-    }
-
-    .chev.collapsed {
-      transform: rotate(-90deg);
-    }
-
+    .pantry-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 4px; font-size: 11px; color: var(--muted); }
+    .mini-action-btn { background: var(--card); border: 1px solid var(--border); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .pantry-section { margin-top: 12px; }
+    .section-header { width: 100%; border: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left; }
+    .section-header-left, .section-header-right { display: flex; align-items: center; gap: 6px; }
+    .chev { display: inline-block; font-size: 12px; transition: transform 0.16s ease; }
+    .chev.collapsed { transform: rotate(-90deg); }
     .sec-fridge { background: #EAF3FA; color: #255378; }
     .sec-produce { background: #E8F5EC; color: #255C38; }
     .sec-drinks { background: #F1ECFA; color: #4D357A; }
     .sec-spices { background: #FCEEE6; color: #7D3B18; }
     .sec-dry { background: #F7EFE4; color: #6E4A1E; }
-
-    .section-count {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .section-alert {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--danger-bg);
-      color: var(--danger-ink);
-    }
-
-    .section-items.collapsed {
-      display: none;
-    }
-
-    .pantry-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      border-left: 4px solid var(--border);
-    }
-
+    .section-count { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); }
+    .section-alert { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-ink); }
+    .section-items.collapsed { display: none; }
+    .pantry-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-left: 4px solid var(--border); }
     .pantry-item.zone-fridge { border-left-color: #6CA6D6; }
     .pantry-item.zone-produce { border-left-color: #5DA878; }
     .pantry-item.zone-drinks { border-left-color: #9378CC; }
     .pantry-item.zone-spices { border-left-color: #D9824B; }
     .pantry-item.zone-dry { border-left-color: #C99A5B; }
-
-    .pantry-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .item-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--green-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .zone-fridge .item-icon { background: #EAF3FA; }
-    .zone-produce .item-icon { background: #E8F5EC; }
-    .zone-drinks .item-icon { background: #F1ECFA; }
-    .zone-spices .item-icon { background: #FCEEE6; }
-    .zone-dry .item-icon { background: #F7EFE4; }
-
-    .item-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .item-name {
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .item-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .pantry-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .bbd-corner {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 8px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .bbd-corner.expired, .bbd-corner.expiring {
-      background: var(--danger-bg);
-      color: var(--danger-ink);
-      border-color: #F5C2C2;
-    }
-
-    .bbd-corner.soon {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-color: #F0D999;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-
+    .pantry-left { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
+    .item-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .item-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .item-name { font-weight: 600; font-size: 14px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .pantry-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .bbd-corner { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--border); padding: 2px 7px; border-radius: 8px; white-space: nowrap; cursor: pointer; }
+    .bbd-corner.expired, .bbd-corner.expiring { background: var(--danger-bg); color: var(--danger-ink); border-color: #F5C2C2; }
+    .bbd-corner.soon { background: var(--warn-bg); color: var(--warn-ink); border-color: #F0D999; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
     .badge-expiring { background: var(--danger-bg); color: var(--danger-ink); }
     .badge-soon { background: var(--warn-bg); color: var(--warn-ink); }
     .badge-fresh { background: var(--ok-bg); color: var(--ok-ink); }
     .badge-need { background: #EEF2FF; color: #37419C; }
-
-    .check-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid #C8CFC9;
-      background: #FFFFFF;
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .check-circle.done {
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .days-row {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin: 8px 0;
-    }
-
-    .day-pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 0;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .day-pill.active {
-      background: var(--green);
-      color: #FFFFFF;
-      border-color: var(--green);
-    }
-
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.selected {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .chip.custom-avoid {
-      background: var(--danger-bg);
-      border-color: #F3BDBD;
-      color: var(--danger-ink);
-    }
-
-    .inline-add-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .inline-add-row .input {
-      flex: 1;
-      padding: 8px 11px;
-      font-size: 13px;
-    }
-
-    .med-card-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-    }
-
-    .med-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .med-pill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .med-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    .med-tag.avoid {
-      background: var(--warn-bg);
-      border-color: #EED492;
-      color: var(--warn-ink);
-    }
-
-    .interaction-hint-box {
-      background: var(--green-soft);
-      border: 1px solid #C8DDD0;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: var(--green-dark);
-      line-height: 1.4;
-    }
-
-    .disclaimer-note {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 10px;
-      line-height: 1.4;
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .mode-btn.active {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .meal-slot-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-
+    .check-circle { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #C8CFC9; background: #FFF; color: #FFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; font-weight: 700; }
+    .check-circle.done { background: var(--green); border-color: var(--green); }
+    .days-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 8px 0; }
+    .day-pill { border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 7px 0; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; position: relative; }
+    .day-pill.active { background: var(--green); color: #FFF; border-color: var(--green); }
+    .day-pill.has-med::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3B82F6; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); }
+    .day-pill.active.has-med::after { background: #FFF; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .chip { border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.selected { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .chip.custom-avoid { background: var(--danger-bg); border-color: #F3BDBD; color: var(--danger-ink); }
+    .inline-add-row { display: flex; gap: 8px; margin-top: 8px; }
+    .inline-add-row .input { flex: 1; padding: 8px 11px; font-size: 13px; }
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .day-schedule-banner { background: var(--med-bg); border: 1px solid var(--med-border); border-radius: 12px; padding: 10px 12px; margin: 8px 0 6px; }
+    .day-schedule-title { font-size: 12px; font-weight: 700; color: var(--med-ink); display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .day-schedule-line { font-size: 12px; color: var(--ink); padding: 3px 0; display: flex; justify-content: space-between; gap: 8px; }
+    .med-card-item { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid #5B9BD5; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .med-card-item.dimmed { opacity: 0.55; }
+    .med-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .med-stock-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .stock-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--med-bg); color: var(--med-ink); }
+    .stock-pill.low { background: var(--danger-bg); color: var(--danger-ink); }
+    .tiny-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .med-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); display: inline-block; margin-top: 6px; }
+    .med-tag.avoid { background: var(--warn-bg); border-color: #EED492; color: var(--warn-ink); }
+    .meal-med-box { background: var(--med-bg); border: 1px solid var(--med-border); border-radius: 10px; padding: 7px 10px; margin-top: 8px; font-size: 12px; color: var(--med-ink); }
+    .meal-med-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; }
+    .interaction-hint-box { background: var(--green-soft); border: 1px solid #C8DDD0; border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--green-dark); line-height: 1.4; }
+    .disclaimer-note { font-size: 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 10px; line-height: 1.4; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .mode-btn { border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 12px; padding: 9px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .meal-slot-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 6px; }
     .slot-breakfast { background: var(--warn-bg); color: var(--warn-ink); }
     .slot-lunch { background: var(--ok-bg); color: var(--ok-ink); }
     .slot-dinner { background: #EAEFFB; color: #32448C; }
-
-    .meal-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-
-    .safety-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .cooked-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--border);
-      margin-top: 10px;
-      padding-top: 10px;
-      font-size: 12px;
-    }
-
-    .cooked-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .detail-top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .compact-feedback-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .compact-feedback-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .compact-feedback-btn.active-like {
-      background: var(--ok-bg);
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .compact-feedback-btn.active-dislike {
-      background: var(--danger-bg);
-      border-color: var(--danger-ink);
-      color: var(--danger-ink);
-    }
-
-    .step-item {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .guide-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--ink);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 0 10px;
-      z-index: 20;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-
+    .meal-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; cursor: pointer; }
+    .safety-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .cooked-bar { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; font-size: 12px; }
+    .cooked-toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+    .detail-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .compact-feedback-row { display: flex; gap: 8px; margin-top: 8px; }
+    .compact-feedback-btn { flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .compact-feedback-btn.active-like { background: var(--ok-bg); border-color: var(--green); color: var(--green); }
+    .compact-feedback-btn.active-dislike { background: var(--danger-bg); border-color: var(--danger-ink); color: var(--danger-ink); }
+    .step-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .guide-link { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--ink); border: 1px solid var(--border); background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 430px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0 10px; z-index: 20; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
     .nav-btn.active { color: var(--green); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 20, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 40;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 20, 0.55); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 40; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .camera-box {
-      position: relative;
-      width: 100%;
-      margin: 10px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #111;
-    }
-
-    video {
-      width: 100%;
-      height: 200px;
-      display: block;
-      object-fit: cover;
-    }
-
-    .bbd-aim-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      background: rgba(0, 0, 0, 0.28);
-    }
-
-    .bbd-aim-overlay.active {
-      display: flex;
-    }
-
-    .bbd-aim-box {
-      width: 82%;
-      height: 62px;
-      border: 2.5px solid #6EE7B7;
-      border-radius: 10px;
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.28);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 4px;
-    }
-
-    .bbd-aim-label {
-      background: rgba(17, 24, 20, 0.78);
-      color: #ECFDF5;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .ocr-preview-strip {
-      width: 100%;
-      max-height: 54px;
-      object-fit: contain;
-      border: 1px solid #C6DACD;
-      border-radius: 8px;
-      background: #fff;
-      display: none;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--danger-ink);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .link-btn-edit {
-      background: none;
-      border: none;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .welcome-hero {
-      text-align: center;
-      padding: 24px 8px 16px;
-    }
-
-    .welcome-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 26px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .fallback-box {
-      background: var(--warn-bg);
-      border: 1px solid #EBD39B;
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 6px;
-    }
-
-    .bbd-step-card {
-      background: var(--green-soft);
-      border: 1px solid #C6DACD;
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 8px;
-    }
-
-    .step-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--green);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
+    .modal-card { width: 100%; max-width: 390px; background: var(--card); border-radius: 18px; padding: 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); max-height: 92vh; overflow-y: auto; }
+    .camera-box { position: relative; width: 100%; margin: 10px 0; border-radius: 12px; overflow: hidden; background: #111; }
+    video { width: 100%; height: 190px; display: block; object-fit: cover; }
+    .bbd-aim-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; background: rgba(0,0,0,0.28); }
+    .bbd-aim-overlay.active { display: flex; }
+    .bbd-aim-box { width: 82%; height: 60px; border: 2.5px solid #6EE7B7; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.28); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+    .bbd-aim-label { background: rgba(17,24,20,0.78); color: #ECFDF5; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .ocr-preview-strip { width: 100%; max-height: 50px; object-fit: contain; border: 1px solid #C6DACD; border-radius: 8px; background: #fff; display: none; }
+    .link-btn { background: none; border: none; color: var(--danger-ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .link-btn-edit { background: none; border: none; color: var(--green); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .welcome-hero { text-align: center; padding: 24px 8px 16px; }
+    .welcome-logo { width: 58px; height: 58px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 26px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .fallback-box { background: var(--warn-bg); border: 1px solid #EBD39B; border-radius: 12px; padding: 10px; margin-top: 6px; }
+    .bbd-step-card { background: var(--green-soft); border: 1px solid #C6DACD; border-radius: 14px; padding: 12px; margin-top: 8px; }
+    .step-pill { display: inline-block; font-size: 11px; font-weight: 700; background: var(--green); color: #fff; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -874,7 +166,6 @@
         <h1 style="font-size:26px;">pantry &amp; plate</h1>
         <p class="screen-sub" style="margin-top:6px;">Safe meals from what you have. Less waste, fewer conflicts.</p>
       </div>
-
       <div class="card stack-gap">
         <label style="font-size:12px;font-weight:700;color:var(--muted);">PREFERRED LANGUAGE</label>
         <select id="welcomeLangSelect" onchange="setLanguage(this.value)">
@@ -886,7 +177,6 @@
         </select>
         <p style="font-size:12px;color:var(--muted);">UI labels, recipe guides, and video search links follow this choice.</p>
       </div>
-
       <div class="stack-gap" style="margin-top:14px;">
         <button class="btn btn-primary" onclick="showScreen('pantry')">Sign In &amp; Open Pantry</button>
         <button class="btn btn-secondary" onclick="showScreen('pantry')">Create Household Account</button>
@@ -896,15 +186,12 @@
     <!-- 2. PANTRY -->
     <section id="screen-pantry" class="screen">
       <h1 class="screen-title">My Pantry</h1>
-      <p class="screen-sub" id="pantryCountSub">0 items tracked across 5 sections</p>
-
+      <p class="screen-sub" id="pantryCountSub">0 food items tracked across 5 sections</p>
       <input id="pantrySearch" class="input search-box" placeholder="Search fridge, produce, drinks, spices, dry goods..." oninput="renderPantry()" />
-
       <div class="stack-gap" style="margin-bottom:8px;">
-        <button class="btn btn-primary" onclick="openScanner()">📷 Scan UPC &amp; Best Before</button>
-        <button class="btn btn-secondary" onclick="openManualAdd()">+ Add Manually</button>
+        <button class="btn btn-primary" onclick="openScanner('food')">📷 Scan Food UPC &amp; Best Before</button>
+        <button class="btn btn-secondary" onclick="openManualAdd()">+ Add Food Manually</button>
       </div>
-
       <div class="pantry-toolbar">
         <span id="pantryCollapseHint">Tap section arrow to expand/collapse</span>
         <div style="display:flex;gap:6px;">
@@ -912,60 +199,61 @@
           <button class="mini-action-btn" onclick="setAllSectionsCollapsed(true)">Collapse all</button>
         </div>
       </div>
-
       <div id="pantryList"></div>
     </section>
 
-    <!-- 3. RULES & SAFETY -->
+    <!-- 3. RULES & MEDICATION CABINET -->
     <section id="screen-rules" class="screen">
-      <h1 class="screen-title">Rules &amp; safety</h1>
-      <p class="screen-sub">Per-medication schedules, food interactions &amp; household allergies</p>
+      <h1 class="screen-title">Rules &amp; meds</h1>
+      <p class="screen-sub">Medication cabinet, pill counts, BBD &amp; household allergies</p>
 
-      <!-- MEDICATIONS CARD -->
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
-            <h3 style="font-size:15px;">💊 Medications &amp; timing</h3>
-            <p style="font-size:11px;color:var(--muted);margin-top:2px;">Each med has its own days &amp; meal slot</p>
+            <h3 style="font-size:15px;">💊 Medication cabinet</h3>
+            <p style="font-size:11px;color:var(--muted);margin-top:2px;">Tap a day to inspect dose &amp; meal timing</p>
           </div>
-          <button class="btn btn-soft btn-sm" onclick="openMedModal()">+ Add med</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-med-soft btn-sm" onclick="openScanner('med')">📷 Scan Med</button>
+            <button class="btn btn-soft btn-sm" onclick="openMedModal()">+ Add</button>
+          </div>
         </div>
 
-        <div id="medList" style="margin-top:6px;"></div>
+        <div class="days-row" id="rulesDayBar" style="margin-top:10px;"></div>
+        <div id="dayMedSummaryBox" class="day-schedule-banner"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <span style="font-size:11px;font-weight:700;color:var(--muted);">YOUR MED INVENTORY &amp; BBD</span>
+          <button class="mini-action-btn" onclick="toggleShowAllMedsFilter()">
+            <span id="medFilterLabel">Showing: All meds</span>
+          </button>
+        </div>
+
+        <div id="medList" style="margin-top:4px;"></div>
 
         <div class="disclaimer-note">
-          ℹ️ Meal filters follow the schedules and food rules you set here. Always verify medication-food interactions with a pharmacist or doctor.
+          ℹ️ Meal reminders and food filters follow the schedules you set here. Always verify dosing and food interactions with a pharmacist or doctor.
         </div>
       </div>
 
-      <!-- ALLERGIES & CUSTOM AVOIDED INGREDIENTS CARD -->
       <div class="card">
         <h3 style="font-size:15px;margin-bottom:4px;">🚫 Allergies &amp; avoided ingredients</h3>
         <p style="font-size:11px;color:var(--muted);">Blocked across all days and meals</p>
-
         <div style="margin-top:10px;">
           <span style="font-size:11px;font-weight:700;color:var(--muted);">COMMON ALLERGIES</span>
           <div class="chip-wrap" id="allergyChips"></div>
         </div>
-
         <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
-
         <div>
           <span style="font-size:11px;font-weight:700;color:var(--muted);">CUSTOM ALLERGIES OR HOUSEHOLD AVOID LIST</span>
           <div class="inline-add-row">
-            <input
-              id="customAllergyInput"
-              class="input"
-              placeholder="e.g. Soy sauce, Caraway, Spicy chili, Millet"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}"
-            />
+            <input id="customAllergyInput" class="input" placeholder="e.g. Soy sauce, Caraway, Spicy chili, Millet" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}" />
             <button type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()">Add</button>
           </div>
           <div class="chip-wrap" id="customAllergyChips"></div>
         </div>
       </div>
 
-      <!-- MEAL PREFERENCES CARD -->
       <div class="card">
         <h3 style="font-size:15px;margin-bottom:8px;">🍽️ Meal preferences</h3>
         <div id="prefGroups" class="stack-gap"></div>
@@ -983,21 +271,12 @@
     <!-- 4. WEEKLY MENU -->
     <section id="screen-menu" class="screen">
       <h1 class="screen-title">Weekly Menu</h1>
-      <p class="screen-sub">Tailored to pantry stock, expiry &amp; safety rules</p>
-
+      <p class="screen-sub">Tailored to pantry stock, expiry &amp; pill schedules</p>
       <div class="mode-switch">
-        <button id="modeStrictBtn" class="mode-btn active" onclick="setGenerationMode('strict')">
-          Strict Pantry Only
-        </button>
-        <button id="modeFlexibleBtn" class="mode-btn" onclick="setGenerationMode('flexible')">
-          Pantry + AI Ideas
-        </button>
+        <button id="modeStrictBtn" class="mode-btn active" onclick="setGenerationMode('strict')">Strict Pantry Only</button>
+        <button id="modeFlexibleBtn" class="mode-btn" onclick="setGenerationMode('flexible')">Pantry + AI Ideas</button>
       </div>
-
-      <button class="btn btn-primary" style="margin-bottom:12px;" onclick="generateWeeklyMenu()">
-        ✨ Generate Weekly Menu
-      </button>
-
+      <button class="btn btn-primary" style="margin-bottom:12px;" onclick="generateWeeklyMenu()">✨ Generate Weekly Menu</button>
       <div class="days-row" id="menuDaysRow"></div>
       <div id="menuCards" class="stack-gap"></div>
     </section>
@@ -1008,163 +287,133 @@
         <button class="btn btn-secondary btn-sm" onclick="showScreen('menu')">← Back to Menu</button>
         <button id="detailSaveBtn" class="btn btn-soft btn-sm" onclick="toggleSaveMeal()">🔖 Save for later</button>
       </div>
-
       <div class="card">
         <span id="detailSlotBadge" class="meal-slot-label slot-lunch">LUNCH • MON</span>
         <h2 id="detailTitle" style="font-size:21px;margin-bottom:6px;"></h2>
-        <p id="detailMeta" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></p>
-
-        <button id="detailCookBtn" class="btn btn-primary" onclick="toggleCookedCurrentMeal()">
-          ✓ Mark as Cooked
-        </button>
-        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">
-          Pantry quantities update only when marked cooked
-        </p>
-
+        <p id="detailMeta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></p>
+        <div id="detailMedBox"></div>
+        <button id="detailCookBtn" class="btn btn-primary" style="margin-top:10px;" onclick="toggleCookedCurrentMeal()">✓ Mark as Cooked</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">Updates pantry stock &amp; deducts scheduled meal pills when cooked</p>
         <div class="compact-feedback-row">
           <button id="btnLike" class="compact-feedback-btn" onclick="setMealFeedback('like')">👍 Liked it</button>
           <button id="btnDislike" class="compact-feedback-btn" onclick="setMealFeedback('dislike')">👎 Not for me</button>
         </div>
       </div>
-
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">Ingredients</h3>
         <div id="detailIngredients" class="stack-gap"></div>
       </div>
-
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:10px;">Cooking Steps</h3>
         <div id="detailSteps"></div>
       </div>
-
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:4px;">Second Opinion &amp; Guides</h3>
         <p id="detailLangHint" style="font-size:12px;color:var(--muted);"></p>
-        <a id="detailVideoLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer">
-          <span>▶ Watch video tutorial</span>
-          <span>↗</span>
-        </a>
-        <a id="detailRecipeLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer">
-          <span>📖 Read full recipe</span>
-          <span>↗</span>
-        </a>
+        <a id="detailVideoLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span>▶ Watch video tutorial</span><span>↗</span></a>
+        <a id="detailRecipeLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span>📖 Read full recipe</span><span>↗</span></a>
       </div>
     </section>
 
-    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
-      <button id="nav-pantry" class="nav-btn active" onclick="showScreen('pantry')">
-        <span>🧺</span>
-        <span>Pantry</span>
-      </button>
-      <button id="nav-rules" class="nav-btn" onclick="showScreen('rules')">
-        <span>🛡️</span>
-        <span>Rules</span>
-      </button>
-      <button id="nav-menu" class="nav-btn" onclick="showScreen('menu')">
-        <span>📅</span>
-        <span>Menu</span>
-      </button>
+      <button id="nav-pantry" class="nav-btn active" onclick="showScreen('pantry')"><span>🧺</span><span>Pantry</span></button>
+      <button id="nav-rules" class="nav-btn" onclick="showScreen('rules')"><span>🛡️</span><span>Rules</span></button>
+      <button id="nav-menu" class="nav-btn" onclick="showScreen('menu')"><span>📅</span><span>Menu</span></button>
     </nav>
   </div>
 
-  <!-- SCANNER MODAL (STEP 1: UPC -> STEP 2: BEST BEFORE DATE) -->
+  <!-- SCANNER MODAL -->
   <div id="scannerModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="scannerModalTitle" style="font-size:16px;">Step 1: Scan UPC Barcode</h3>
         <button class="link-btn" onclick="closeScanner()">Close</button>
       </div>
-
-      <p id="scannerStatus" style="font-size:12px;color:var(--muted);margin-top:6px;">
-        Requesting rear camera access...
-      </p>
-
+      <p id="scannerStatus" style="font-size:12px;color:var(--muted);margin-top:6px;">Requesting rear camera access...</p>
       <div class="camera-box">
         <video id="cameraPreview" autoplay playsinline muted></video>
-        <div id="bbdAimOverlay" class="bbd-aim-overlay">
-          <div class="bbd-aim-box">
-            <span class="bbd-aim-label">Align Best Before Date inside box</span>
-          </div>
-        </div>
+        <div id="bbdAimOverlay" class="bbd-aim-overlay"><div class="bbd-aim-box"><span class="bbd-aim-label">Align Best Before Date inside box</span></div></div>
       </div>
       <canvas id="ocrCanvas" style="display:none;"></canvas>
       <canvas id="ocrCanvasAlt" style="display:none;"></canvas>
 
-      <!-- STEP 1 CONTROLS -->
       <div id="step1BarcodeControls" class="stack-gap">
         <input id="barcodeInput" class="input" placeholder="Enter UPC/EAN barcode (e.g. 030000010204)" />
-        <button id="lookupBtn" class="btn btn-primary" onclick="lookupBarcode()">Look Up Product</button>
-
+        <button id="lookupBtn" class="btn btn-primary" onclick="lookupBarcode()">Look Up Item</button>
         <div id="unknownBarcodeBox" class="fallback-box stack-gap" style="display:none;">
-          <p id="unknownBarcodeMsg" style="font-size:12px;font-weight:600;color:var(--warn-ink);">
-            Barcode not in database—name it once:
-          </p>
-          <input id="fallbackItemName" class="input" placeholder="Item name (e.g. Smoked Paprika)" />
+          <p id="unknownBarcodeMsg" style="font-size:12px;font-weight:600;color:var(--warn-ink);">Barcode not in database—name it once:</p>
+          <input id="fallbackItemName" class="input" placeholder="Item or medication name" />
           <select id="fallbackItemCategory">
             <option value="Fridge">❄️ Fridge &amp; Dairy</option>
             <option value="Produce">🥬 Produce</option>
             <option value="Drinks">🥤 Drinks</option>
             <option value="Spices">🧂 Spices &amp; Seasonings</option>
             <option value="Dry Goods">🌾 Dry Goods &amp; Pantry</option>
+            <option value="Medication">💊 Medication / Supplement (Goes to Med Cabinet)</option>
           </select>
           <button class="btn btn-primary" onclick="saveUnknownBarcodeItem()">Continue to Best Before Date →</button>
         </div>
-
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="chip" onclick="prepareStep2BBD('Carrots', 'Produce', '1 bag', '🥕')">Sample: Carrots</button>
           <button class="chip" onclick="prepareStep2BBD('Garlic Powder', 'Spices', '1 jar', '🧄')">Sample: Garlic Powder</button>
-          <button class="chip" onclick="prepareStep2BBD('Orange Juice', 'Drinks', '1 L', '🧃')">Sample: Juice</button>
+          <button class="chip" onclick="prepareStep2BBD('Vitamin D3 1000 IU', 'Medication', '60 pills', '💊')">Sample: Medication</button>
         </div>
       </div>
 
-      <!-- STEP 2 CONTROLS: BEST BEFORE DATE (IN-APP HD CAPTURE + MULTI-PASS OCR OR MANUAL) -->
       <div id="step2BBDControls" class="bbd-step-card stack-gap" style="display:none;">
         <div>
           <span class="step-pill">STEP 2 OF 2 • BEST BEFORE DATE</span>
           <div id="pendingProductBanner" style="font-size:15px;font-weight:700;color:var(--ink);"></div>
           <div id="pendingProductSub" style="font-size:12px;color:var(--muted);"></div>
         </div>
-
-        <button id="snapBbdBtn" class="btn btn-primary" onclick="scanBBDFromCamera()">
-          📸 Capture &amp; Read Date in Box (AI)
-        </button>
-
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">SAVE TO SECTION</label>
+          <select id="scannedDestinationSelect" onchange="toggleScannedMedFields()">
+            <option value="Fridge">❄️ Pantry: Fridge &amp; Dairy</option>
+            <option value="Produce">🥬 Pantry: Produce</option>
+            <option value="Drinks">🥤 Pantry: Drinks</option>
+            <option value="Spices">🧂 Pantry: Spices &amp; Seasonings</option>
+            <option value="Dry Goods">🌾 Pantry: Dry Goods &amp; Pantry</option>
+            <option value="Medication">💊 Medication Cabinet (Rules &amp; Meds)</option>
+          </select>
+        </div>
+        <div id="scannedMedExtraFields" class="two-col-grid" style="display:none;">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PILLS IN BOTTLE</label>
+            <input id="scannedMedTotalPills" type="number" min="1" class="input" value="30" />
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PILLS PER DOSE</label>
+            <input id="scannedMedDosePills" type="number" min="0.5" step="0.5" class="input" value="1" />
+          </div>
+        </div>
+        <button id="snapBbdBtn" class="btn btn-primary" onclick="scanBBDFromCamera()">📸 Capture &amp; Read Date in Box (AI)</button>
         <img id="ocrCropPreview" class="ocr-preview-strip" alt="Captured date crop" />
-
         <p id="ocrStatusText" style="font-size:12px;color:var(--green-dark);font-weight:600;"></p>
         <p id="ocrRawDebug" style="font-size:11px;color:var(--muted);word-break:break-word;"></p>
-
         <div>
-          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
-            OR PICK / ADJUST BEST BEFORE DATE MANUALLY
-          </label>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">OR PICK / ADJUST BEST BEFORE DATE MANUALLY</label>
           <input id="scannedBbdInput" type="date" class="input" />
-          <p style="font-size:11px;color:var(--muted);margin-top:4px;">
-            Foil, curved pouches, and embossed dates often need manual pick or quick presets.
-          </p>
         </div>
-
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="chip" onclick="setQuickBbdDays(3)">+3 days</button>
           <button class="chip" onclick="setQuickBbdDays(7)">+7 days</button>
           <button class="chip" onclick="setQuickBbdDays(30)">+1 month</button>
+          <button class="chip" onclick="setQuickBbdDays(365)">+1 year</button>
           <button class="chip" onclick="clearScannedBbd()">No date</button>
         </div>
-
         <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:4px;">
           <button class="btn btn-secondary" onclick="backToStep1()">← Rescan</button>
-          <button class="btn btn-primary" onclick="confirmScannedItemWithBBD()">Add to Pantry ✓</button>
+          <button id="confirmScannedBtn" class="btn btn-primary" onclick="confirmScannedItemWithBBD()">Add to Pantry ✓</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MANUAL ADD MODAL -->
+  <!-- MANUAL ADD FOOD MODAL -->
   <div id="manualModal" class="modal-backdrop">
     <div class="modal-card stack-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="font-size:16px;">Add Pantry Item</h3>
+        <h3 style="font-size:16px;">Add Pantry Food</h3>
         <button class="link-btn" onclick="closeManualAdd()">Close</button>
       </div>
       <input id="newItemName" class="input" placeholder="Item name (e.g. Oregano or Brown Rice)" />
@@ -1177,9 +426,7 @@
         <option value="Dry Goods">🌾 Dry Goods &amp; Pantry</option>
       </select>
       <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
-          BEST BEFORE DATE (OPTIONAL)
-        </label>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">BEST BEFORE DATE (OPTIONAL)</label>
         <input id="newItemBbd" type="date" class="input" />
       </div>
       <button class="btn btn-primary" onclick="saveManualItem()">Save to Pantry</button>
@@ -1208,17 +455,33 @@
   <div id="medModal" class="modal-backdrop">
     <div class="modal-card stack-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="medModalTitle" style="font-size:16px;">Add Medication Rule</h3>
+        <h3 id="medModalTitle" style="font-size:16px;">Add Medication</h3>
         <button class="link-btn" onclick="closeMedModal()">Close</button>
       </div>
-
       <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
-          MEDICATION NAME OR LABEL
-        </label>
-        <input id="newMedName" class="input" placeholder="e.g. Morning antibiotic, Thyroid pill, Statin" />
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">MEDICATION / SUPPLEMENT NAME</label>
+        <input id="newMedName" class="input" placeholder="e.g. Morning antibiotic, Vitamin D3, Iron" />
       </div>
-
+      <div class="two-col-grid">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PILLS LEFT</label>
+          <input id="newMedRemaining" type="number" min="0" step="0.5" class="input" value="30" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PILLS PER DOSE</label>
+          <input id="newMedDose" type="number" min="0.5" step="0.5" class="input" value="1" />
+        </div>
+      </div>
+      <div class="two-col-grid">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">STRENGTH / NOTE (OPT.)</label>
+          <input id="newMedStrength" class="input" placeholder="e.g. 500 mg" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">BEST BEFORE DATE</label>
+          <input id="newMedBbd" type="date" class="input" />
+        </div>
+      </div>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <label style="font-size:11px;font-weight:700;color:var(--muted);">ACTIVE DAYS</label>
@@ -1229,23 +492,17 @@
         </div>
         <div class="days-row" id="modalMedDaysRow"></div>
       </div>
-
       <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
-          MEAL SLOT TIMING
-        </label>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">MEAL TIMING</label>
         <select id="newMedSlot">
-          <option value="Breakfast">🌅 Breakfast (Morning dose)</option>
-          <option value="Lunch">☀️ Lunch (Midday dose)</option>
-          <option value="Dinner">🌙 Dinner (Evening dose)</option>
-          <option value="All Day">🕒 All Day (Applies to all meals)</option>
+          <option value="Breakfast">🌅 With Breakfast (Morning)</option>
+          <option value="Lunch">☀️ With Lunch (Midday)</option>
+          <option value="Dinner">🌙 With Dinner (Evening)</option>
+          <option value="All Day">🕒 All Day / Any Meal</option>
         </select>
       </div>
-
       <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">
-          FOOD-DRUG INTERACTION RULE
-        </label>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">FOOD-DRUG INTERACTION RULE</label>
         <select id="newMedAvoid" onchange="updateMedInteractionHint()">
           <option value="dairy">Avoid dairy &amp; high-calcium foods</option>
           <option value="grapefruit">Avoid grapefruit &amp; Seville orange</option>
@@ -1255,51 +512,24 @@
           <option value="none">No food restriction (reminder only)</option>
         </select>
       </div>
-
       <div id="medInteractionHint" class="interaction-hint-box"></div>
-
-      <button class="btn btn-primary" onclick="saveMedRule()">Save Medication Rule</button>
+      <button class="btn btn-primary" onclick="saveMedRule()">Save to Medication Cabinet</button>
     </div>
   </div>
 
   <script>
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const ALLERGIES = ['Peanuts', 'Tree nuts', 'Dairy', 'Eggs', 'Gluten', 'Shellfish'];
-    const PREF_OPTIONS = {
-      Breakfast: ['Balanced', 'Quick', 'High protein'],
-      Lunch: ['Balanced', 'Quick & savory', 'Light'],
-      Dinner: ['Balanced', 'Quick', 'High protein']
-    };
-
+    const PREF_OPTIONS = { Breakfast: ['Balanced', 'Quick', 'High protein'], Lunch: ['Balanced', 'Quick & savory', 'Light'], Dinner: ['Balanced', 'Quick', 'High protein'] };
     const MED_INTERACTIONS = {
-      dairy: {
-        shortLabel: 'Avoid dairy / calcium',
-        hint: 'Calcium in milk, yogurt, and cheese can bind certain antibiotics or thyroid medications and reduce absorption around dose time.'
-      },
-      grapefruit: {
-        shortLabel: 'Avoid grapefruit / citrus',
-        hint: 'Grapefruit blocks digestive enzymes (CYP3A4), which can raise blood levels of several cholesterol and blood-pressure medications.'
-      },
-      vitamin_k: {
-        shortLabel: 'Avoid high-Vitamin K greens',
-        hint: 'Sudden spikes in Vitamin K (spinach, kale, broccoli) can interfere with blood-thinning medications.'
-      },
-      tyramine: {
-        shortLabel: 'Avoid aged / fermented foods',
-        hint: 'Tyramine in aged cheeses, cured meats, and soy sauce can cause blood-pressure spikes with certain medications.'
-      },
-      caffeine: {
-        shortLabel: 'Avoid caffeine / acidic drinks',
-        hint: 'Coffee, tea, and acidic juices can speed up or reduce absorption of certain medications when taken together.'
-      },
-      none: {
-        shortLabel: 'No food restriction',
-        hint: 'Tracked on your schedule without blocking any ingredients from your meal plan.'
-      }
+      dairy: { shortLabel: 'Avoid dairy / calcium', hint: 'Calcium in milk, yogurt, and cheese can bind certain antibiotics or thyroid medications and reduce absorption around dose time.' },
+      grapefruit: { shortLabel: 'Avoid grapefruit / citrus', hint: 'Grapefruit blocks digestive enzymes (CYP3A4), raising blood levels of several cholesterol and blood-pressure meds.' },
+      vitamin_k: { shortLabel: 'Avoid high-Vitamin K greens', hint: 'Sudden spikes in Vitamin K (spinach, kale, broccoli) can interfere with blood-thinning medications.' },
+      tyramine: { shortLabel: 'Avoid aged / fermented foods', hint: 'Tyramine in aged cheeses, cured meats, and soy sauce can cause blood-pressure spikes with certain medications.' },
+      caffeine: { shortLabel: 'Avoid caffeine / acidic drinks', hint: 'Coffee, tea, and acidic juices can alter absorption of certain medications when taken together.' },
+      none: { shortLabel: 'No food restriction', hint: 'Tracked on your schedule and meal reminders without blocking any food ingredients.' }
     };
-
     const AUTO_COLLAPSE_THRESHOLD = 12;
-
     const PANTRY_SECTIONS = [
       { key: 'Fridge', label: '❄️ Fridge & Dairy', headerClass: 'sec-fridge', cardClass: 'zone-fridge', defaultIcon: '🧊' },
       { key: 'Produce', label: '🥬 Produce', headerClass: 'sec-produce', cardClass: 'zone-produce', defaultIcon: '🥦' },
@@ -1307,253 +537,96 @@
       { key: 'Spices', label: '🧂 Spices & Seasonings', headerClass: 'sec-spices', cardClass: 'zone-spices', defaultIcon: '🌿' },
       { key: 'Dry Goods', label: '🌾 Dry Goods & Pantry', headerClass: 'sec-dry', cardClass: 'zone-dry', defaultIcon: '🫙' }
     ];
-
-    const CATEGORY_ICONS = {
-      Fridge: '🧊',
-      Produce: '🥦',
-      Drinks: '🧃',
-      Spices: '🌿',
-      'Dry Goods': '🫙'
-    };
-
+    const CATEGORY_ICONS = { Fridge: '🧊', Produce: '🥦', Drinks: '🧃', Spices: '🌿', 'Dry Goods': '🫙', Medication: '💊' };
     const RECIPES = [
-      {
-        id: 'salmon-rice-bowl',
-        slot: 'Lunch',
-        title: 'Salmon Rice Bowl',
-        prep: '10 min prep',
-        cook: '15 min cook',
-        ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'],
-        extraNeeded: [],
-        allergens: [],
-        avoids: [],
-        steps: [
-          'Rinse brown rice and simmer in salted water until tender; drain.',
-          'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.',
-          'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.',
-          'Serve salmon and carrots over warm brown rice.'
-        ]
-      },
-      {
-        id: 'carrot-oat-porridge',
-        slot: 'Breakfast',
-        title: 'Savory Carrot & Oat Bowl',
-        prep: '5 min prep',
-        cook: '10 min cook',
-        ingredients: ['Rolled Oats', 'Carrots', 'Eggs'],
-        extraNeeded: [],
-        allergens: ['Eggs', 'Gluten'],
-        avoids: [],
-        steps: [
-          'Grate carrots finely and simmer with oats and water or broth.',
-          'Stir in a whisked egg gently over low heat until creamy.',
-          'Season lightly with salt and herbs before serving.'
-        ]
-      },
-      {
-        id: 'garlic-herb-chicken-rice',
-        slot: 'Dinner',
-        title: 'Garlic Herb Chicken & Rice',
-        prep: '10 min prep',
-        cook: '20 min cook',
-        ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'],
-        extraNeeded: [],
-        allergens: [],
-        avoids: ['vitamin_k'],
-        steps: [
-          'Cook brown rice until fluffy.',
-          'Season chicken breast with salt, garlic, and herbs; sear until golden and cooked through.',
-          'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.'
-        ]
-      },
-      {
-        id: 'yogurt-berry-oats',
-        slot: 'Breakfast',
-        title: 'Creamy Yogurt & Oat Cup',
-        prep: '5 min prep',
-        cook: '0 min cook',
-        ingredients: ['Rolled Oats', 'Greek Yogurt'],
-        extraNeeded: ['Berries'],
-        allergens: ['Dairy', 'Gluten'],
-        avoids: ['dairy'],
-        steps: [
-          'Combine rolled oats and Greek yogurt in a bowl.',
-          'Top with berries or sliced fruit and chill for 10 minutes.'
-        ]
-      },
-      {
-        id: 'veggie-egg-scramble',
-        slot: 'Lunch',
-        title: 'Garden Egg & Spinach Scramble',
-        prep: '5 min prep',
-        cook: '8 min cook',
-        ingredients: ['Eggs', 'Spinach'],
-        extraNeeded: ['Whole-grain toast'],
-        allergens: ['Eggs'],
-        avoids: ['vitamin_k'],
-        steps: [
-          'Wilt spinach in a lightly oiled skillet over medium heat.',
-          'Pour in beaten eggs and stir gently until softly set.'
-        ]
-      }
+      { id: 'salmon-rice-bowl', slot: 'Lunch', title: 'Salmon Rice Bowl', prep: '10 min prep', cook: '15 min cook', ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [], allergens: [], avoids: [], steps: ['Rinse brown rice and simmer in salted water until tender; drain.', 'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.', 'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.', 'Serve salmon and carrots over warm brown rice.'] },
+      { id: 'carrot-oat-porridge', slot: 'Breakfast', title: 'Savory Carrot & Oat Bowl', prep: '5 min prep', cook: '10 min cook', ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [], allergens: ['Eggs', 'Gluten'], avoids: [], steps: ['Grate carrots finely and simmer with oats and water or broth.', 'Stir in a whisked egg gently over low heat until creamy.', 'Season lightly with salt and herbs before serving.'] },
+      { id: 'garlic-herb-chicken-rice', slot: 'Dinner', title: 'Garlic Herb Chicken & Rice', prep: '10 min prep', cook: '20 min cook', ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [], allergens: [], avoids: ['vitamin_k'], steps: ['Cook brown rice until fluffy.', 'Season chicken breast with salt, garlic, and herbs; sear until golden.', 'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.'] },
+      { id: 'yogurt-berry-oats', slot: 'Breakfast', title: 'Creamy Yogurt & Oat Cup', prep: '5 min prep', cook: '0 min cook', ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'], allergens: ['Dairy', 'Gluten'], avoids: ['dairy'], steps: ['Combine rolled oats and Greek yogurt in a bowl.', 'Top with berries or sliced fruit and chill for 10 minutes.'] },
+      { id: 'veggie-egg-scramble', slot: 'Lunch', title: 'Garden Egg & Spinach Scramble', prep: '5 min prep', cook: '8 min cook', ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'], allergens: ['Eggs'], avoids: ['vitamin_k'], steps: ['Wilt spinach in a lightly oiled skillet over medium heat.', 'Pour in beaten eggs and stir gently until softly set.'] }
     ];
 
-    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV3';
-    const APP_STATE_KEY = 'pantryPlateAppStateV3';
+    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV4';
+    const APP_STATE_KEY = 'pantryPlateAppStateV4';
     const SESSION_NAV_KEY = 'pantryPlateSessionNavV1';
+    const LANG_LABELS = { en: 'English', fr: 'Français', es: 'Español', uk: 'Українська', ru: 'Русский' };
 
-    function loadBarcodeCache() {
-      try {
-        return JSON.parse(localStorage.getItem(BARCODE_CACHE_KEY) || '{}');
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveBarcodeCache(cache) {
-      try {
-        localStorage.setItem(BARCODE_CACHE_KEY, JSON.stringify(cache));
-      } catch (_) {}
-    }
-
-    function saveSessionNav(screenName, pendingItem = null) {
-      try {
-        sessionStorage.setItem(SESSION_NAV_KEY, JSON.stringify({
-          screen: screenName,
-          pendingScannedItem: pendingItem
-        }));
-      } catch (_) {}
-    }
-
-    function loadSessionNav() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_NAV_KEY) || 'null');
-      } catch (_) {
-        return null;
-      }
-    }
-
+    function loadBarcodeCache() { try { return JSON.parse(localStorage.getItem(BARCODE_CACHE_KEY) || '{}'); } catch (_) { return {}; } }
+    function saveBarcodeCache(c) { try { localStorage.setItem(BARCODE_CACHE_KEY, JSON.stringify(c)); } catch (_) {} }
+    function saveSessionNav(screen, pendingScannedItem = null) { try { sessionStorage.setItem(SESSION_NAV_KEY, JSON.stringify({ screen, pendingScannedItem })); } catch (_) {} }
+    function loadSessionNav() { try { return JSON.parse(sessionStorage.getItem(SESSION_NAV_KEY) || 'null'); } catch (_) { return null; } }
     function isoDatePlusDays(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      const d = new Date(); d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function getExpiryStatusFromBbd(bbd) {
       if (!bbd) return 'fresh';
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = new Date(bbd + 'T00:00:00');
-      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (diffDays <= 2) return 'expiring';
-      if (diffDays <= 5) return 'soon';
-      return 'fresh';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((new Date(bbd + 'T00:00:00') - today) / 86400000);
+      return diffDays <= 2 ? 'expiring' : diffDays <= 5 ? 'soon' : 'fresh';
     }
-
     function formatBbdLabel(bbd) {
       if (!bbd) return 'BBD: —';
       const target = new Date(bbd + 'T00:00:00');
-      if (isNaN(target.getTime())) return `BBD: ${bbd}`;
-      return 'BBD: ' + target.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      return isNaN(target.getTime()) ? `BBD: ${bbd}` : 'BBD: ' + target.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function formatPillCount(count) {
+      const n = Number(count);
+      return isNaN(n) ? '0 pills' : `${n} ${n === 1 ? 'pill' : 'pills'}`;
     }
 
-    const DEFAULT_PANTRY = [
-      { id: '1', name: 'Eggs', category: 'Fridge', qty: '6 count', bbd: isoDatePlusDays(4), icon: '🥚', used: false },
-      { id: '2', name: 'Salmon Fillet', category: 'Fridge', qty: '250g', bbd: isoDatePlusDays(1), icon: '🐟', used: false },
-      { id: '3', name: 'Carrots', category: 'Produce', qty: '1 bag', bbd: isoDatePlusDays(2), icon: '🥕', used: false },
-      { id: '4', name: 'Spinach', category: 'Produce', qty: '150g', bbd: isoDatePlusDays(3), icon: '🥬', used: false },
-      { id: '5', name: 'Oat Milk', category: 'Drinks', qty: '1 L', bbd: isoDatePlusDays(9), icon: '🥛', used: false },
-      { id: '6', name: 'Sparkling Water', category: 'Drinks', qty: '6 cans', bbd: isoDatePlusDays(120), icon: '🫧', used: false },
-      { id: '7', name: 'Paprika & Oregano', category: 'Spices', qty: '2 jars', bbd: isoDatePlusDays(365), icon: '🌿', used: false },
-      { id: '8', name: 'Brown Rice', category: 'Dry Goods', qty: '1 kg', bbd: isoDatePlusDays(90), icon: '🌾', used: false },
-      { id: '9', name: 'Rolled Oats', category: 'Dry Goods', qty: '750g', bbd: isoDatePlusDays(60), icon: '🥣', used: false }
-    ];
-
     const state = {
-      lang: 'en',
-      activeScreen: 'welcome',
-      pantry: DEFAULT_PANTRY,
-      collapsedSections: {},
-      manualCollapseOverride: false,
-      meds: [
-        {
-          id: 'm1',
-          name: 'Morning med',
-          days: ['Mon', 'Wed', 'Fri'],
-          slot: 'Breakfast',
-          avoid: 'dairy'
-        }
+      lang: 'en', activeScreen: 'welcome',
+      pantry: [
+        { id: '1', name: 'Eggs', category: 'Fridge', qty: '6 count', bbd: isoDatePlusDays(4), icon: '🥚', used: false },
+        { id: '2', name: 'Salmon Fillet', category: 'Fridge', qty: '250g', bbd: isoDatePlusDays(1), icon: '🐟', used: false },
+        { id: '3', name: 'Carrots', category: 'Produce', qty: '1 bag', bbd: isoDatePlusDays(2), icon: '🥕', used: false },
+        { id: '4', name: 'Spinach', category: 'Produce', qty: '150g', bbd: isoDatePlusDays(3), icon: '🥬', used: false },
+        { id: '5', name: 'Oat Milk', category: 'Drinks', qty: '1 L', bbd: isoDatePlusDays(9), icon: '🥛', used: false },
+        { id: '6', name: 'Sparkling Water', category: 'Drinks', qty: '6 cans', bbd: isoDatePlusDays(120), icon: '🫧', used: false },
+        { id: '7', name: 'Paprika & Oregano', category: 'Spices', qty: '2 jars', bbd: isoDatePlusDays(365), icon: '🌿', used: false },
+        { id: '8', name: 'Brown Rice', category: 'Dry Goods', qty: '1 kg', bbd: isoDatePlusDays(90), icon: '🌾', used: false },
+        { id: '9', name: 'Rolled Oats', category: 'Dry Goods', qty: '750g', bbd: isoDatePlusDays(60), icon: '🥣', used: false }
       ],
-      editingMedId: null,
-      modalMedDays: ['Mon', 'Wed', 'Fri'],
-      allergies: ['Peanuts'],
-      customAllergies: [],
-      prefs: {
-        Breakfast: 'Balanced',
-        Lunch: 'Quick & savory',
-        Dinner: 'Balanced'
-      },
-      generationMode: 'strict',
-      selectedMenuDay: 'Mon',
-      weeklyMenu: {},
-      cookedMeals: {},
-      feedback: {},
-      savedMeals: {},
-      activeDetailMeal: null,
-      cameraStream: null,
-      imageCapture: null,
-      scanLoopId: null,
-      lastScannedCode: '',
-      pendingUnknownCode: '',
-      pendingScannedItem: null,
-      editingBbdItemId: null
+      collapsedSections: {}, manualCollapseOverride: false,
+      meds: [{ id: 'm1', name: 'Morning med', strength: '500 mg', remaining: 24, dose: 1, bbd: isoDatePlusDays(180), days: ['Mon', 'Wed', 'Fri'], slot: 'Breakfast', avoid: 'dairy' }],
+      selectedRulesDay: 'Mon', filterMedsBySelectedDay: false, editingMedId: null, modalMedDays: ['Mon', 'Wed', 'Fri'],
+      allergies: ['Peanuts'], customAllergies: [],
+      prefs: { Breakfast: 'Balanced', Lunch: 'Quick & savory', Dinner: 'Balanced' },
+      generationMode: 'strict', selectedMenuDay: 'Mon', weeklyMenu: {},
+      cookedMeals: {}, takenDoseLogs: {}, feedback: {}, savedMeals: {},
+      activeDetailMeal: null, cameraStream: null, imageCapture: null, scanLoopId: null,
+      scannerMode: 'food', lastScannedCode: '', pendingUnknownCode: '', pendingScannedItem: null, editingBbdItemId: null
     };
 
     function applyAutoCollapseRuleIfNeeded() {
       if (state.manualCollapseOverride) return;
       const shouldCollapse = state.pantry.length >= AUTO_COLLAPSE_THRESHOLD;
-      PANTRY_SECTIONS.forEach(sec => {
-        state.collapsedSections[sec.key] = shouldCollapse;
-      });
+      PANTRY_SECTIONS.forEach(sec => { state.collapsedSections[sec.key] = shouldCollapse; });
     }
-
     function normalizeMedRecord(m) {
       return {
-        id: m.id || String(Date.now() + Math.random()),
-        name: m.name || 'Medication',
-        days: Array.isArray(m.days) && m.days.length ? m.days : [...DAYS],
-        slot: m.slot || 'Breakfast',
-        avoid: m.avoid || 'none'
+        id: m.id || String(Date.now() + Math.random()), name: m.name || 'Medication', strength: m.strength || '',
+        remaining: typeof m.remaining === 'number' && !isNaN(m.remaining) ? m.remaining : 30,
+        dose: typeof m.dose === 'number' && m.dose > 0 ? m.dose : 1,
+        bbd: m.bbd || '', days: Array.isArray(m.days) && m.days.length ? m.days : [...DAYS],
+        slot: m.slot || 'Breakfast', avoid: m.avoid || 'none'
       };
     }
-
     function persistAppState() {
       try {
         localStorage.setItem(APP_STATE_KEY, JSON.stringify({
-          lang: state.lang,
-          pantry: state.pantry,
-          collapsedSections: state.collapsedSections,
-          manualCollapseOverride: state.manualCollapseOverride,
-          meds: state.meds,
-          allergies: state.allergies,
-          customAllergies: state.customAllergies,
-          prefs: state.prefs,
-          generationMode: state.generationMode,
-          cookedMeals: state.cookedMeals,
-          feedback: state.feedback,
-          savedMeals: state.savedMeals
+          lang: state.lang, pantry: state.pantry, collapsedSections: state.collapsedSections, manualCollapseOverride: state.manualCollapseOverride,
+          meds: state.meds, allergies: state.allergies, customAllergies: state.customAllergies, prefs: state.prefs,
+          generationMode: state.generationMode, cookedMeals: state.cookedMeals, takenDoseLogs: state.takenDoseLogs,
+          feedback: state.feedback, savedMeals: state.savedMeals
         }));
       } catch (_) {}
     }
-
     function hydrateAppState() {
       try {
-        const raw = localStorage.getItem(APP_STATE_KEY);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
+        const saved = JSON.parse(localStorage.getItem(APP_STATE_KEY) || 'null');
+        if (!saved) return;
         if (saved.lang) state.lang = saved.lang;
         if (Array.isArray(saved.pantry) && saved.pantry.length) state.pantry = saved.pantry;
         if (saved.collapsedSections) state.collapsedSections = saved.collapsedSections;
@@ -1564,18 +637,11 @@
         if (saved.prefs) state.prefs = saved.prefs;
         if (saved.generationMode) state.generationMode = saved.generationMode;
         if (saved.cookedMeals) state.cookedMeals = saved.cookedMeals;
+        if (saved.takenDoseLogs) state.takenDoseLogs = saved.takenDoseLogs;
         if (saved.feedback) state.feedback = saved.feedback;
         if (saved.savedMeals) state.savedMeals = saved.savedMeals;
       } catch (_) {}
     }
-
-    const LANG_LABELS = {
-      en: 'English',
-      fr: 'Français',
-      es: 'Español',
-      uk: 'Українська',
-      ru: 'Русский'
-    };
 
     function setLanguage(lang) {
       state.lang = lang;
@@ -1585,7 +651,6 @@
       persistAppState();
       if (state.activeDetailMeal) renderMealDetail();
     }
-
     function showScreen(name) {
       state.activeScreen = name;
       saveSessionNav(name, state.pendingScannedItem);
@@ -1601,64 +666,39 @@
       if (status === 'soon') return '<span class="badge badge-soon">Use soon</span>';
       return '<span class="badge badge-fresh">Fresh</span>';
     }
-
-    function normalizeSectionKey(category) {
-      if (category === 'Fridge' || category === 'Dairy' || category === 'Protein') return 'Fridge';
-      if (category === 'Produce') return 'Produce';
-      if (category === 'Drinks') return 'Drinks';
-      if (category === 'Spices') return 'Spices';
+    function normalizeSectionKey(cat) {
+      if (cat === 'Medication') return 'Medication';
+      if (cat === 'Fridge' || cat === 'Dairy' || cat === 'Protein') return 'Fridge';
+      if (cat === 'Produce') return 'Produce';
+      if (cat === 'Drinks') return 'Drinks';
+      if (cat === 'Spices') return 'Spices';
       return 'Dry Goods';
     }
-
     function toggleSectionCollapse(secKey) {
-      const searching = Boolean((document.getElementById('pantrySearch').value || '').trim());
-      if (searching) return;
+      if ((document.getElementById('pantrySearch').value || '').trim()) return;
       state.manualCollapseOverride = true;
       state.collapsedSections[secKey] = !state.collapsedSections[secKey];
-      persistAppState();
-      renderPantry();
+      persistAppState(); renderPantry();
     }
-
     function setAllSectionsCollapsed(collapsed) {
       state.manualCollapseOverride = true;
-      PANTRY_SECTIONS.forEach(sec => {
-        state.collapsedSections[sec.key] = collapsed;
-      });
-      persistAppState();
-      renderPantry();
+      PANTRY_SECTIONS.forEach(sec => { state.collapsedSections[sec.key] = collapsed; });
+      persistAppState(); renderPantry();
     }
-
     function renderPantry() {
-      const rawSearch = document.getElementById('pantrySearch').value || '';
-      const q = rawSearch.toLowerCase().trim();
+      const q = (document.getElementById('pantrySearch').value || '').toLowerCase().trim();
       const isSearching = q.length > 0;
-
-      const filtered = state.pantry.filter(i =>
-        i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)
-      );
-
+      const filtered = state.pantry.filter(i => i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
       const autoModeActive = !state.manualCollapseOverride && state.pantry.length >= AUTO_COLLAPSE_THRESHOLD;
-      document.getElementById('pantryCountSub').textContent =
-        `${state.pantry.length} items tracked across 5 sections`;
-      document.getElementById('pantryCollapseHint').textContent = isSearching
-        ? 'Showing matching items'
-        : autoModeActive
-          ? `Auto-folded (${AUTO_COLLAPSE_THRESHOLD}+ items) • tap arrow to open`
-          : 'Tap section arrow to expand/collapse';
-
+      document.getElementById('pantryCountSub').textContent = `${state.pantry.length} food items tracked across 5 sections`;
+      document.getElementById('pantryCollapseHint').textContent = isSearching ? 'Showing matching items' : autoModeActive ? `Auto-folded (${AUTO_COLLAPSE_THRESHOLD}+ items)` : 'Tap section arrow to expand/collapse';
       const list = document.getElementById('pantryList');
-      if (filtered.length === 0) {
-        list.innerHTML = '<div class="card" style="margin-top:10px;"><p class="screen-sub" style="margin:0;">No matching pantry items.</p></div>';
-        return;
-      }
-
+      if (!filtered.length) { list.innerHTML = '<div class="card" style="margin-top:10px;"><p class="screen-sub" style="margin:0;">No matching pantry items.</p></div>'; return; }
       list.innerHTML = PANTRY_SECTIONS.map(sec => {
         const itemsInSec = filtered.filter(i => normalizeSectionKey(i.category) === sec.key);
-        if (itemsInSec.length === 0) return '';
-
+        if (!itemsInSec.length) return '';
         const isCollapsed = isSearching ? false : Boolean(state.collapsedSections[sec.key]);
         const expiringCount = itemsInSec.filter(i => !i.used && getExpiryStatusFromBbd(i.bbd) === 'expiring').length;
-
         const cardsHtml = itemsInSec.map(item => {
           const status = getExpiryStatusFromBbd(item.bbd);
           return `
@@ -1666,51 +706,30 @@
               <div class="pantry-left">
                 <div class="item-icon">${item.icon || sec.defaultIcon}</div>
                 <div>
-                  <div class="item-name-row">
-                    <span class="item-name" style="text-decoration:${item.used ? 'line-through' : 'none'}">${item.name}</span>
-                    ${expiryBadge(status)}
-                  </div>
+                  <div class="item-name-row"><span class="item-name" style="text-decoration:${item.used ? 'line-through' : 'none'}">${item.name}</span>${expiryBadge(status)}</div>
                   <div class="item-meta">${item.qty}</div>
                 </div>
               </div>
               <div class="pantry-right">
-                <span class="bbd-corner ${status}" onclick="openEditBbd('${item.id}')" title="Tap to edit Best Before Date">
-                  ${formatBbdLabel(item.bbd)}
-                </span>
-                <button class="check-circle ${item.used ? 'done' : ''}" onclick="togglePantryItem('${item.id}')" title="Mark used">✓</button>
+                <span class="bbd-corner ${status}" onclick="openEditBbd('${item.id}')">${formatBbdLabel(item.bbd)}</span>
+                <button class="check-circle ${item.used ? 'done' : ''}" onclick="togglePantryItem('${item.id}')">✓</button>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
-
         return `
           <div class="pantry-section">
             <button type="button" class="section-header ${sec.headerClass}" onclick="toggleSectionCollapse('${sec.key}')">
-              <span class="section-header-left">
-                <span class="chev ${isCollapsed ? 'collapsed' : ''}">▾</span>
-                <span>${sec.label}</span>
-              </span>
-              <span class="section-header-right">
-                ${expiringCount > 0 ? `<span class="section-alert">${expiringCount} soon</span>` : ''}
-                <span class="section-count">${itemsInSec.length}</span>
-              </span>
+              <span class="section-header-left"><span class="chev ${isCollapsed ? 'collapsed' : ''}">▾</span><span>${sec.label}</span></span>
+              <span class="section-header-right">${expiringCount > 0 ? `<span class="section-alert">${expiringCount} soon</span>` : ''}<span class="section-count">${itemsInSec.length}</span></span>
             </button>
-            <div class="section-items ${isCollapsed ? 'collapsed' : ''}">
-              ${cardsHtml}
-            </div>
-          </div>
-        `;
+            <div class="section-items ${isCollapsed ? 'collapsed' : ''}">${cardsHtml}</div>
+          </div>`;
       }).join('');
     }
-
     function togglePantryItem(id) {
       const item = state.pantry.find(x => x.id === id);
-      if (!item) return;
-      item.used = !item.used;
-      persistAppState();
-      renderPantry();
+      if (item) { item.used = !item.used; persistAppState(); renderPantry(); }
     }
-
     function openEditBbd(itemId) {
       const item = state.pantry.find(x => x.id === itemId);
       if (!item) return;
@@ -1719,89 +738,43 @@
       document.getElementById('editBbdInput').value = item.bbd || '';
       document.getElementById('editBbdModal').classList.add('open');
     }
-
-    function closeEditBbd() {
-      state.editingBbdItemId = null;
-      document.getElementById('editBbdModal').classList.remove('open');
-    }
-
-    function setEditQuickDays(days) {
-      document.getElementById('editBbdInput').value = isoDatePlusDays(days);
-    }
-
+    function closeEditBbd() { state.editingBbdItemId = null; document.getElementById('editBbdModal').classList.remove('open'); }
+    function setEditQuickDays(days) { document.getElementById('editBbdInput').value = isoDatePlusDays(days); }
     function saveEditedBbd() {
       const item = state.pantry.find(x => x.id === state.editingBbdItemId);
-      if (item) {
-        item.bbd = document.getElementById('editBbdInput').value || '';
-        persistAppState();
-      }
-      closeEditBbd();
-      renderPantry();
+      if (item) { item.bbd = document.getElementById('editBbdInput').value || ''; persistAppState(); }
+      closeEditBbd(); renderPantry();
     }
-
-    function openManualAdd() {
-      document.getElementById('newItemBbd').value = '';
-      document.getElementById('manualModal').classList.add('open');
-    }
-
-    function closeManualAdd() {
-      document.getElementById('manualModal').classList.remove('open');
-    }
-
+    function openManualAdd() { document.getElementById('newItemBbd').value = ''; document.getElementById('manualModal').classList.add('open'); }
+    function closeManualAdd() { document.getElementById('manualModal').classList.remove('open'); }
     function saveManualItem() {
       const name = document.getElementById('newItemName').value.trim();
       if (!name) return;
       const qty = document.getElementById('newItemQty').value.trim() || '1 unit';
       const category = document.getElementById('newItemCategory').value;
       const bbd = document.getElementById('newItemBbd').value || '';
-      state.pantry.unshift({
-        id: String(Date.now()),
-        name,
-        category,
-        qty,
-        bbd,
-        icon: CATEGORY_ICONS[category] || '🥫',
-        used: false
-      });
-      document.getElementById('newItemName').value = '';
-      document.getElementById('newItemQty').value = '';
-      document.getElementById('newItemBbd').value = '';
-      applyAutoCollapseRuleIfNeeded();
-      persistAppState();
-      closeManualAdd();
-      renderPantry();
+      state.pantry.unshift({ id: String(Date.now()), name, category, qty, bbd, icon: CATEGORY_ICONS[category] || '🥫', used: false });
+      document.getElementById('newItemName').value = ''; document.getElementById('newItemQty').value = ''; document.getElementById('newItemBbd').value = '';
+      applyAutoCollapseRuleIfNeeded(); persistAppState(); closeManualAdd(); renderPantry();
     }
 
-    function mapCategoryFromTags(tags = []) {
-      const joined = tags.join(' ').toLowerCase();
-      if (/spice|seasoning|herb|paprika|cumin|cinnamon|oregano|thyme|basil|pepper|turmeric|curry|clove|nutmeg|coriander|épice|herbe/.test(joined)) return 'Spices';
-      if (/beverage|drink|juice|soda|water|tea|coffee|boisson|jus|eau/.test(joined)) return 'Drinks';
-      if (/milk|cheese|yogurt|butter|cream|egg|dairy|chicken|beef|pork|fish|salmon|tuna|meat|turkey|shrimp|lait|fromage|yaourt|viande|poisson/.test(joined)) return 'Fridge';
-      if (/vegetable|fruit|carrot|spinach|apple|banana|tomato|produce|legume/.test(joined)) return 'Produce';
+    function mapCategoryFromTags(tags = [], forceMed = false) {
+      if (forceMed) return 'Medication';
+      const j = tags.join(' ').toLowerCase();
+      if (/vitamin|supplement|tablet|capsule|medicine|medication|ibuprofen|acetaminophen|melatonin|probiotic|omega-3|mg\b|iu\b/.test(j)) return 'Medication';
+      if (/spice|seasoning|herb|paprika|cumin|cinnamon|oregano|thyme|basil|pepper|turmeric|curry/.test(j)) return 'Spices';
+      if (/beverage|drink|juice|soda|water|tea|coffee/.test(j)) return 'Drinks';
+      if (/milk|cheese|yogurt|butter|cream|egg|dairy|chicken|beef|pork|fish|salmon|tuna|meat/.test(j)) return 'Fridge';
+      if (/vegetable|fruit|carrot|spinach|apple|banana|tomato|produce/.test(j)) return 'Produce';
       return 'Dry Goods';
     }
-
-    function stopCameraScanLoop() {
-      if (state.scanLoopId) {
-        cancelAnimationFrame(state.scanLoopId);
-        state.scanLoopId = null;
-      }
-    }
-
+    function stopCameraScanLoop() { if (state.scanLoopId) { cancelAnimationFrame(state.scanLoopId); state.scanLoopId = null; } }
     async function startLiveBarcodeDetection(video) {
       if (!('BarcodeDetector' in window)) return;
       let detector;
-      try {
-        detector = new BarcodeDetector({
-          formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128']
-        });
-      } catch (_) {
-        return;
-      }
-
+      try { detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] }); } catch (_) { return; }
       const tick = async () => {
-        if (!document.getElementById('scannerModal').classList.contains('open')) return;
-        if (state.pendingScannedItem) return;
+        if (!document.getElementById('scannerModal').classList.contains('open') || state.pendingScannedItem) return;
         if (video.readyState >= 2) {
           try {
             const barcodes = await detector.detect(video);
@@ -1810,7 +783,7 @@
               if (rawVal && rawVal !== state.lastScannedCode) {
                 state.lastScannedCode = rawVal;
                 document.getElementById('barcodeInput').value = rawVal;
-                document.getElementById('scannerStatus').textContent = `Detected ${rawVal} — looking up product...`;
+                document.getElementById('scannerStatus').textContent = `Detected ${rawVal} — looking up item...`;
                 await lookupBarcode(rawVal);
                 return;
               }
@@ -1819,437 +792,186 @@
         }
         state.scanLoopId = requestAnimationFrame(tick);
       };
-
       state.scanLoopId = requestAnimationFrame(tick);
     }
-
-    async function openScanner() {
-      state.lastScannedCode = '';
-      state.pendingUnknownCode = '';
-      state.pendingScannedItem = null;
+    async function openScanner(mode = 'food') {
+      state.scannerMode = mode; state.lastScannedCode = ''; state.pendingUnknownCode = ''; state.pendingScannedItem = null;
       saveSessionNav(state.activeScreen, null);
-      document.getElementById('scannerModalTitle').textContent = 'Step 1: Scan UPC Barcode';
+      document.getElementById('scannerModalTitle').textContent = mode === 'med' ? 'Step 1: Scan Medication Barcode' : 'Step 1: Scan Food UPC Barcode';
       document.getElementById('step1BarcodeControls').style.display = 'block';
       document.getElementById('step2BBDControls').style.display = 'none';
       document.getElementById('bbdAimOverlay').classList.remove('active');
       document.getElementById('ocrCropPreview').style.display = 'none';
       document.getElementById('ocrRawDebug').textContent = '';
       document.getElementById('unknownBarcodeBox').style.display = 'none';
+      document.getElementById('fallbackItemCategory').value = mode === 'med' ? 'Medication' : 'Fridge';
       document.getElementById('scannerModal').classList.add('open');
-
       const status = document.getElementById('scannerStatus');
       const video = document.getElementById('cameraPreview');
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = 'Camera API unavailable on this browser; type a UPC or pick a sample below.';
-        return;
-      }
-
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status.textContent = 'Camera unavailable; type a UPC or pick a sample below.'; return; }
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 }
-          },
-          audio: false
-        });
-        state.cameraStream = stream;
-        video.srcObject = stream;
-
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        state.cameraStream = stream; video.srcObject = stream;
         const track = stream.getVideoTracks()[0];
-        if (track && 'ImageCapture' in window) {
-          try {
-            state.imageCapture = new ImageCapture(track);
-          } catch (_) {
-            state.imageCapture = null;
-          }
-        }
-        if (track && track.getCapabilities) {
-          try {
-            const caps = track.getCapabilities();
-            if (caps.focusMode && caps.focusMode.includes('continuous')) {
-              await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-            }
-          } catch (_) {}
-        }
-
-        status.textContent = 'HD Camera ready. Point at a barcode or enter a UPC below.';
+        if (track && 'ImageCapture' in window) { try { state.imageCapture = new ImageCapture(track); } catch (_) { state.imageCapture = null; } }
+        status.textContent = mode === 'med' ? 'Camera ready. Point at medication bottle barcode.' : 'Camera ready. Point at food barcode.';
         startLiveBarcodeDetection(video);
-      } catch (_) {
-        status.textContent = 'Camera permission blocked or unavailable; type a UPC or pick a sample below.';
-      }
+      } catch (_) { status.textContent = 'Camera blocked; type a UPC or pick a sample below.'; }
     }
-
     function closeScanner() {
       stopCameraScanLoop();
-      if (state.cameraStream) {
-        state.cameraStream.getTracks().forEach(t => t.stop());
-        state.cameraStream = null;
-      }
-      state.imageCapture = null;
-      state.pendingScannedItem = null;
+      if (state.cameraStream) { state.cameraStream.getTracks().forEach(t => t.stop()); state.cameraStream = null; }
+      state.imageCapture = null; state.pendingScannedItem = null;
       saveSessionNav(state.activeScreen, null);
       document.getElementById('bbdAimOverlay').classList.remove('active');
       document.getElementById('scannerModal').classList.remove('open');
     }
-
+    function toggleScannedMedFields() {
+      const isMed = document.getElementById('scannedDestinationSelect').value === 'Medication';
+      document.getElementById('scannedMedExtraFields').style.display = isMed ? 'grid' : 'none';
+      document.getElementById('confirmScannedBtn').textContent = isMed ? 'Add to Med Cabinet ✓' : 'Add to Pantry ✓';
+    }
     function prepareStep2BBD(name, category, qty, customIcon) {
       stopCameraScanLoop();
-      const normalizedCat = normalizeSectionKey(category);
-      state.pendingScannedItem = {
-        name,
-        category: normalizedCat,
-        qty: qty || '1 item',
-        icon: customIcon || CATEGORY_ICONS[normalizedCat] || '🥫'
-      };
+      const effectiveCategory = state.scannerMode === 'med' ? 'Medication' : normalizeSectionKey(category);
+      state.pendingScannedItem = { name, category: effectiveCategory, qty: qty || '1 item', icon: customIcon || CATEGORY_ICONS[effectiveCategory] || '🥫' };
       saveSessionNav(state.activeScreen, state.pendingScannedItem);
       document.getElementById('scannerModalTitle').textContent = 'Step 2: Best Before Date';
-      document.getElementById('scannerStatus').textContent =
-        'Line up the printed Best Before Date inside the green box and tap Capture.';
+      document.getElementById('scannerStatus').textContent = 'Align printed Best Before Date inside the green box and tap Capture.';
       document.getElementById('step1BarcodeControls').style.display = 'none';
       document.getElementById('step2BBDControls').style.display = 'block';
       document.getElementById('bbdAimOverlay').classList.add('active');
       document.getElementById('ocrCropPreview').style.display = 'none';
       document.getElementById('pendingProductBanner').textContent = `${state.pendingScannedItem.icon} ${name}`;
-      document.getElementById('pendingProductSub').textContent = `${normalizedCat} • ${state.pendingScannedItem.qty}`;
+      document.getElementById('pendingProductSub').textContent = `${effectiveCategory} • ${state.pendingScannedItem.qty}`;
+      document.getElementById('scannedDestinationSelect').value = effectiveCategory;
+      const pillMatch = String(qty || '').match(/(\d+)\s*(?:pill|tablet|cap|softgel|gumm)/i);
+      document.getElementById('scannedMedTotalPills').value = pillMatch ? pillMatch[1] : '30';
+      document.getElementById('scannedMedDosePills').value = '1';
+      toggleScannedMedFields();
       document.getElementById('ocrStatusText').textContent = '';
       document.getElementById('ocrRawDebug').textContent = '';
       document.getElementById('scannedBbdInput').value = '';
     }
-
     function backToStep1() {
-      state.pendingScannedItem = null;
-      state.lastScannedCode = '';
+      state.pendingScannedItem = null; state.lastScannedCode = '';
       saveSessionNav(state.activeScreen, null);
-      document.getElementById('scannerModalTitle').textContent = 'Step 1: Scan UPC Barcode';
-      document.getElementById('scannerStatus').textContent = 'HD Camera ready. Point at a barcode or enter a UPC below.';
+      document.getElementById('scannerModalTitle').textContent = state.scannerMode === 'med' ? 'Step 1: Scan Medication Barcode' : 'Step 1: Scan Food UPC Barcode';
       document.getElementById('bbdAimOverlay').classList.remove('active');
       document.getElementById('step2BBDControls').style.display = 'none';
       document.getElementById('step1BarcodeControls').style.display = 'block';
-      const video = document.getElementById('cameraPreview');
-      if (state.cameraStream) startLiveBarcodeDetection(video);
+      if (state.cameraStream) startLiveBarcodeDetection(document.getElementById('cameraPreview'));
     }
-
-    function setQuickBbdDays(days) {
-      document.getElementById('scannedBbdInput').value = isoDatePlusDays(days);
-      document.getElementById('ocrStatusText').textContent = `Set to ${formatBbdLabel(document.getElementById('scannedBbdInput').value)}`;
-    }
-
-    function clearScannedBbd() {
-      document.getElementById('scannedBbdInput').value = '';
-      document.getElementById('ocrStatusText').textContent = 'Cleared date (will save without BBD).';
-    }
-
+    function setQuickBbdDays(days) { document.getElementById('scannedBbdInput').value = isoDatePlusDays(days); document.getElementById('ocrStatusText').textContent = `Set to ${formatBbdLabel(document.getElementById('scannedBbdInput').value)}`; }
+    function clearScannedBbd() { document.getElementById('scannedBbdInput').value = ''; document.getElementById('ocrStatusText').textContent = 'Cleared date.'; }
     function confirmScannedItemWithBBD() {
       if (!state.pendingScannedItem) return;
       const bbd = document.getElementById('scannedBbdInput').value || '';
-      state.pantry.unshift({
-        id: String(Date.now()),
-        name: state.pendingScannedItem.name,
-        category: state.pendingScannedItem.category,
-        qty: state.pendingScannedItem.qty,
-        bbd,
-        icon: state.pendingScannedItem.icon,
-        used: false
-      });
+      const destination = document.getElementById('scannedDestinationSelect').value;
+      if (destination === 'Medication') {
+        const totalPills = Math.max(1, parseFloat(document.getElementById('scannedMedTotalPills').value) || 30);
+        const dosePills = Math.max(0.5, parseFloat(document.getElementById('scannedMedDosePills').value) || 1);
+        const newMed = { id: String(Date.now()), name: state.pendingScannedItem.name, strength: '', remaining: totalPills, dose: dosePills, bbd, days: [...DAYS], slot: 'Breakfast', avoid: 'none' };
+        state.meds.unshift(newMed);
+        document.getElementById('barcodeInput').value = '';
+        persistAppState(); closeScanner(); renderRules(); generateWeeklyMenu(); showScreen('rules'); openMedModal(newMed.id);
+        return;
+      }
+      state.pantry.unshift({ id: String(Date.now()), name: state.pendingScannedItem.name, category: destination, qty: state.pendingScannedItem.qty, bbd, icon: CATEGORY_ICONS[destination] || state.pendingScannedItem.icon, used: false });
       document.getElementById('barcodeInput').value = '';
-      applyAutoCollapseRuleIfNeeded();
-      persistAppState();
-      closeScanner();
-      renderPantry();
+      applyAutoCollapseRuleIfNeeded(); persistAppState(); closeScanner(); renderPantry(); showScreen('pantry');
     }
-
     function parsePrintedDateFromText(rawText) {
-      const cleaned = rawText
-        .toUpperCase()
-        .replace(/\|/g, '1')
-        .replace(/O(?=\d)/g, '0')
-        .replace(/(?<=\d)O/g, '0')
-        .replace(/\b(?:BB|BBD|BEST\s*BEFORE|MEILLEUR\s*AVANT|MA|EXP|EXPIRY|USE\s*BY)\b[:\.\-\s]*/g, ' ');
-
-      const months = {
-        JAN: '01', JA: '01',
-        FEB: '02', FE: '02', FEV: '02',
-        MAR: '03', MR: '03',
-        APR: '04', AL: '04', AVR: '04',
-        MAY: '05', MA: '05', MAI: '05',
-        JUN: '06', JN: '06', JUIN: '06',
-        JUL: '07', JL: '07', JUIL: '07',
-        AUG: '08', AU: '08', AOU: '08',
-        SEP: '09', SE: '09', SEPT: '09',
-        OCT: '10', OC: '10',
-        NOV: '11', NO: '11',
-        DEC: '12', DE: '12'
-      };
-
-      const monthPattern = '(?:JAN|JA|FEB|FEV|FE|MAR|MR|APR|AL|AVR|MAY|MA|MAI|JUN|JN|JUIN|JUL|JL|JUIL|AUG|AU|AOU|SEP|SEPT|SE|OCT|OC|NOV|NO|DEC|DE)';
-
+      const cleaned = rawText.toUpperCase().replace(/\|/g, '1').replace(/O(?=\d)/g, '0').replace(/(?<=\d)O/g, '0').replace(/\b(?:BB|BBD|BEST\s*BEFORE|MEILLEUR\s*AVANT|MA|EXP|EXPIRY|USE\s*BY)\b[:\.\-\s]*/g, ' ');
+      const months = { JAN: '01', JA: '01', FEB: '02', FE: '02', FEV: '02', MAR: '03', MR: '03', APR: '04', AL: '04', AVR: '04', MAY: '05', MA: '05', MAI: '05', JUN: '06', JN: '06', JUIN: '06', JUL: '07', JL: '07', JUIL: '07', AUG: '08', AU: '08', AOU: '08', SEP: '09', SE: '09', SEPT: '09', OCT: '10', OC: '10', NOV: '11', NO: '11', DEC: '12', DE: '12' };
+      const mp = '(?:JAN|JA|FEB|FEV|FE|MAR|MR|APR|AL|AVR|MAY|MA|MAI|JUN|JN|JUIN|JUL|JL|JUIL|AUG|AU|AOU|SEP|SEPT|SE|OCT|OC|NOV|NO|DEC|DE)';
       let m = cleaned.match(/\b(202\d|203\d)[\/\-\.\s]+(0[1-9]|1[0-2])[\/\-\.\s]+(0[1-9]|[12]\d|3[01])\b/);
       if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-
-      m = cleaned.match(/\b(202\d|203\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/);
-      if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-
-      m = cleaned.match(new RegExp(`\\b(202\\d|203\\d|2\\d)[\\s\\-\\/\\.]*(${monthPattern})[\\s\\-\\/\\.]*(0[1-9]|[12]\\d|3[01])\\b`));
-      if (m) {
-        const yr = m[1].length === 2 ? `20${m[1]}` : m[1];
-        const mo = months[m[2]];
-        if (mo) return `${yr}-${mo}-${m[3]}`;
-      }
-
-      m = cleaned.match(new RegExp(`\\b(0[1-9]|[12]\\d|3[01])[\\s\\-\\/\\.]*(${monthPattern})[\\s\\-\\/\\.]*(202\\d|203\\d|2\\d)\\b`));
-      if (m) {
-        const yr = m[3].length === 2 ? `20${m[3]}` : m[3];
-        const mo = months[m[2]];
-        if (mo) return `${yr}-${mo}-${m[1]}`;
-      }
-
-      m = cleaned.match(new RegExp(`\\b(${monthPattern})[\\s\\-\\/\\.]*(202\\d|203\\d)\\b`));
-      if (m) {
-        const mo = months[m[1]];
-        if (mo) return `${m[2]}-${mo}-28`;
-      }
-      m = cleaned.match(/\b(0[1-9]|1[0-2])[\/\-\.](202\d|203\d)\b/);
-      if (m) return `${m[2]}-${m[1]}-28`;
-
-      m = cleaned.match(/\b(0[1-9]|[12]\d|3[01])[\/\-\.](0[1-9]|[12]\d|3[01])[\/\-\.](202\d|203\d|2\d)\b/);
-      if (m) {
-        const yr = m[3].length === 2 ? `20${m[3]}` : m[3];
-        const first = parseInt(m[1], 10);
-        const mo = first > 12 ? m[2] : m[1];
-        const dy = first > 12 ? m[1] : m[2];
-        if (parseInt(mo, 10) <= 12 && parseInt(dy, 10) <= 31) {
-          return `${yr}-${mo}-${dy}`;
-        }
-      }
-
+      m = cleaned.match(new RegExp(`\\b(202\\d|203\\d|2\\d)[\\s\\-\\/\\.]*(${mp})[\\s\\-\\/\\.]*(0[1-9]|[12]\\d|3[01])\\b`));
+      if (m && months[m[2]]) return `${m[1].length === 2 ? '20' + m[1] : m[1]}-${months[m[2]]}-${m[3]}`;
+      m = cleaned.match(new RegExp(`\\b(0[1-9]|[12]\\d|3[01])[\\s\\-\\/\\.]*(${mp})[\\s\\-\\/\\.]*(202\\d|203\\d|2\\d)\\b`));
+      if (m && months[m[2]]) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${months[m[2]]}-${m[1]}`;
+      m = cleaned.match(new RegExp(`\\b(${mp})[\\s\\-\\/\\.]*(202\\d|203\\d)\\b`));
+      if (m && months[m[1]]) return `${m[2]}-${months[m[1]]}-28`;
       return null;
     }
-
-    function buildEnhancedDateCanvases(sourceDrawable, srcWidth, srcHeight) {
-      const cropW = Math.max(120, Math.round(srcWidth * 0.84));
-      const cropH = Math.max(60, Math.round(srcHeight * 0.36));
-      const cropX = Math.round((srcWidth - cropW) / 2);
-      const cropY = Math.round((srcHeight - cropH) / 2);
-
-      const scale = cropW < 900 ? 2 : 1;
-      const w = cropW * scale;
-      const h = cropH * scale;
-
-      const softCanvas = document.getElementById('ocrCanvas');
-      softCanvas.width = w;
-      softCanvas.height = h;
-      const softCtx = softCanvas.getContext('2d', { willReadFrequently: true });
-      softCtx.imageSmoothingEnabled = true;
-      softCtx.drawImage(sourceDrawable, cropX, cropY, cropW, cropH, 0, 0, w, h);
-
-      const softData = softCtx.getImageData(0, 0, w, h);
-      const sd = softData.data;
-
-      const hardCanvas = document.getElementById('ocrCanvasAlt');
-      hardCanvas.width = w;
-      hardCanvas.height = h;
-      const hardCtx = hardCanvas.getContext('2d', { willReadFrequently: true });
-      const hardData = hardCtx.createImageData(w, h);
-      const hd = hardData.data;
-
-      let minLum = 255;
-      let maxLum = 0;
-      const lums = new Uint8Array(w * h);
-
+    function buildEnhancedDateCanvases(src, sw, sh) {
+      const cw = Math.max(120, Math.round(sw * 0.84)), ch = Math.max(60, Math.round(sh * 0.36));
+      const cx = Math.round((sw - cw) / 2), cy = Math.round((sh - ch) / 2), scale = cw < 900 ? 2 : 1;
+      const w = cw * scale, h = ch * scale;
+      const soft = document.getElementById('ocrCanvas'); soft.width = w; soft.height = h;
+      const sCtx = soft.getContext('2d', { willReadFrequently: true }); sCtx.drawImage(src, cx, cy, cw, ch, 0, 0, w, h);
+      const sData = sCtx.getImageData(0, 0, w, h), sd = sData.data;
+      const hard = document.getElementById('ocrCanvasAlt'); hard.width = w; hard.height = h;
+      const hCtx = hard.getContext('2d', { willReadFrequently: true }), hData = hCtx.createImageData(w, h), hd = hData.data;
+      let minL = 255, maxL = 0; const lums = new Uint8Array(w * h);
+      for (let i = 0, p = 0; i < sd.length; i += 4, p++) { const l = Math.round(0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]); lums[p] = l; if (l < minL) minL = l; if (l > maxL) maxL = l; }
+      const rng = Math.max(1, maxL - minL);
       for (let i = 0, p = 0; i < sd.length; i += 4, p++) {
-        const lum = Math.round(0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]);
-        lums[p] = lum;
-        if (lum < minLum) minLum = lum;
-        if (lum > maxLum) maxLum = lum;
+        const norm = ((lums[p] - minL) * 255) / rng;
+        const sv = norm < 120 ? norm * 0.5 : Math.min(255, norm * 1.25); sd[i] = sd[i + 1] = sd[i + 2] = sv;
+        const hv = norm < 145 ? 0 : 255; hd[i] = hd[i + 1] = hd[i + 2] = hv; hd[i + 3] = 255;
       }
-
-      const range = Math.max(1, maxLum - minLum);
-      for (let i = 0, p = 0; i < sd.length; i += 4, p++) {
-        const norm = ((lums[p] - minLum) * 255) / range;
-        const softVal = norm < 120 ? norm * 0.5 : Math.min(255, norm * 1.25);
-        sd[i] = softVal;
-        sd[i + 1] = softVal;
-        sd[i + 2] = softVal;
-
-        const hardVal = norm < 145 ? 0 : 255;
-        hd[i] = hardVal;
-        hd[i + 1] = hardVal;
-        hd[i + 2] = hardVal;
-        hd[i + 3] = 255;
-      }
-
-      softCtx.putImageData(softData, 0, 0);
-      hardCtx.putImageData(hardData, 0, 0);
-
-      const previewImg = document.getElementById('ocrCropPreview');
-      previewImg.src = softCanvas.toDataURL('image/png');
-      previewImg.style.display = 'block';
-
-      return { softCanvas, hardCanvas };
+      sCtx.putImageData(sData, 0, 0); hCtx.putImageData(hData, 0, 0);
+      const prev = document.getElementById('ocrCropPreview'); prev.src = soft.toDataURL('image/png'); prev.style.display = 'block';
+      return { softCanvas: soft, hardCanvas: hard };
     }
-
     async function scanBBDFromCamera() {
-      const video = document.getElementById('cameraPreview');
-      const statusEl = document.getElementById('ocrStatusText');
-      const rawDebugEl = document.getElementById('ocrRawDebug');
-      const snapBtn = document.getElementById('snapBbdBtn');
-
-      if (typeof Tesseract === 'undefined') {
-        statusEl.textContent = 'OCR engine unavailable offline — pick date below.';
-        return;
-      }
-
-      snapBtn.disabled = true;
-      rawDebugEl.textContent = '';
-      statusEl.textContent = 'Capturing high-res frame & running AI read...';
-
+      const video = document.getElementById('cameraPreview'), statusEl = document.getElementById('ocrStatusText'), rawDebugEl = document.getElementById('ocrRawDebug'), snapBtn = document.getElementById('snapBbdBtn');
+      if (typeof Tesseract === 'undefined') { statusEl.textContent = 'OCR unavailable offline — pick date below.'; return; }
+      snapBtn.disabled = true; statusEl.textContent = 'Capturing & running AI read...';
       try {
-        let softCanvas = null;
-        let hardCanvas = null;
-
-        if (state.imageCapture) {
-          try {
-            const blob = await state.imageCapture.takePhoto();
-            const bitmap = await createImageBitmap(blob);
-            const built = buildEnhancedDateCanvases(bitmap, bitmap.width, bitmap.height);
-            softCanvas = built.softCanvas;
-            hardCanvas = built.hardCanvas;
-            bitmap.close();
-          } catch (_) {
-            softCanvas = null;
-          }
+        let built = null;
+        if (state.imageCapture) { try { const b = await state.imageCapture.takePhoto(); const bm = await createImageBitmap(b); built = buildEnhancedDateCanvases(bm, bm.width, bm.height); bm.close(); } catch (_) {} }
+        if (!built) { if (!video || video.readyState < 2) { statusEl.textContent = 'Camera not ready yet.'; return; } built = buildEnhancedDateCanvases(video, video.videoWidth || 1280, video.videoHeight || 720); }
+        const r1 = await Tesseract.recognize(built.softCanvas, 'eng', { tessedit_pageseg_mode: '6', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: ' });
+        const t1 = r1?.data?.text || ''; let parsed = parsePrintedDateFromText(t1); let raw = t1.replace(/\s+/g, ' ').trim();
+        if (!parsed) {
+          const r2 = await Tesseract.recognize(built.hardCanvas, 'eng', { tessedit_pageseg_mode: '6', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: ' });
+          const t2 = r2?.data?.text || ''; parsed = parsePrintedDateFromText(t2);
+          if (t2.trim()) raw = raw ? `${raw} | ${t2.replace(/\s+/g, ' ').trim()}` : t2.replace(/\s+/g, ' ').trim();
         }
-
-        if (!softCanvas) {
-          if (!video || video.readyState < 2) {
-            statusEl.textContent = 'Camera not ready yet — wait 1 second or pick date below.';
-            return;
-          }
-          const built = buildEnhancedDateCanvases(
-            video,
-            video.videoWidth || 1280,
-            video.videoHeight || 720
-          );
-          softCanvas = built.softCanvas;
-          hardCanvas = built.hardCanvas;
-        }
-
-        const resSoft = await Tesseract.recognize(softCanvas, 'eng', {
-          tessedit_pageseg_mode: '6',
-          tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: '
-        });
-        const textSoft = (resSoft && resSoft.data && resSoft.data.text) ? resSoft.data.text : '';
-        let parsedIso = parsePrintedDateFromText(textSoft);
-        let combinedRaw = textSoft.replace(/\s+/g, ' ').trim();
-
-        if (!parsedIso && hardCanvas) {
-          statusEl.textContent = 'Trying high-contrast threshold pass...';
-          const resHard = await Tesseract.recognize(hardCanvas, 'eng', {
-            tessedit_pageseg_mode: '6',
-            tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: '
-          });
-          const textHard = (resHard && resHard.data && resHard.data.text) ? resHard.data.text : '';
-          parsedIso = parsePrintedDateFromText(textHard);
-          const hardClean = textHard.replace(/\s+/g, ' ').trim();
-          if (hardClean) combinedRaw = combinedRaw ? `${combinedRaw} | ${hardClean}` : hardClean;
-        }
-
-        rawDebugEl.textContent = combinedRaw ? `AI saw: "${combinedRaw.slice(0, 70)}"` : 'AI saw: [blank]';
-
-        if (parsedIso) {
-          document.getElementById('scannedBbdInput').value = parsedIso;
-          statusEl.textContent = `✓ Detected ${formatBbdLabel(parsedIso)} — confirm or adjust below.`;
-        } else {
-          statusEl.textContent = 'Could not confirm a date from packaging — pick below or use quick presets.';
-        }
-      } catch (_) {
-        statusEl.textContent = 'Could not read photo — please pick date manually below.';
-      } finally {
-        snapBtn.disabled = false;
-      }
+        rawDebugEl.textContent = raw ? `AI saw: "${raw.slice(0, 70)}"` : 'AI saw: [blank]';
+        if (parsed) { document.getElementById('scannedBbdInput').value = parsed; statusEl.textContent = `✓ Detected ${formatBbdLabel(parsed)}`; }
+        else { statusEl.textContent = 'Could not confirm date — pick manually below.'; }
+      } catch (_) { statusEl.textContent = 'Could not read photo — pick manually below.'; }
+      finally { snapBtn.disabled = false; }
     }
-
     async function lookupBarcode(forcedCode) {
       const code = String(forcedCode || document.getElementById('barcodeInput').value || '').replace(/\D/g, '').trim();
-      const status = document.getElementById('scannerStatus');
-      const lookupBtn = document.getElementById('lookupBtn');
-
-      if (!code) {
-        status.textContent = 'Please enter or scan a numeric UPC/EAN barcode first.';
-        return;
-      }
-
+      const status = document.getElementById('scannerStatus'), lookupBtn = document.getElementById('lookupBtn');
+      if (!code) { status.textContent = 'Enter or scan a numeric UPC/EAN barcode first.'; return; }
       const cache = loadBarcodeCache();
-      if (cache[code]) {
-        const saved = cache[code];
-        prepareStep2BBD(saved.name, saved.category, saved.qty);
-        return;
-      }
-
-      lookupBtn.disabled = true;
-      status.textContent = `Looking up ${code} on Open Food Facts...`;
-
+      if (cache[code]) { prepareStep2BBD(cache[code].name, cache[code].category, cache[code].qty); return; }
+      lookupBtn.disabled = true; status.textContent = `Looking up ${code}...`;
       try {
         const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`);
-        if (!res.ok) throw new Error('Network response not ok');
         const data = await res.json();
-
-        if (data && data.status === 1 && data.product) {
-          const p = data.product;
-          const rawName = (
-            p.product_name_en ||
-            p.product_name ||
-            p.generic_name_en ||
-            p.generic_name ||
-            ''
-          ).trim();
-          const brand = (p.brands || '').split(',')[0].trim();
+        if (data?.status === 1 && data.product) {
+          const p = data.product, rawName = (p.product_name_en || p.product_name || p.generic_name || '').trim(), brand = (p.brands || '').split(',')[0].trim();
           const finalName = rawName || (brand ? `${brand} Item` : '');
-
           if (finalName) {
             const qty = (p.quantity || '').trim() || '1 item';
-            const category = mapCategoryFromTags([...(p.categories_tags || []), rawName, brand]);
-            cache[code] = { name: finalName, category, qty };
-            saveBarcodeCache(cache);
-            prepareStep2BBD(finalName, category, qty);
-            return;
+            const category = mapCategoryFromTags([...(p.categories_tags || []), rawName, brand], state.scannerMode === 'med');
+            cache[code] = { name: finalName, category, qty }; saveBarcodeCache(cache);
+            prepareStep2BBD(finalName, category, qty); return;
           }
         }
-
         state.pendingUnknownCode = code;
-        document.getElementById('unknownBarcodeMsg').textContent =
-          `Barcode ${code} wasn't found in the database. Name it once:`;
-        document.getElementById('fallbackItemName').value = '';
+        document.getElementById('unknownBarcodeMsg').textContent = `Barcode ${code} not found — name it once:`;
         document.getElementById('unknownBarcodeBox').style.display = 'block';
-        status.textContent = 'Product not found automatically — enter a quick name below.';
+        status.textContent = 'Enter a quick name below.';
       } catch (_) {
         state.pendingUnknownCode = code;
-        document.getElementById('unknownBarcodeMsg').textContent =
-          `Couldn't reach barcode database. Name ${code} once to continue:`;
-        document.getElementById('fallbackItemName').value = '';
+        document.getElementById('unknownBarcodeMsg').textContent = `Couldn't reach database. Name ${code} once:`;
         document.getElementById('unknownBarcodeBox').style.display = 'block';
-        status.textContent = 'Lookup unavailable — enter a quick name below.';
-      } finally {
-        lookupBtn.disabled = false;
-      }
+      } finally { lookupBtn.disabled = false; }
     }
-
     function saveUnknownBarcodeItem() {
-      const name = document.getElementById('fallbackItemName').value.trim();
-      if (!name) return;
+      const name = document.getElementById('fallbackItemName').value.trim(); if (!name) return;
       const category = document.getElementById('fallbackItemCategory').value;
-      const code = state.pendingUnknownCode;
-
-      if (code) {
-        const cache = loadBarcodeCache();
-        cache[code] = { name, category, qty: '1 item' };
-        saveBarcodeCache(cache);
-      }
-
-      document.getElementById('fallbackItemName').value = '';
-      document.getElementById('unknownBarcodeBox').style.display = 'none';
+      if (state.pendingUnknownCode) { const c = loadBarcodeCache(); c[state.pendingUnknownCode] = { name, category, qty: '1 item' }; saveBarcodeCache(c); }
+      document.getElementById('fallbackItemName').value = ''; document.getElementById('unknownBarcodeBox').style.display = 'none';
       prepareStep2BBD(name, category, '1 item');
     }
 
@@ -2258,319 +980,214 @@
       if (days.length === 5 && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].every(d => days.includes(d))) return 'Weekdays';
       return days.join(', ');
     }
-
+    function selectRulesDay(day) { state.selectedRulesDay = day; renderRules(); }
+    function toggleShowAllMedsFilter() { state.filterMedsBySelectedDay = !state.filterMedsBySelectedDay; renderRules(); }
+    function adjustMedStock(medId, delta) {
+      const med = state.meds.find(m => m.id === medId); if (!med) return;
+      med.remaining = Math.max(0, Math.round((Number(med.remaining || 0) + delta) * 10) / 10);
+      persistAppState(); renderRules(); renderMenuCards();
+      if (state.activeDetailMeal) renderMealDetail();
+    }
     function renderRules() {
-      const medList = document.getElementById('medList');
-      medList.innerHTML = state.meds.map(m => {
-        const med = normalizeMedRecord(m);
+      const normalizedMeds = state.meds.map(normalizeMedRecord);
+      document.getElementById('rulesDayBar').innerHTML = DAYS.map(d => {
+        const isSel = state.selectedRulesDay === d, hasMed = normalizedMeds.some(m => m.days.includes(d));
+        return `<button type="button" class="day-pill ${isSel ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectRulesDay('${d}')">${d}</button>`;
+      }).join('');
+
+      const dayMeds = normalizedMeds.filter(m => m.days.includes(state.selectedRulesDay));
+      const slotOrder = { Breakfast: 1, Lunch: 2, Dinner: 3, 'All Day': 4 };
+      dayMeds.sort((a, b) => (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9));
+
+      const summaryBox = document.getElementById('dayMedSummaryBox');
+      summaryBox.innerHTML = !dayMeds.length
+        ? `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay} Pill Schedule</span><span>0 scheduled</span></div><div style="font-size:12px;color:var(--muted);">No medications scheduled on ${state.selectedRulesDay}.</div>`
+        : `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay} Pill Schedule</span><span>${dayMeds.length} ${dayMeds.length === 1 ? 'dose' : 'doses'}</span></div>` +
+          dayMeds.map(m => `<div class="day-schedule-line"><span><strong>${m.slot}:</strong> ${m.name}${m.strength ? ` (${m.strength})` : ''}</span><span style="font-weight:700;color:var(--med-ink);">${formatPillCount(m.dose)}</span></div>`).join('');
+
+      document.getElementById('medFilterLabel').textContent = state.filterMedsBySelectedDay ? `Showing: ${state.selectedRulesDay} only` : `Showing: All meds (${normalizedMeds.length})`;
+      const displayedMeds = state.filterMedsBySelectedDay ? dayMeds : normalizedMeds;
+      document.getElementById('medList').innerHTML = displayedMeds.map(med => {
         const ruleInfo = MED_INTERACTIONS[med.avoid] || MED_INTERACTIONS.none;
-        const slotText = med.slot === 'All Day' ? 'All meals' : `${med.slot} only`;
+        const slotText = med.slot === 'All Day' ? 'Any meal' : `With ${med.slot}`;
+        const bbdStatus = getExpiryStatusFromBbd(med.bbd);
+        const dosesLeft = med.dose > 0 ? Math.floor(med.remaining / med.dose) : med.remaining;
+        const activeOnSelectedDay = med.days.includes(state.selectedRulesDay);
         return `
-          <div class="med-card-item">
+          <div class="med-card-item ${!state.filterMedsBySelectedDay && !activeOnSelectedDay ? 'dimmed' : ''}">
             <div class="med-card-top">
               <div>
-                <div style="font-size:14px;font-weight:700;">${med.name}</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-                  ${formatDaysSummary(med.days)} • ${slotText}
-                </div>
+                <div style="font-size:14px;font-weight:700;">💊 ${med.name} ${med.strength ? `<span style="font-weight:500;color:var(--muted);">(${med.strength})</span>` : ''}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Take <strong>${formatPillCount(med.dose)}</strong> • ${slotText} • ${formatDaysSummary(med.days)}</div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <button class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button>
-                <button class="link-btn" onclick="removeMed('${med.id}')">Remove</button>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span class="bbd-corner ${bbdStatus}" onclick="openMedModal('${med.id}')">${formatBbdLabel(med.bbd)}</span>
+                <div style="display:flex;gap:8px;"><button class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button><button class="link-btn" onclick="removeMed('${med.id}')">Remove</button></div>
               </div>
             </div>
-            <div class="med-pill-tags">
-              <span class="med-tag ${med.avoid !== 'none' ? 'avoid' : ''}">${ruleInfo.shortLabel}</span>
+            <span class="med-tag ${med.avoid !== 'none' ? 'avoid' : ''}">${ruleInfo.shortLabel}</span>
+            <div class="med-stock-bar">
+              <span class="stock-pill ${dosesLeft <= 5 ? 'low' : ''}">${formatPillCount(med.remaining)} left (~${dosesLeft} ${dosesLeft === 1 ? 'dose' : 'doses'})</span>
+              <div style="display:inline-flex;gap:5px;">
+                <button type="button" class="tiny-btn" onclick="adjustMedStock('${med.id}', -${med.dose})">-${med.dose} dose</button>
+                <button type="button" class="tiny-btn" onclick="adjustMedStock('${med.id}', 10)">+10</button>
+              </div>
             </div>
-          </div>
-        `;
-      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:10px 0;">No medications added yet. Tap "+ Add med" above.</p>';
+          </div>`;
+      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:10px 0;">No medications in cabinet yet.</p>';
 
-      const chips = document.getElementById('allergyChips');
-      chips.innerHTML = ALLERGIES.map(a => {
+      document.getElementById('allergyChips').innerHTML = ALLERGIES.map(a => {
         const sel = state.allergies.includes(a);
         return `<button class="chip ${sel ? 'selected' : ''}" onclick="toggleAllergy('${a}')">${sel ? '✓ ' : ''}${a}</button>`;
       }).join('');
-
-      const customChips = document.getElementById('customAllergyChips');
-      if (state.customAllergies.length === 0) {
-        customChips.innerHTML = '<span style="font-size:11px;color:var(--muted);">No custom avoided ingredients added yet.</span>';
-      } else {
-        customChips.innerHTML = state.customAllergies.map((item, idx) => `
-          <button class="chip custom-avoid" onclick="removeCustomAllergy(${idx})" title="Tap to remove">
-            ✕ ${item}
-          </button>
-        `).join('');
-      }
-
-      const prefGroups = document.getElementById('prefGroups');
-      prefGroups.innerHTML = Object.keys(PREF_OPTIONS).map(slot => `
+      document.getElementById('customAllergyChips').innerHTML = !state.customAllergies.length
+        ? '<span style="font-size:11px;color:var(--muted);">No custom avoided ingredients added yet.</span>'
+        : state.customAllergies.map((item, idx) => `<button class="chip custom-avoid" onclick="removeCustomAllergy(${idx})">✕ ${item}</button>`).join('');
+      document.getElementById('prefGroups').innerHTML = Object.keys(PREF_OPTIONS).map(slot => `
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">${slot}</div>
-          <div class="chip-wrap">
-            ${PREF_OPTIONS[slot].map(opt => {
-              const active = state.prefs[slot] === opt;
-              return `<button class="chip ${active ? 'selected' : ''}" onclick="setPref('${slot}','${opt}')">${opt}</button>`;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
+          <div class="chip-wrap">${PREF_OPTIONS[slot].map(opt => `<button class="chip ${state.prefs[slot] === opt ? 'selected' : ''}" onclick="setPref('${slot}','${opt}')">${opt}</button>`).join('')}</div>
+        </div>`).join('');
     }
-
     function renderModalMedDays() {
-      const row = document.getElementById('modalMedDaysRow');
-      row.innerHTML = DAYS.map(d => {
-        const active = state.modalMedDays.includes(d);
-        return `<button type="button" class="day-pill ${active ? 'active' : ''}" onclick="toggleModalMedDay('${d}')">${d}</button>`;
-      }).join('');
+      document.getElementById('modalMedDaysRow').innerHTML = DAYS.map(d => `<button type="button" class="day-pill ${state.modalMedDays.includes(d) ? 'active' : ''}" onclick="toggleModalMedDay('${d}')">${d}</button>`).join('');
     }
-
     function toggleModalMedDay(day) {
-      if (state.modalMedDays.includes(day)) {
-        if (state.modalMedDays.length > 1) {
-          state.modalMedDays = state.modalMedDays.filter(d => d !== day);
-        }
-      } else {
-        state.modalMedDays.push(day);
-      }
+      if (state.modalMedDays.includes(day)) { if (state.modalMedDays.length > 1) state.modalMedDays = state.modalMedDays.filter(d => d !== day); }
+      else state.modalMedDays.push(day);
       renderModalMedDays();
     }
-
-    function setModalMedDaysPreset(preset) {
-      if (preset === 'daily') {
-        state.modalMedDays = [...DAYS];
-      } else if (preset === 'weekdays') {
-        state.modalMedDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-      }
-      renderModalMedDays();
-    }
-
+    function setModalMedDaysPreset(preset) { state.modalMedDays = preset === 'daily' ? [...DAYS] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']; renderModalMedDays(); }
     function updateMedInteractionHint() {
-      const code = document.getElementById('newMedAvoid').value;
-      const info = MED_INTERACTIONS[code] || MED_INTERACTIONS.none;
+      const info = MED_INTERACTIONS[document.getElementById('newMedAvoid').value] || MED_INTERACTIONS.none;
       document.getElementById('medInteractionHint').textContent = info.hint;
     }
-
     function openMedModal(editId = null) {
       state.editingMedId = editId;
       if (editId) {
         const existing = state.meds.find(m => m.id === editId);
         if (existing) {
           const med = normalizeMedRecord(existing);
-          document.getElementById('medModalTitle').textContent = 'Edit Medication Rule';
+          document.getElementById('medModalTitle').textContent = 'Edit Medication';
           document.getElementById('newMedName').value = med.name;
+          document.getElementById('newMedStrength').value = med.strength || '';
+          document.getElementById('newMedRemaining').value = med.remaining;
+          document.getElementById('newMedDose').value = med.dose;
+          document.getElementById('newMedBbd').value = med.bbd || '';
           state.modalMedDays = [...med.days];
           document.getElementById('newMedSlot').value = med.slot;
           document.getElementById('newMedAvoid').value = med.avoid;
         }
       } else {
-        document.getElementById('medModalTitle').textContent = 'Add Medication Rule';
-        document.getElementById('newMedName').value = '';
-        state.modalMedDays = ['Mon', 'Wed', 'Fri'];
-        document.getElementById('newMedSlot').value = 'Breakfast';
-        document.getElementById('newMedAvoid').value = 'dairy';
+        document.getElementById('medModalTitle').textContent = 'Add Medication';
+        document.getElementById('newMedName').value = ''; document.getElementById('newMedStrength').value = '';
+        document.getElementById('newMedRemaining').value = '30'; document.getElementById('newMedDose').value = '1';
+        document.getElementById('newMedBbd').value = ''; state.modalMedDays = ['Mon', 'Wed', 'Fri'];
+        document.getElementById('newMedSlot').value = 'Breakfast'; document.getElementById('newMedAvoid').value = 'none';
       }
-      renderModalMedDays();
-      updateMedInteractionHint();
+      renderModalMedDays(); updateMedInteractionHint();
       document.getElementById('medModal').classList.add('open');
     }
-
-    function closeMedModal() {
-      state.editingMedId = null;
-      document.getElementById('medModal').classList.remove('open');
-    }
-
+    function closeMedModal() { state.editingMedId = null; document.getElementById('medModal').classList.remove('open'); }
     function saveMedRule() {
-      const name = document.getElementById('newMedName').value.trim();
-      if (!name) return;
-      const days = state.modalMedDays.length ? [...state.modalMedDays] : [...DAYS];
-      const slot = document.getElementById('newMedSlot').value;
-      const avoid = document.getElementById('newMedAvoid').value;
-
-      if (state.editingMedId) {
-        const idx = state.meds.findIndex(m => m.id === state.editingMedId);
-        if (idx !== -1) {
-          state.meds[idx] = { id: state.editingMedId, name, days, slot, avoid };
-        }
-      } else {
-        state.meds.push({ id: String(Date.now()), name, days, slot, avoid });
-      }
-
-      persistAppState();
-      closeMedModal();
-      renderRules();
-      generateWeeklyMenu();
+      const name = document.getElementById('newMedName').value.trim(); if (!name) return;
+      const rec = {
+        id: state.editingMedId || String(Date.now()), name,
+        strength: document.getElementById('newMedStrength').value.trim(),
+        remaining: Math.max(0, parseFloat(document.getElementById('newMedRemaining').value) || 0),
+        dose: Math.max(0.5, parseFloat(document.getElementById('newMedDose').value) || 1),
+        bbd: document.getElementById('newMedBbd').value || '',
+        days: state.modalMedDays.length ? [...state.modalMedDays] : [...DAYS],
+        slot: document.getElementById('newMedSlot').value,
+        avoid: document.getElementById('newMedAvoid').value
+      };
+      if (state.editingMedId) { const idx = state.meds.findIndex(m => m.id === state.editingMedId); if (idx !== -1) state.meds[idx] = rec; }
+      else state.meds.unshift(rec);
+      persistAppState(); closeMedModal(); renderRules(); generateWeeklyMenu();
     }
-
-    function removeMed(id) {
-      state.meds = state.meds.filter(m => m.id !== id);
-      persistAppState();
-      renderRules();
-      generateWeeklyMenu();
-    }
-
-    function toggleAllergy(allergy) {
-      if (state.allergies.includes(allergy)) {
-        state.allergies = state.allergies.filter(a => a !== allergy);
-      } else {
-        state.allergies.push(allergy);
-      }
-      persistAppState();
-      renderRules();
-      generateWeeklyMenu();
-    }
-
+    function removeMed(id) { state.meds = state.meds.filter(m => m.id !== id); persistAppState(); renderRules(); generateWeeklyMenu(); }
+    function toggleAllergy(a) { state.allergies = state.allergies.includes(a) ? state.allergies.filter(x => x !== a) : [...state.allergies, a]; persistAppState(); renderRules(); generateWeeklyMenu(); }
     function addCustomAllergy() {
-      const input = document.getElementById('customAllergyInput');
-      const val = input.value.trim();
-      if (!val) return;
-      const exists = state.customAllergies.some(x => x.toLowerCase() === val.toLowerCase());
-      if (!exists) {
-        state.customAllergies.push(val);
-        persistAppState();
-        renderRules();
-        generateWeeklyMenu();
-      }
+      const input = document.getElementById('customAllergyInput'), val = input.value.trim();
+      if (val && !state.customAllergies.some(x => x.toLowerCase() === val.toLowerCase())) { state.customAllergies.push(val); persistAppState(); renderRules(); generateWeeklyMenu(); }
       input.value = '';
     }
-
-    function removeCustomAllergy(idx) {
-      state.customAllergies.splice(idx, 1);
-      persistAppState();
-      renderRules();
-      generateWeeklyMenu();
-    }
-
-    function setPref(slot, opt) {
-      state.prefs[slot] = opt;
-      persistAppState();
-      renderRules();
-    }
+    function removeCustomAllergy(idx) { state.customAllergies.splice(idx, 1); persistAppState(); renderRules(); generateWeeklyMenu(); }
+    function setPref(slot, opt) { state.prefs[slot] = opt; persistAppState(); renderRules(); }
 
     function setGenerationMode(mode) {
       state.generationMode = mode;
       document.getElementById('modeStrictBtn').classList.toggle('active', mode === 'strict');
       document.getElementById('modeFlexibleBtn').classList.toggle('active', mode === 'flexible');
-      persistAppState();
-      generateWeeklyMenu();
+      persistAppState(); generateWeeklyMenu();
     }
-
-    function availablePantryNames() {
-      return state.pantry.filter(i => !i.used).map(i => i.name.toLowerCase());
+    function availablePantryNames() { return state.pantry.filter(i => !i.used).map(i => i.name.toLowerCase()); }
+    function getScheduledMedsForMeal(day, slot) {
+      return state.meds.map(normalizeMedRecord).filter(m => m.days.includes(day) && (m.slot === slot || (m.slot === 'All Day' && slot === 'Breakfast')));
     }
-
     function getActiveMedRulesForSlot(day, slot) {
-      return state.meds
-        .map(normalizeMedRecord)
-        .filter(m => m.avoid !== 'none' && m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
+      return state.meds.map(normalizeMedRecord).filter(m => m.avoid !== 'none' && m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
     }
-
     function isMealSafeForSlot(recipe, day, slot) {
-      // 1) Standard allergies
-      const hasAllergy = recipe.allergens.some(a => state.allergies.includes(a));
-      if (hasAllergy) return false;
-
-      // 2) Custom allergies / avoided ingredients matched against title, ingredients, and steps
-      if (state.customAllergies.length > 0) {
-        const recipeText = [
-          recipe.title,
-          ...recipe.ingredients,
-          ...(recipe.extraNeeded || []),
-          ...(recipe.steps || [])
-        ].join(' ').toLowerCase();
-        const hitsCustom = state.customAllergies.some(term => {
-          const clean = term.toLowerCase().trim();
-          return clean && recipeText.includes(clean);
-        });
-        if (hitsCustom) return false;
+      if (recipe.allergens.some(a => state.allergies.includes(a))) return false;
+      if (state.customAllergies.length) {
+        const txt = [recipe.title, ...recipe.ingredients, ...(recipe.extraNeeded || []), ...(recipe.steps || [])].join(' ').toLowerCase();
+        if (state.customAllergies.some(t => t.trim() && txt.includes(t.toLowerCase().trim()))) return false;
       }
-
-      // 3) Per-medication schedule + meal-slot interaction rules
-      const activeRules = getActiveMedRulesForSlot(day, slot);
-      for (const med of activeRules) {
+      for (const med of getActiveMedRulesForSlot(day, slot)) {
         if ((recipe.avoids || []).includes(med.avoid)) return false;
         if (med.avoid === 'dairy' && recipe.allergens.includes('Dairy')) return false;
       }
-
       return true;
     }
-
     function generateWeeklyMenu() {
-      const avail = availablePantryNames();
-      const slots = ['Breakfast', 'Lunch', 'Dinner'];
-      const nextMenu = {};
-
+      const avail = availablePantryNames(), slots = ['Breakfast', 'Lunch', 'Dinner'], nextMenu = {};
       DAYS.forEach((day, idx) => {
         nextMenu[day] = slots.map((slot, sIdx) => {
-          const safeCandidates = RECIPES.filter(r => r.slot === slot && isMealSafeForSlot(r, day, slot));
-          const pool = safeCandidates.length ? safeCandidates : RECIPES.filter(r => r.slot === slot);
-
+          const safe = RECIPES.filter(r => r.slot === slot && isMealSafeForSlot(r, day, slot));
+          const pool = safe.length ? safe : RECIPES.filter(r => r.slot === slot);
           let chosen = pool[(idx + sIdx) % pool.length];
           if (state.generationMode === 'strict') {
-            const fullMatch = pool.find(r =>
-              r.ingredients.every(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a)))
-            );
-            if (fullMatch) chosen = fullMatch;
+            const full = pool.find(r => r.ingredients.every(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a))));
+            if (full) chosen = full;
           } else {
-            const bestMatch = pool.find(r =>
-              r.ingredients.some(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a)))
-            );
-            if (bestMatch) chosen = bestMatch;
+            const best = pool.find(r => r.ingredients.some(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a))));
+            if (best) chosen = best;
           }
-
-          const matched = chosen.ingredients.filter(ing =>
-            avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a))
-          );
+          const matched = chosen.ingredients.filter(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a)));
           const missing = chosen.ingredients.filter(ing => !matched.includes(ing));
-          const extraItems = state.generationMode === 'flexible'
-            ? [...missing, ...chosen.extraNeeded]
-            : missing;
-
-          const activeSlotMeds = getActiveMedRulesForSlot(day, slot);
-
           return {
-            key: `${day}-${slot}`,
-            day,
-            slot,
-            recipe: chosen,
-            matched,
-            extraItems,
-            activeSlotMeds
+            key: `${day}-${slot}`, day, slot, recipe: chosen, matched,
+            extraItems: state.generationMode === 'flexible' ? [...missing, ...chosen.extraNeeded] : missing,
+            activeSlotMeds: getActiveMedRulesForSlot(day, slot)
           };
         });
       });
-
-      state.weeklyMenu = nextMenu;
-      renderMenuDays();
-      renderMenuCards();
+      state.weeklyMenu = nextMenu; renderMenuDays(); renderMenuCards();
     }
-
     function renderMenuDays() {
-      const row = document.getElementById('menuDaysRow');
-      row.innerHTML = DAYS.map(d => `
-        <button class="day-pill ${state.selectedMenuDay === d ? 'active' : ''}" onclick="selectMenuDay('${d}')">${d}</button>
-      `).join('');
+      const normalizedMeds = state.meds.map(normalizeMedRecord);
+      document.getElementById('menuDaysRow').innerHTML = DAYS.map(d => {
+        const hasMed = normalizedMeds.some(m => m.days.includes(d));
+        return `<button class="day-pill ${state.selectedMenuDay === d ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectMenuDay('${d}')">${d}</button>`;
+      }).join('');
     }
-
-    function selectMenuDay(day) {
-      state.selectedMenuDay = day;
-      renderMenuDays();
-      renderMenuCards();
+    function selectMenuDay(day) { state.selectedMenuDay = day; renderMenuDays(); renderMenuCards(); }
+    function buildMealMedHtml(day, slot) {
+      const meds = getScheduledMedsForMeal(day, slot);
+      if (!meds.length) return '';
+      return `<div class="meal-med-box"><div style="font-size:11px;font-weight:700;margin-bottom:3px;">💊 Take with ${slot}:</div>` +
+        meds.map(m => `<div class="meal-med-row"><span>${m.name}${m.strength ? ` (${m.strength})` : ''}</span><strong>${formatPillCount(m.dose)} • ${formatPillCount(m.remaining)} left</strong></div>`).join('') + '</div>';
     }
-
     function renderMenuCards() {
-      const container = document.getElementById('menuCards');
       const items = state.weeklyMenu[state.selectedMenuDay] || [];
-      container.innerHTML = items.map(entry => {
+      document.getElementById('menuCards').innerHTML = items.map(entry => {
         const isCooked = Boolean(state.cookedMeals[entry.key]);
         const slotClass = entry.slot === 'Breakfast' ? 'slot-breakfast' : entry.slot === 'Lunch' ? 'slot-lunch' : 'slot-dinner';
         const fb = state.feedback[entry.recipe.id];
         const fbBadge = fb === 'like' ? ' • 👍 Liked' : fb === 'dislike' ? ' • 👎 Skipped' : '';
         const allBlocked = [...state.allergies, ...state.customAllergies];
-        const medNote = entry.activeSlotMeds && entry.activeSlotMeds.length
-          ? ` • Checked against ${entry.activeSlotMeds.map(m => m.name).join(', ')}`
-          : '';
-
+        const medNote = entry.activeSlotMeds?.length ? ` • Checked against ${entry.activeSlotMeds.map(m => m.name).join(', ')}` : '';
         return `
           <div class="card">
             <span class="meal-slot-label ${slotClass}">${entry.slot.toUpperCase()} • ${entry.day.toUpperCase()}${fbBadge}</span>
@@ -2579,32 +1196,21 @@
               ${entry.matched.map(m => `<span class="badge badge-fresh">${m}</span>`).join('')}
               ${entry.extraItems.map(x => `<span class="badge badge-need">+ Need: ${x}</span>`).join('')}
             </div>
-            <p class="safety-note">
-              ✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}${medNote}
-            </p>
+            ${buildMealMedHtml(entry.day, entry.slot)}
+            <p class="safety-note">✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}${medNote}</p>
             <div class="cooked-bar">
-              <label class="cooked-toggle">
-                <input type="checkbox" ${isCooked ? 'checked' : ''} onchange="toggleCookedByKey('${entry.key}')" />
-                <span>Cooked</span>
-              </label>
-              <span style="color:var(--muted);">${isCooked ? 'Pantry updated ✓' : 'Deducts pantry items when checked'}</span>
+              <label class="cooked-toggle"><input type="checkbox" ${isCooked ? 'checked' : ''} onchange="toggleCookedByKey('${entry.key}')" /><span>Cooked</span></label>
+              <span style="color:var(--muted);">${isCooked ? 'Stock & pills updated ✓' : 'Updates pantry & pills when checked'}</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
-
     function findEntryByKey(key) {
-      for (const d of DAYS) {
-        const found = (state.weeklyMenu[d] || []).find(e => e.key === key);
-        if (found) return found;
-      }
+      for (const d of DAYS) { const f = (state.weeklyMenu[d] || []).find(e => e.key === key); if (f) return f; }
       return null;
     }
-
     function toggleCookedByKey(key) {
-      const entry = findEntryByKey(key);
-      if (!entry) return;
+      const entry = findEntryByKey(key); if (!entry) return;
       const nowCooked = !state.cookedMeals[key];
       state.cookedMeals[key] = nowCooked;
 
@@ -2613,86 +1219,53 @@
         if (pantryItem) pantryItem.used = nowCooked;
       });
 
-      persistAppState();
-      renderPantry();
-      renderMenuCards();
-      if (state.activeDetailMeal && state.activeDetailMeal.key === key) {
-        renderMealDetail();
+      const scheduledMeds = getScheduledMedsForMeal(entry.day, entry.slot);
+      if (nowCooked && !state.takenDoseLogs[key]) {
+        scheduledMeds.forEach(sm => {
+          const realMed = state.meds.find(m => m.id === sm.id);
+          if (realMed) realMed.remaining = Math.max(0, Math.round((Number(realMed.remaining || 0) - sm.dose) * 10) / 10);
+        });
+        state.takenDoseLogs[key] = true;
+      } else if (!nowCooked && state.takenDoseLogs[key]) {
+        scheduledMeds.forEach(sm => {
+          const realMed = state.meds.find(m => m.id === sm.id);
+          if (realMed) realMed.remaining = Math.round((Number(realMed.remaining || 0) + sm.dose) * 10) / 10;
+        });
+        delete state.takenDoseLogs[key];
       }
-    }
 
+      persistAppState(); renderPantry(); renderRules(); renderMenuCards();
+      if (state.activeDetailMeal && state.activeDetailMeal.key === key) renderMealDetail();
+    }
     function openMealDetail(key) {
-      const entry = findEntryByKey(key);
-      if (!entry) return;
-      state.activeDetailMeal = entry;
-      renderMealDetail();
-      showScreen('detail');
+      const entry = findEntryByKey(key); if (!entry) return;
+      state.activeDetailMeal = entry; renderMealDetail(); showScreen('detail');
     }
-
     function renderMealDetail() {
-      const entry = state.activeDetailMeal;
-      if (!entry) return;
-      const r = entry.recipe;
-      const isCooked = Boolean(state.cookedMeals[entry.key]);
-      const isSaved = Boolean(state.savedMeals[r.id]);
-      const fb = state.feedback[r.id];
-
+      const entry = state.activeDetailMeal; if (!entry) return;
+      const r = entry.recipe, isCooked = Boolean(state.cookedMeals[entry.key]), isSaved = Boolean(state.savedMeals[r.id]), fb = state.feedback[r.id];
       document.getElementById('detailSlotBadge').textContent = `${entry.slot.toUpperCase()} • ${entry.day.toUpperCase()}`;
       document.getElementById('detailTitle').textContent = r.title;
       document.getElementById('detailMeta').textContent = `⏱ ${r.prep} • 🔥 ${r.cook}`;
-
-      const saveBtn = document.getElementById('detailSaveBtn');
-      saveBtn.textContent = isSaved ? '🔖 Saved' : '🔖 Save for later';
-
-      const cookBtn = document.getElementById('detailCookBtn');
-      cookBtn.textContent = isCooked ? '✓ Marked as Cooked (Pantry Updated)' : '✓ Mark as Cooked';
-
+      document.getElementById('detailMedBox').innerHTML = buildMealMedHtml(entry.day, entry.slot);
+      document.getElementById('detailSaveBtn').textContent = isSaved ? '🔖 Saved' : '🔖 Save for later';
+      document.getElementById('detailCookBtn').textContent = isCooked ? '✓ Marked as Cooked (Pantry & Pills Updated)' : '✓ Mark as Cooked';
       document.getElementById('btnLike').className = `compact-feedback-btn ${fb === 'like' ? 'active-like' : ''}`;
       document.getElementById('btnDislike').className = `compact-feedback-btn ${fb === 'dislike' ? 'active-dislike' : ''}`;
-
       document.getElementById('detailIngredients').innerHTML = r.ingredients.map(ing => {
         const inPantry = entry.matched.includes(ing);
-        return `<div style="display:flex;justify-content:space-between;font-size:13px;">
-          <span>${ing}</span>
-          <span class="badge ${inPantry ? 'badge-fresh' : 'badge-need'}">${inPantry ? 'In pantry' : 'Need'}</span>
-        </div>`;
+        return `<div style="display:flex;justify-content:space-between;font-size:13px;"><span>${ing}</span><span class="badge ${inPantry ? 'badge-fresh' : 'badge-need'}">${inPantry ? 'In pantry' : 'Need'}</span></div>`;
       }).join('');
-
-      document.getElementById('detailSteps').innerHTML = r.steps.map((s, idx) => `
-        <div class="step-item">
-          <span class="step-num">${idx + 1}</span>
-          <span>${s}</span>
-        </div>
-      `).join('');
-
+      document.getElementById('detailSteps').innerHTML = r.steps.map((s, idx) => `<div class="step-item"><span class="step-num">${idx + 1}</span><span>${s}</span></div>`).join('');
       const langLabel = LANG_LABELS[state.lang] || 'English';
       document.getElementById('detailLangHint').textContent = `Matched to your language: ${langLabel}`;
       const query = encodeURIComponent(`${r.title} recipe ${langLabel}`);
       document.getElementById('detailVideoLink').href = `https://www.youtube.com/results?search_query=${query}`;
       document.getElementById('detailRecipeLink').href = `https://www.google.com/search?q=${query}`;
     }
-
-    function toggleCookedCurrentMeal() {
-      if (!state.activeDetailMeal) return;
-      toggleCookedByKey(state.activeDetailMeal.key);
-    }
-
-    function toggleSaveMeal() {
-      if (!state.activeDetailMeal) return;
-      const id = state.activeDetailMeal.recipe.id;
-      state.savedMeals[id] = !state.savedMeals[id];
-      persistAppState();
-      renderMealDetail();
-    }
-
-    function setMealFeedback(val) {
-      if (!state.activeDetailMeal) return;
-      const id = state.activeDetailMeal.recipe.id;
-      state.feedback[id] = state.feedback[id] === val ? null : val;
-      persistAppState();
-      renderMealDetail();
-      renderMenuCards();
-    }
+    function toggleCookedCurrentMeal() { if (state.activeDetailMeal) toggleCookedByKey(state.activeDetailMeal.key); }
+    function toggleSaveMeal() { if (!state.activeDetailMeal) return; const id = state.activeDetailMeal.recipe.id; state.savedMeals[id] = !state.savedMeals[id]; persistAppState(); renderMealDetail(); }
+    function setMealFeedback(val) { if (!state.activeDetailMeal) return; const id = state.activeDetailMeal.recipe.id; state.feedback[id] = state.feedback[id] === val ? null : val; persistAppState(); renderMealDetail(); renderMenuCards(); }
 
     hydrateAppState();
     applyAutoCollapseRuleIfNeeded();
@@ -2704,9 +1277,7 @@
     generateWeeklyMenu();
 
     const sessionNav = loadSessionNav();
-    if (sessionNav && sessionNav.screen && sessionNav.screen !== 'welcome') {
-      showScreen(sessionNav.screen);
-    }
+    if (sessionNav && sessionNav.screen && sessionNav.screen !== 'welcome') showScreen(sessionNav.screen);
   </script>
 </body>
 </html>
