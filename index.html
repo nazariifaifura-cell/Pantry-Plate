@@ -89,18 +89,18 @@
     .day-schedule-banner { background: var(--med-bg); border: 1px solid var(--med-border); border-radius: 12px; padding: 10px 12px; margin: 8px 0 6px; }
     .day-schedule-title { font-size: 12px; font-weight: 700; color: var(--med-ink); display: flex; justify-content: space-between; margin-bottom: 4px; }
     .day-schedule-line { font-size: 12px; color: var(--ink); padding: 3px 0; display: flex; justify-content: space-between; gap: 8px; }
-    .med-card-item { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid #5B9BD5; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    .med-card-item.dimmed { opacity: 0.55; }
-    .med-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .med-stock-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .med-compact-card { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid #5B9BD5; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .med-compact-card.dimmed { opacity: 0.55; }
+    .med-compact-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .med-compact-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .med-compact-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11px; }
     .stock-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--med-bg); color: var(--med-ink); }
     .stock-pill.low { background: var(--danger-bg); color: var(--danger-ink); }
     .tiny-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .med-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); display: inline-block; margin-top: 6px; }
-    .med-tag.avoid { background: var(--warn-bg); border-color: #EED492; color: var(--warn-ink); }
-    .meal-med-box { background: var(--med-bg); border: 1px solid var(--med-border); border-radius: 10px; padding: 7px 10px; margin-top: 8px; font-size: 12px; color: var(--med-ink); }
-    .meal-med-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; }
-    .interaction-hint-box { background: var(--green-soft); border: 1px solid #C8DDD0; border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--green-dark); line-height: 1.4; }
+    .conflict-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #EED492; }
+    .conflict-pill.approved { background: var(--ok-bg); color: var(--ok-ink); border-color: #B7DEC5; }
+    .override-btn { border: none; background: rgba(255, 255, 255, 0.85); color: inherit; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; cursor: pointer; text-decoration: underline; }
+    .meal-pill-strip { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: var(--med-bg); border: 1px solid var(--med-border); font-size: 12px; color: var(--med-ink); }
     .disclaimer-note { font-size: 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 10px; line-height: 1.4; }
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .mode-btn { border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 12px; padding: 9px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -205,14 +205,11 @@
     <!-- 3. RULES & MEDICATION CABINET -->
     <section id="screen-rules" class="screen">
       <h1 class="screen-title">Rules &amp; meds</h1>
-      <p class="screen-sub">Medication cabinet, pill counts, BBD &amp; household allergies</p>
+      <p class="screen-sub">Tap a day to see pills • auto-checks overlaps &amp; overrides</p>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <h3 style="font-size:15px;">💊 Medication cabinet</h3>
-            <p style="font-size:11px;color:var(--muted);margin-top:2px;">Tap a day to inspect dose &amp; meal timing</p>
-          </div>
+          <h3 style="font-size:15px;">💊 Medication cabinet</h3>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-med-soft btn-sm" onclick="openScanner('med')">📷 Scan Med</button>
             <button class="btn btn-soft btn-sm" onclick="openMedModal()">+ Add</button>
@@ -221,37 +218,26 @@
 
         <div class="days-row" id="rulesDayBar" style="margin-top:10px;"></div>
         <div id="dayMedSummaryBox" class="day-schedule-banner"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-          <span style="font-size:11px;font-weight:700;color:var(--muted);">YOUR MED INVENTORY &amp; BBD</span>
-          <button class="mini-action-btn" onclick="toggleShowAllMedsFilter()">
-            <span id="medFilterLabel">Showing: All meds</span>
-          </button>
-        </div>
-
-        <div id="medList" style="margin-top:4px;"></div>
+        <div id="medList"></div>
 
         <div class="disclaimer-note">
-          ℹ️ Meal reminders and food filters follow the schedules you set here. Always verify dosing and food interactions with a pharmacist or doctor.
+          ℹ️ Auto-checks are basic reference cues—always confirm combinations and dosing with a pharmacist or doctor.
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size:15px;margin-bottom:4px;">🚫 Allergies &amp; avoided ingredients</h3>
-        <p style="font-size:11px;color:var(--muted);">Blocked across all days and meals</p>
-        <div style="margin-top:10px;">
-          <span style="font-size:11px;font-weight:700;color:var(--muted);">COMMON ALLERGIES</span>
-          <div class="chip-wrap" id="allergyChips"></div>
+        <h3 style="font-size:15px;margin-bottom:4px;">🚫 Allergies &amp; avoided foods</h3>
+        <div class="chip-wrap" id="allergyChips"></div>
+        <div class="inline-add-row">
+          <input
+            id="customAllergyInput"
+            class="input"
+            placeholder="Add food to avoid (e.g. Soy sauce, Caraway)..."
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}"
+          />
+          <button type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()">Add</button>
         </div>
-        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
-        <div>
-          <span style="font-size:11px;font-weight:700;color:var(--muted);">CUSTOM ALLERGIES OR HOUSEHOLD AVOID LIST</span>
-          <div class="inline-add-row">
-            <input id="customAllergyInput" class="input" placeholder="e.g. Soy sauce, Caraway, Spicy chili, Millet" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}" />
-            <button type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()">Add</button>
-          </div>
-          <div class="chip-wrap" id="customAllergyChips"></div>
-        </div>
+        <div class="chip-wrap" id="customAllergyChips"></div>
       </div>
 
       <div class="card">
@@ -451,17 +437,30 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT MEDICATION MODAL -->
+  <!-- ADD / EDIT MEDICATION MODAL (STREAMLINED ESSENTIALS ONLY) -->
   <div id="medModal" class="modal-backdrop">
     <div class="modal-card stack-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="medModalTitle" style="font-size:16px;">Add Medication</h3>
         <button class="link-btn" onclick="closeMedModal()">Close</button>
       </div>
+
       <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">MEDICATION / SUPPLEMENT NAME</label>
-        <input id="newMedName" class="input" placeholder="e.g. Morning antibiotic, Vitamin D3, Iron" />
+        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">NAME</label>
+        <input id="newMedName" class="input" placeholder="e.g. Amoxicillin, Vitamin D3, Atorvastatin" />
       </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="font-size:11px;font-weight:700;color:var(--muted);">WHICH DAYS DO YOU TAKE IT?</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('daily')">Daily</button>
+            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('weekdays')">Weekdays</button>
+          </div>
+        </div>
+        <div class="days-row" id="modalMedDaysRow"></div>
+      </div>
+
       <div class="two-col-grid">
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">PILLS LEFT</label>
@@ -472,48 +471,24 @@
           <input id="newMedDose" type="number" min="0.5" step="0.5" class="input" value="1" />
         </div>
       </div>
+
       <div class="two-col-grid">
         <div>
-          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">STRENGTH / NOTE (OPT.)</label>
-          <input id="newMedStrength" class="input" placeholder="e.g. 500 mg" />
+          <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">WITH MEAL</label>
+          <select id="newMedSlot">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="All Day">Any meal</option>
+          </select>
         </div>
         <div>
           <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">BEST BEFORE DATE</label>
           <input id="newMedBbd" type="date" class="input" />
         </div>
       </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <label style="font-size:11px;font-weight:700;color:var(--muted);">ACTIVE DAYS</label>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('daily')">Daily</button>
-            <button type="button" class="mini-action-btn" onclick="setModalMedDaysPreset('weekdays')">Weekdays</button>
-          </div>
-        </div>
-        <div class="days-row" id="modalMedDaysRow"></div>
-      </div>
-      <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">MEAL TIMING</label>
-        <select id="newMedSlot">
-          <option value="Breakfast">🌅 With Breakfast (Morning)</option>
-          <option value="Lunch">☀️ With Lunch (Midday)</option>
-          <option value="Dinner">🌙 With Dinner (Evening)</option>
-          <option value="All Day">🕒 All Day / Any Meal</option>
-        </select>
-      </div>
-      <div>
-        <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">FOOD-DRUG INTERACTION RULE</label>
-        <select id="newMedAvoid" onchange="updateMedInteractionHint()">
-          <option value="dairy">Avoid dairy &amp; high-calcium foods</option>
-          <option value="grapefruit">Avoid grapefruit &amp; Seville orange</option>
-          <option value="vitamin_k">Avoid high-Vitamin K leafy greens</option>
-          <option value="tyramine">Avoid aged / fermented tyramine foods</option>
-          <option value="caffeine">Avoid high-caffeine / acidic drinks</option>
-          <option value="none">No food restriction (reminder only)</option>
-        </select>
-      </div>
-      <div id="medInteractionHint" class="interaction-hint-box"></div>
-      <button class="btn btn-primary" onclick="saveMedRule()">Save to Medication Cabinet</button>
+
+      <button class="btn btn-primary" onclick="saveMedRule()">Save Med</button>
     </div>
   </div>
 
@@ -521,14 +496,12 @@
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const ALLERGIES = ['Peanuts', 'Tree nuts', 'Dairy', 'Eggs', 'Gluten', 'Shellfish'];
     const PREF_OPTIONS = { Breakfast: ['Balanced', 'Quick', 'High protein'], Lunch: ['Balanced', 'Quick & savory', 'Light'], Dinner: ['Balanced', 'Quick', 'High protein'] };
-    const MED_INTERACTIONS = {
-      dairy: { shortLabel: 'Avoid dairy / calcium', hint: 'Calcium in milk, yogurt, and cheese can bind certain antibiotics or thyroid medications and reduce absorption around dose time.' },
-      grapefruit: { shortLabel: 'Avoid grapefruit / citrus', hint: 'Grapefruit blocks digestive enzymes (CYP3A4), raising blood levels of several cholesterol and blood-pressure meds.' },
-      vitamin_k: { shortLabel: 'Avoid high-Vitamin K greens', hint: 'Sudden spikes in Vitamin K (spinach, kale, broccoli) can interfere with blood-thinning medications.' },
-      tyramine: { shortLabel: 'Avoid aged / fermented foods', hint: 'Tyramine in aged cheeses, cured meats, and soy sauce can cause blood-pressure spikes with certain medications.' },
-      caffeine: { shortLabel: 'Avoid caffeine / acidic drinks', hint: 'Coffee, tea, and acidic juices can alter absorption of certain medications when taken together.' },
-      none: { shortLabel: 'No food restriction', hint: 'Tracked on your schedule and meal reminders without blocking any food ingredients.' }
-    };
+    const AUTO_FOOD_RULES = [
+      { key: 'dairy', label: 'dairy/calcium', medPattern: /\b(tetracycline|ciprofloxacin|levothyroxine|alendronate|iron|ferrous)\b/i, foodPattern: /\b(milk|yogurt|cheese|dairy|cream|butter|oat milk)\b/i },
+      { key: 'grapefruit', label: 'grapefruit/citrus', medPattern: /\b(atorvastatin|simvastatin|lovastatin|felodipine|nifedipine|buspirone)\b/i, foodPattern: /\b(grapefruit|pomelo|seville)\b/i },
+      { key: 'vitamin_k', label: 'high-Vit K greens', medPattern: /\b(warfarin|coumadin)\b/i, foodPattern: /\b(spinach|kale|collard|broccoli|chard)\b/i },
+      { key: 'caffeine', label: 'caffeine', medPattern: /\b(theophylline|ephedrine|tizanidine|ciprofloxacin)\b/i, foodPattern: /\b(coffee|espresso|energy drink|cola)\b/i }
+    ];
     const AUTO_COLLAPSE_THRESHOLD = 12;
     const PANTRY_SECTIONS = [
       { key: 'Fridge', label: '❄️ Fridge & Dairy', headerClass: 'sec-fridge', cardClass: 'zone-fridge', defaultIcon: '🧊' },
@@ -539,16 +512,16 @@
     ];
     const CATEGORY_ICONS = { Fridge: '🧊', Produce: '🥦', Drinks: '🧃', Spices: '🌿', 'Dry Goods': '🫙', Medication: '💊' };
     const RECIPES = [
-      { id: 'salmon-rice-bowl', slot: 'Lunch', title: 'Salmon Rice Bowl', prep: '10 min prep', cook: '15 min cook', ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [], allergens: [], avoids: [], steps: ['Rinse brown rice and simmer in salted water until tender; drain.', 'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.', 'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.', 'Serve salmon and carrots over warm brown rice.'] },
-      { id: 'carrot-oat-porridge', slot: 'Breakfast', title: 'Savory Carrot & Oat Bowl', prep: '5 min prep', cook: '10 min cook', ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [], allergens: ['Eggs', 'Gluten'], avoids: [], steps: ['Grate carrots finely and simmer with oats and water or broth.', 'Stir in a whisked egg gently over low heat until creamy.', 'Season lightly with salt and herbs before serving.'] },
-      { id: 'garlic-herb-chicken-rice', slot: 'Dinner', title: 'Garlic Herb Chicken & Rice', prep: '10 min prep', cook: '20 min cook', ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [], allergens: [], avoids: ['vitamin_k'], steps: ['Cook brown rice until fluffy.', 'Season chicken breast with salt, garlic, and herbs; sear until golden.', 'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.'] },
-      { id: 'yogurt-berry-oats', slot: 'Breakfast', title: 'Creamy Yogurt & Oat Cup', prep: '5 min prep', cook: '0 min cook', ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'], allergens: ['Dairy', 'Gluten'], avoids: ['dairy'], steps: ['Combine rolled oats and Greek yogurt in a bowl.', 'Top with berries or sliced fruit and chill for 10 minutes.'] },
-      { id: 'veggie-egg-scramble', slot: 'Lunch', title: 'Garden Egg & Spinach Scramble', prep: '5 min prep', cook: '8 min cook', ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'], allergens: ['Eggs'], avoids: ['vitamin_k'], steps: ['Wilt spinach in a lightly oiled skillet over medium heat.', 'Pour in beaten eggs and stir gently until softly set.'] }
+      { id: 'salmon-rice-bowl', slot: 'Lunch', title: 'Salmon Rice Bowl', prep: '10 min prep', cook: '15 min cook', ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [], allergens: [], steps: ['Rinse brown rice and simmer in salted water until tender; drain.', 'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.', 'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.', 'Serve salmon and carrots over warm brown rice.'] },
+      { id: 'carrot-oat-porridge', slot: 'Breakfast', title: 'Savory Carrot & Oat Bowl', prep: '5 min prep', cook: '10 min cook', ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [], allergens: ['Eggs', 'Gluten'], steps: ['Grate carrots finely and simmer with oats and water or broth.', 'Stir in a whisked egg gently over low heat until creamy.', 'Season lightly with salt and herbs before serving.'] },
+      { id: 'garlic-herb-chicken-rice', slot: 'Dinner', title: 'Garlic Herb Chicken & Rice', prep: '10 min prep', cook: '20 min cook', ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [], allergens: [], steps: ['Cook brown rice until fluffy.', 'Season chicken breast with salt, garlic, and herbs; sear until golden.', 'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.'] },
+      { id: 'yogurt-berry-oats', slot: 'Breakfast', title: 'Creamy Yogurt & Oat Cup', prep: '5 min prep', cook: '0 min cook', ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'], allergens: ['Dairy', 'Gluten'], steps: ['Combine rolled oats and Greek yogurt in a bowl.', 'Top with berries or sliced fruit and chill for 10 minutes.'] },
+      { id: 'veggie-egg-scramble', slot: 'Lunch', title: 'Garden Egg & Spinach Scramble', prep: '5 min prep', cook: '8 min cook', ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'], allergens: ['Eggs'], steps: ['Wilt spinach in a lightly oiled skillet over medium heat.', 'Pour in beaten eggs and stir gently until softly set.'] }
     ];
 
-    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV4';
-    const APP_STATE_KEY = 'pantryPlateAppStateV4';
-    const SESSION_NAV_KEY = 'pantryPlateSessionNavV1';
+    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV5';
+    const APP_STATE_KEY = 'pantryPlateAppStateV5';
+    const SESSION_NAV_KEY = 'pantryPlateSessionNavV2';
     const LANG_LABELS = { en: 'English', fr: 'Français', es: 'Español', uk: 'Українська', ru: 'Русский' };
 
     function loadBarcodeCache() { try { return JSON.parse(localStorage.getItem(BARCODE_CACHE_KEY) || '{}'); } catch (_) { return {}; } }
@@ -589,8 +562,9 @@
         { id: '9', name: 'Rolled Oats', category: 'Dry Goods', qty: '750g', bbd: isoDatePlusDays(60), icon: '🥣', used: false }
       ],
       collapsedSections: {}, manualCollapseOverride: false,
-      meds: [{ id: 'm1', name: 'Morning med', strength: '500 mg', remaining: 24, dose: 1, bbd: isoDatePlusDays(180), days: ['Mon', 'Wed', 'Fri'], slot: 'Breakfast', avoid: 'dairy' }],
-      selectedRulesDay: 'Mon', filterMedsBySelectedDay: false, editingMedId: null, modalMedDays: ['Mon', 'Wed', 'Fri'],
+      meds: [{ id: 'm1', name: 'Morning med', remaining: 24, dose: 1, bbd: isoDatePlusDays(180), days: ['Mon', 'Wed', 'Fri'], slot: 'Breakfast' }],
+      approvedOverrides: {},
+      selectedRulesDay: 'Mon', editingMedId: null, modalMedDays: ['Mon', 'Wed', 'Fri'],
       allergies: ['Peanuts'], customAllergies: [],
       prefs: { Breakfast: 'Balanced', Lunch: 'Quick & savory', Dinner: 'Balanced' },
       generationMode: 'strict', selectedMenuDay: 'Mon', weeklyMenu: {},
@@ -606,19 +580,21 @@
     }
     function normalizeMedRecord(m) {
       return {
-        id: m.id || String(Date.now() + Math.random()), name: m.name || 'Medication', strength: m.strength || '',
+        id: m.id || String(Date.now() + Math.random()),
+        name: m.name || 'Medication',
         remaining: typeof m.remaining === 'number' && !isNaN(m.remaining) ? m.remaining : 30,
         dose: typeof m.dose === 'number' && m.dose > 0 ? m.dose : 1,
-        bbd: m.bbd || '', days: Array.isArray(m.days) && m.days.length ? m.days : [...DAYS],
-        slot: m.slot || 'Breakfast', avoid: m.avoid || 'none'
+        bbd: m.bbd || '',
+        days: Array.isArray(m.days) && m.days.length ? m.days : [...DAYS],
+        slot: m.slot || 'Breakfast'
       };
     }
     function persistAppState() {
       try {
         localStorage.setItem(APP_STATE_KEY, JSON.stringify({
           lang: state.lang, pantry: state.pantry, collapsedSections: state.collapsedSections, manualCollapseOverride: state.manualCollapseOverride,
-          meds: state.meds, allergies: state.allergies, customAllergies: state.customAllergies, prefs: state.prefs,
-          generationMode: state.generationMode, cookedMeals: state.cookedMeals, takenDoseLogs: state.takenDoseLogs,
+          meds: state.meds, approvedOverrides: state.approvedOverrides, allergies: state.allergies, customAllergies: state.customAllergies,
+          prefs: state.prefs, generationMode: state.generationMode, cookedMeals: state.cookedMeals, takenDoseLogs: state.takenDoseLogs,
           feedback: state.feedback, savedMeals: state.savedMeals
         }));
       } catch (_) {}
@@ -632,6 +608,7 @@
         if (saved.collapsedSections) state.collapsedSections = saved.collapsedSections;
         if (typeof saved.manualCollapseOverride === 'boolean') state.manualCollapseOverride = saved.manualCollapseOverride;
         if (Array.isArray(saved.meds)) state.meds = saved.meds.map(normalizeMedRecord);
+        if (saved.approvedOverrides) state.approvedOverrides = saved.approvedOverrides;
         if (Array.isArray(saved.allergies)) state.allergies = saved.allergies;
         if (Array.isArray(saved.customAllergies)) state.customAllergies = saved.customAllergies;
         if (saved.prefs) state.prefs = saved.prefs;
@@ -871,7 +848,7 @@
       if (destination === 'Medication') {
         const totalPills = Math.max(1, parseFloat(document.getElementById('scannedMedTotalPills').value) || 30);
         const dosePills = Math.max(0.5, parseFloat(document.getElementById('scannedMedDosePills').value) || 1);
-        const newMed = { id: String(Date.now()), name: state.pendingScannedItem.name, strength: '', remaining: totalPills, dose: dosePills, bbd, days: [...DAYS], slot: 'Breakfast', avoid: 'none' };
+        const newMed = { id: String(Date.now()), name: state.pendingScannedItem.name, remaining: totalPills, dose: dosePills, bbd, days: [...DAYS], slot: 'Breakfast' };
         state.meds.unshift(newMed);
         document.getElementById('barcodeInput').value = '';
         persistAppState(); closeScanner(); renderRules(); generateWeeklyMenu(); showScreen('rules'); openMedModal(newMed.id);
@@ -980,8 +957,35 @@
       if (days.length === 5 && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].every(d => days.includes(d))) return 'Weekdays';
       return days.join(', ');
     }
+    function getAutoFoodGroupForMed(medName) {
+      const match = AUTO_FOOD_RULES.find(r => r.medPattern.test(medName || ''));
+      return match ? match.key : null;
+    }
+    function getMedOverlapWarnings(med, allMeds) {
+      const warnings = [];
+      allMeds.forEach(other => {
+        if (other.id === med.id) return;
+        const sharedDays = med.days.filter(d => other.days.includes(d));
+        if (!sharedDays.length) return;
+        const sameSlot = med.slot === 'All Day' || other.slot === 'All Day' || med.slot === other.slot;
+        if (!sameSlot) return;
+        warnings.push({
+          id: `pair:${[med.id, other.id].sort().join('+')}:${med.slot}`,
+          text: `Same slot (${med.slot === 'All Day' ? 'any meal' : med.slot}) on ${sharedDays.join(', ')} with ${other.name}`
+        });
+      });
+      return warnings;
+    }
+    function isOverrideApproved(overrideId) {
+      state.approvedOverrides = state.approvedOverrides || {};
+      return Boolean(state.approvedOverrides[overrideId]);
+    }
+    function toggleOverrideApproval(overrideId) {
+      state.approvedOverrides = state.approvedOverrides || {};
+      state.approvedOverrides[overrideId] = !state.approvedOverrides[overrideId];
+      persistAppState(); renderRules(); generateWeeklyMenu();
+    }
     function selectRulesDay(day) { state.selectedRulesDay = day; renderRules(); }
-    function toggleShowAllMedsFilter() { state.filterMedsBySelectedDay = !state.filterMedsBySelectedDay; renderRules(); }
     function adjustMedStock(medId, delta) {
       const med = state.meds.find(m => m.id === medId); if (!med) return;
       med.remaining = Math.max(0, Math.round((Number(med.remaining || 0) + delta) * 10) / 10);
@@ -990,59 +994,78 @@
     }
     function renderRules() {
       const normalizedMeds = state.meds.map(normalizeMedRecord);
+
       document.getElementById('rulesDayBar').innerHTML = DAYS.map(d => {
-        const isSel = state.selectedRulesDay === d, hasMed = normalizedMeds.some(m => m.days.includes(d));
+        const isSel = state.selectedRulesDay === d;
+        const hasMed = normalizedMeds.some(m => m.days.includes(d));
         return `<button type="button" class="day-pill ${isSel ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectRulesDay('${d}')">${d}</button>`;
       }).join('');
 
       const dayMeds = normalizedMeds.filter(m => m.days.includes(state.selectedRulesDay));
-      const slotOrder = { Breakfast: 1, Lunch: 2, Dinner: 3, 'All Day': 4 };
-      dayMeds.sort((a, b) => (slotOrder[a.slot] || 9) - (slotOrder[b.slot] || 9));
-
       const summaryBox = document.getElementById('dayMedSummaryBox');
       summaryBox.innerHTML = !dayMeds.length
-        ? `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay} Pill Schedule</span><span>0 scheduled</span></div><div style="font-size:12px;color:var(--muted);">No medications scheduled on ${state.selectedRulesDay}.</div>`
-        : `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay} Pill Schedule</span><span>${dayMeds.length} ${dayMeds.length === 1 ? 'dose' : 'doses'}</span></div>` +
-          dayMeds.map(m => `<div class="day-schedule-line"><span><strong>${m.slot}:</strong> ${m.name}${m.strength ? ` (${m.strength})` : ''}</span><span style="font-weight:700;color:var(--med-ink);">${formatPillCount(m.dose)}</span></div>`).join('');
+        ? `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay}</span><span>No meds</span></div><div style="font-size:12px;color:var(--muted);">Nothing scheduled on ${state.selectedRulesDay}.</div>`
+        : `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay}</span><span>${dayMeds.length} scheduled</span></div>` +
+          dayMeds.map(m => `<div class="day-schedule-line"><span><strong>${m.slot}:</strong> ${m.name}</span><strong>${formatPillCount(m.dose)}</strong></div>`).join('');
 
-      document.getElementById('medFilterLabel').textContent = state.filterMedsBySelectedDay ? `Showing: ${state.selectedRulesDay} only` : `Showing: All meds (${normalizedMeds.length})`;
-      const displayedMeds = state.filterMedsBySelectedDay ? dayMeds : normalizedMeds;
-      document.getElementById('medList').innerHTML = displayedMeds.map(med => {
-        const ruleInfo = MED_INTERACTIONS[med.avoid] || MED_INTERACTIONS.none;
-        const slotText = med.slot === 'All Day' ? 'Any meal' : `With ${med.slot}`;
+      document.getElementById('medList').innerHTML = normalizedMeds.map(med => {
+        const activeToday = med.days.includes(state.selectedRulesDay);
         const bbdStatus = getExpiryStatusFromBbd(med.bbd);
-        const dosesLeft = med.dose > 0 ? Math.floor(med.remaining / med.dose) : med.remaining;
-        const activeOnSelectedDay = med.days.includes(state.selectedRulesDay);
+        const overlaps = getMedOverlapWarnings(med, normalizedMeds);
+        const foodGroupKey = getAutoFoodGroupForMed(med.name);
+        const foodRule = AUTO_FOOD_RULES.find(r => r.key === foodGroupKey);
+        const foodOverrideId = foodRule ? `food:${med.id}:${foodRule.key}` : null;
+
+        const overlapHtml = overlaps.map(w => {
+          const approved = isOverrideApproved(w.id);
+          return `
+            <div class="conflict-pill ${approved ? 'approved' : ''}">
+              <span>${approved ? '✓ Approved:' : '⚠️'} ${w.text}</span>
+              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${w.id}')">${approved ? 'Unapprove' : 'Allow'}</button>
+            </div>`;
+        }).join('');
+
+        const foodHtml = foodRule ? (() => {
+          const approved = isOverrideApproved(foodOverrideId);
+          return `
+            <div class="conflict-pill ${approved ? 'approved' : ''}">
+              <span>${approved ? '✓ Allowed:' : '⚠️ Auto-flag:'} check ${foodRule.label}</span>
+              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${foodOverrideId}')">${approved ? 'Flag' : 'Allow'}</button>
+            </div>`;
+        })() : '';
+
         return `
-          <div class="med-card-item ${!state.filterMedsBySelectedDay && !activeOnSelectedDay ? 'dimmed' : ''}">
-            <div class="med-card-top">
+          <div class="med-compact-card ${!activeToday ? 'dimmed' : ''}">
+            <div class="med-compact-top">
               <div>
-                <div style="font-size:14px;font-weight:700;">💊 ${med.name} ${med.strength ? `<span style="font-weight:500;color:var(--muted);">(${med.strength})</span>` : ''}</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Take <strong>${formatPillCount(med.dose)}</strong> • ${slotText} • ${formatDaysSummary(med.days)}</div>
+                <div style="font-size:14px;font-weight:700;">💊 ${med.name}</div>
+                <div class="med-compact-meta">${formatPillCount(med.dose)} per dose • ${med.slot} • ${formatDaysSummary(med.days)}</div>
               </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                <span class="bbd-corner ${bbdStatus}" onclick="openMedModal('${med.id}')">${formatBbdLabel(med.bbd)}</span>
-                <div style="display:flex;gap:8px;"><button class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button><button class="link-btn" onclick="removeMed('${med.id}')">Remove</button></div>
-              </div>
+              <span class="bbd-corner ${bbdStatus}" onclick="openMedModal('${med.id}')">${formatBbdLabel(med.bbd)}</span>
             </div>
-            <span class="med-tag ${med.avoid !== 'none' ? 'avoid' : ''}">${ruleInfo.shortLabel}</span>
-            <div class="med-stock-bar">
-              <span class="stock-pill ${dosesLeft <= 5 ? 'low' : ''}">${formatPillCount(med.remaining)} left (~${dosesLeft} ${dosesLeft === 1 ? 'dose' : 'doses'})</span>
-              <div style="display:inline-flex;gap:5px;">
-                <button type="button" class="tiny-btn" onclick="adjustMedStock('${med.id}', -${med.dose})">-${med.dose} dose</button>
+            ${overlapHtml}
+            ${foodHtml}
+            <div class="med-compact-foot">
+              <span class="stock-pill ${med.remaining <= med.dose * 5 ? 'low' : ''}">${formatPillCount(med.remaining)} left</span>
+              <div style="display:inline-flex;gap:5px;align-items:center;">
+                <button type="button" class="tiny-btn" onclick="adjustMedStock('${med.id}', -${med.dose})">Took ${med.dose}</button>
                 <button type="button" class="tiny-btn" onclick="adjustMedStock('${med.id}', 10)">+10</button>
+                <button type="button" class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button>
+                <button type="button" class="link-btn" onclick="removeMed('${med.id}')">✕</button>
               </div>
             </div>
           </div>`;
-      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:10px 0;">No medications in cabinet yet.</p>';
+      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:8px 0;">No meds yet. Tap Scan Med or + Add.</p>';
 
       document.getElementById('allergyChips').innerHTML = ALLERGIES.map(a => {
         const sel = state.allergies.includes(a);
         return `<button class="chip ${sel ? 'selected' : ''}" onclick="toggleAllergy('${a}')">${sel ? '✓ ' : ''}${a}</button>`;
       }).join('');
+
       document.getElementById('customAllergyChips').innerHTML = !state.customAllergies.length
-        ? '<span style="font-size:11px;color:var(--muted);">No custom avoided ingredients added yet.</span>'
+        ? '<span style="font-size:11px;color:var(--muted);">No custom foods added.</span>'
         : state.customAllergies.map((item, idx) => `<button class="chip custom-avoid" onclick="removeCustomAllergy(${idx})">✕ ${item}</button>`).join('');
+
       document.getElementById('prefGroups').innerHTML = Object.keys(PREF_OPTIONS).map(slot => `
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">${slot}</div>
@@ -1058,10 +1081,6 @@
       renderModalMedDays();
     }
     function setModalMedDaysPreset(preset) { state.modalMedDays = preset === 'daily' ? [...DAYS] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']; renderModalMedDays(); }
-    function updateMedInteractionHint() {
-      const info = MED_INTERACTIONS[document.getElementById('newMedAvoid').value] || MED_INTERACTIONS.none;
-      document.getElementById('medInteractionHint').textContent = info.hint;
-    }
     function openMedModal(editId = null) {
       state.editingMedId = editId;
       if (editId) {
@@ -1070,36 +1089,35 @@
           const med = normalizeMedRecord(existing);
           document.getElementById('medModalTitle').textContent = 'Edit Medication';
           document.getElementById('newMedName').value = med.name;
-          document.getElementById('newMedStrength').value = med.strength || '';
           document.getElementById('newMedRemaining').value = med.remaining;
           document.getElementById('newMedDose').value = med.dose;
           document.getElementById('newMedBbd').value = med.bbd || '';
           state.modalMedDays = [...med.days];
           document.getElementById('newMedSlot').value = med.slot;
-          document.getElementById('newMedAvoid').value = med.avoid;
         }
       } else {
         document.getElementById('medModalTitle').textContent = 'Add Medication';
-        document.getElementById('newMedName').value = ''; document.getElementById('newMedStrength').value = '';
-        document.getElementById('newMedRemaining').value = '30'; document.getElementById('newMedDose').value = '1';
-        document.getElementById('newMedBbd').value = ''; state.modalMedDays = ['Mon', 'Wed', 'Fri'];
-        document.getElementById('newMedSlot').value = 'Breakfast'; document.getElementById('newMedAvoid').value = 'none';
+        document.getElementById('newMedName').value = '';
+        document.getElementById('newMedRemaining').value = '30';
+        document.getElementById('newMedDose').value = '1';
+        document.getElementById('newMedBbd').value = '';
+        state.modalMedDays = ['Mon', 'Wed', 'Fri'];
+        document.getElementById('newMedSlot').value = 'Breakfast';
       }
-      renderModalMedDays(); updateMedInteractionHint();
+      renderModalMedDays();
       document.getElementById('medModal').classList.add('open');
     }
     function closeMedModal() { state.editingMedId = null; document.getElementById('medModal').classList.remove('open'); }
     function saveMedRule() {
       const name = document.getElementById('newMedName').value.trim(); if (!name) return;
       const rec = {
-        id: state.editingMedId || String(Date.now()), name,
-        strength: document.getElementById('newMedStrength').value.trim(),
+        id: state.editingMedId || String(Date.now()),
+        name,
         remaining: Math.max(0, parseFloat(document.getElementById('newMedRemaining').value) || 0),
         dose: Math.max(0.5, parseFloat(document.getElementById('newMedDose').value) || 1),
         bbd: document.getElementById('newMedBbd').value || '',
         days: state.modalMedDays.length ? [...state.modalMedDays] : [...DAYS],
-        slot: document.getElementById('newMedSlot').value,
-        avoid: document.getElementById('newMedAvoid').value
+        slot: document.getElementById('newMedSlot').value
       };
       if (state.editingMedId) { const idx = state.meds.findIndex(m => m.id === state.editingMedId); if (idx !== -1) state.meds[idx] = rec; }
       else state.meds.unshift(rec);
@@ -1125,18 +1143,18 @@
     function getScheduledMedsForMeal(day, slot) {
       return state.meds.map(normalizeMedRecord).filter(m => m.days.includes(day) && (m.slot === slot || (m.slot === 'All Day' && slot === 'Breakfast')));
     }
-    function getActiveMedRulesForSlot(day, slot) {
-      return state.meds.map(normalizeMedRecord).filter(m => m.avoid !== 'none' && m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
-    }
     function isMealSafeForSlot(recipe, day, slot) {
       if (recipe.allergens.some(a => state.allergies.includes(a))) return false;
-      if (state.customAllergies.length) {
-        const txt = [recipe.title, ...recipe.ingredients, ...(recipe.extraNeeded || []), ...(recipe.steps || [])].join(' ').toLowerCase();
-        if (state.customAllergies.some(t => t.trim() && txt.includes(t.toLowerCase().trim()))) return false;
-      }
-      for (const med of getActiveMedRulesForSlot(day, slot)) {
-        if ((recipe.avoids || []).includes(med.avoid)) return false;
-        if (med.avoid === 'dairy' && recipe.allergens.includes('Dairy')) return false;
+      const recipeText = [recipe.title, ...recipe.ingredients, ...(recipe.extraNeeded || []), ...(recipe.steps || [])].join(' ').toLowerCase();
+      if (state.customAllergies.some(t => t.trim() && recipeText.includes(t.toLowerCase().trim()))) return false;
+
+      const slotMeds = state.meds.map(normalizeMedRecord).filter(m => m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
+      for (const med of slotMeds) {
+        const groupKey = getAutoFoodGroupForMed(med.name);
+        if (!groupKey) continue;
+        if (isOverrideApproved(`food:${med.id}:${groupKey}`)) continue;
+        const rule = AUTO_FOOD_RULES.find(r => r.key === groupKey);
+        if (rule && rule.foodPattern.test(recipeText)) return false;
       }
       return true;
     }
@@ -1158,8 +1176,7 @@
           const missing = chosen.ingredients.filter(ing => !matched.includes(ing));
           return {
             key: `${day}-${slot}`, day, slot, recipe: chosen, matched,
-            extraItems: state.generationMode === 'flexible' ? [...missing, ...chosen.extraNeeded] : missing,
-            activeSlotMeds: getActiveMedRulesForSlot(day, slot)
+            extraItems: state.generationMode === 'flexible' ? [...missing, ...chosen.extraNeeded] : missing
           };
         });
       });
@@ -1176,8 +1193,9 @@
     function buildMealMedHtml(day, slot) {
       const meds = getScheduledMedsForMeal(day, slot);
       if (!meds.length) return '';
-      return `<div class="meal-med-box"><div style="font-size:11px;font-weight:700;margin-bottom:3px;">💊 Take with ${slot}:</div>` +
-        meds.map(m => `<div class="meal-med-row"><span>${m.name}${m.strength ? ` (${m.strength})` : ''}</span><strong>${formatPillCount(m.dose)} • ${formatPillCount(m.remaining)} left</strong></div>`).join('') + '</div>';
+      return `<div class="meal-pill-strip"><strong>💊 With ${slot}:</strong> ` +
+        meds.map(m => `${m.name} (${formatPillCount(m.dose)} • ${formatPillCount(m.remaining)} left)`).join(', ') +
+        `</div>`;
     }
     function renderMenuCards() {
       const items = state.weeklyMenu[state.selectedMenuDay] || [];
@@ -1187,7 +1205,6 @@
         const fb = state.feedback[entry.recipe.id];
         const fbBadge = fb === 'like' ? ' • 👍 Liked' : fb === 'dislike' ? ' • 👎 Skipped' : '';
         const allBlocked = [...state.allergies, ...state.customAllergies];
-        const medNote = entry.activeSlotMeds?.length ? ` • Checked against ${entry.activeSlotMeds.map(m => m.name).join(', ')}` : '';
         return `
           <div class="card">
             <span class="meal-slot-label ${slotClass}">${entry.slot.toUpperCase()} • ${entry.day.toUpperCase()}${fbBadge}</span>
@@ -1197,7 +1214,7 @@
               ${entry.extraItems.map(x => `<span class="badge badge-need">+ Need: ${x}</span>`).join('')}
             </div>
             ${buildMealMedHtml(entry.day, entry.slot)}
-            <p class="safety-note">✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}${medNote}</p>
+            <p class="safety-note">✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}</p>
             <div class="cooked-bar">
               <label class="cooked-toggle"><input type="checkbox" ${isCooked ? 'checked' : ''} onchange="toggleCookedByKey('${entry.key}')" /><span>Cooked</span></label>
               <span style="color:var(--muted);">${isCooked ? 'Stock & pills updated ✓' : 'Updates pantry & pills when checked'}</span>
