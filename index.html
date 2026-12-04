@@ -160,38 +160,38 @@
       <div class="welcome-hero">
         <div class="welcome-logo">🍃</div>
         <h1 style="font-size:26px;">pantry &amp; plate</h1>
-        <p id="welcomeSub" class="screen-sub" style="margin-top:6px;">Safe meals from what you have. Less waste, fewer conflicts.</p>
+        <p id="welcomeSub" class="screen-sub" style="margin-top:6px;"></p>
       </div>
       <div class="card stack-gap">
-        <label id="prefLangLabel" style="font-size:12px;font-weight:700;color:var(--muted);">PREFERRED LANGUAGE</label>
+        <label id="prefLangLabel" style="font-size:12px;font-weight:700;color:var(--muted);"></label>
         <select id="welcomeLangSelect" onchange="setLanguage(this.value)">
           <option value="en">English (US / CA)</option>
           <option value="fr">Français</option>
           <option value="es">Español</option>
           <option value="uk">Українська</option>
         </select>
-        <p id="langHelperText" style="font-size:12px;color:var(--muted);">UI labels, recipe guides, and video search links follow this choice.</p>
+        <p id="langHelperText" style="font-size:12px;color:var(--muted);"></p>
       </div>
       <div class="stack-gap" style="margin-top:14px;">
-        <button id="signInBtn" class="btn btn-primary" onclick="showScreen('pantry')">Sign In &amp; Open Pantry</button>
-        <button id="createAcctBtn" class="btn btn-secondary" onclick="showScreen('pantry')">Create Household Account</button>
+        <button id="signInBtn" class="btn btn-primary" onclick="showScreen('pantry')"></button>
+        <button id="createAcctBtn" class="btn btn-secondary" onclick="showScreen('pantry')"></button>
       </div>
     </section>
 
     <!-- 2. PANTRY -->
     <section id="screen-pantry" class="screen">
-      <h1 id="pantryTitle" class="screen-title">My Pantry</h1>
-      <p class="screen-sub" id="pantryCountSub">0 food items tracked across 5 sections</p>
-      <input id="pantrySearch" class="input search-box" placeholder="Search fridge, produce, drinks, spices, dry goods..." oninput="renderPantry()" />
+      <h1 id="pantryTitle" class="screen-title"></h1>
+      <p class="screen-sub" id="pantryCountSub"></p>
+      <input id="pantrySearch" class="input search-box" oninput="renderPantry()" />
       <div class="stack-gap" style="margin-bottom:8px;">
-        <button id="scanFoodBtn" class="btn btn-primary" onclick="openScanner('food')">📷 Scan Food UPC &amp; Best Before</button>
-        <button id="manualFoodBtn" class="btn btn-secondary" onclick="openManualAdd()">+ Add Food Manually</button>
+        <button id="scanFoodBtn" class="btn btn-primary" onclick="openScanner('food')"></button>
+        <button id="manualFoodBtn" class="btn btn-secondary" onclick="openManualAdd()"></button>
       </div>
       <div class="pantry-toolbar">
-        <span id="pantryCollapseHint">Tap section arrow to expand/collapse</span>
+        <span id="pantryCollapseHint"></span>
         <div style="display:flex;gap:6px;">
-          <button id="expandAllBtn" class="mini-action-btn" onclick="setAllSectionsCollapsed(false)">Expand all</button>
-          <button id="collapseAllBtn" class="mini-action-btn" onclick="setAllSectionsCollapsed(true)">Collapse all</button>
+          <button id="expandAllBtn" class="mini-action-btn" onclick="setAllSectionsCollapsed(false)"></button>
+          <button id="collapseAllBtn" class="mini-action-btn" onclick="setAllSectionsCollapsed(true)"></button>
         </div>
       </div>
       <div id="pantryList"></div>
@@ -199,15 +199,15 @@
 
     <!-- 3. RULES & MEDICATION CABINET -->
     <section id="screen-rules" class="screen">
-      <h1 id="rulesTitle" class="screen-title">Rules &amp; meds</h1>
-      <p id="rulesSub" class="screen-sub">Tap a day to see pills • auto-checks overlaps &amp; overrides</p>
+      <h1 id="rulesTitle" class="screen-title"></h1>
+      <p id="rulesSub" class="screen-sub"></p>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <h3 id="medCabinetHeading" style="font-size:15px;">💊 Medication cabinet</h3>
+          <h3 id="medCabinetHeading" style="font-size:15px;"></h3>
           <div style="display:flex;gap:6px;">
-            <button id="scanMedBtn" class="btn btn-med-soft btn-sm" onclick="openScanner('med')">📷 Scan Med</button>
-            <button id="addMedBtn" class="btn btn-soft btn-sm" onclick="openMedModal()">+ Add</button>
+            <button id="scanMedBtn" class="btn btn-med-soft btn-sm" onclick="openScanner('med')"></button>
+            <button id="addMedBtn" class="btn btn-soft btn-sm" onclick="openMedModal()"></button>
           </div>
         </div>
 
@@ -215,49 +215,46 @@
         <div id="dayMedSummaryBox" class="day-schedule-banner"></div>
         <div id="medList"></div>
 
-        <div id="medDisclaimer" class="disclaimer-note">
-          ℹ️ Auto-checks are basic reference cues—always confirm combinations and meal timing with a pharmacist or doctor.
-        </div>
+        <div id="medDisclaimer" class="disclaimer-note"></div>
       </div>
 
       <div class="card">
-        <h3 id="allergiesHeading" style="font-size:15px;margin-bottom:4px;">🚫 Allergies &amp; avoided foods</h3>
+        <h3 id="allergiesHeading" style="font-size:15px;margin-bottom:4px;"></h3>
         <div class="chip-wrap" id="allergyChips"></div>
         <div class="inline-add-row">
           <input
             id="customAllergyInput"
             class="input"
-            placeholder="Add food to avoid (e.g. Soy sauce, Caraway)..."
             onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomAllergy();}"
           />
-          <button id="addAllergyBtn" type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()">Add</button>
+          <button id="addAllergyBtn" type="button" class="btn btn-soft btn-sm" style="border-radius:12px;padding:0 14px;" onclick="addCustomAllergy()"></button>
         </div>
         <div class="chip-wrap" id="customAllergyChips"></div>
       </div>
 
       <div class="card">
-        <h3 id="prefsHeading" style="font-size:15px;margin-bottom:8px;">🍽️ Meal preferences</h3>
+        <h3 id="prefsHeading" style="font-size:15px;margin-bottom:8px;"></h3>
         <div id="prefGroups" class="stack-gap"></div>
       </div>
 
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <div id="langCardLabel" style="font-size:12px;color:var(--muted);">Language</div>
-          <div id="rulesLangLabel" style="font-size:14px;font-weight:600;">English</div>
+          <div id="langCardLabel" style="font-size:12px;color:var(--muted);"></div>
+          <div id="rulesLangLabel" style="font-size:14px;font-weight:600;"></div>
         </div>
-        <button id="changeLangBtn" class="btn btn-secondary btn-sm" onclick="showScreen('welcome')">Change</button>
+        <button id="changeLangBtn" class="btn btn-secondary btn-sm" onclick="showScreen('welcome')"></button>
       </div>
     </section>
 
     <!-- 4. WEEKLY MENU -->
     <section id="screen-menu" class="screen">
-      <h1 id="menuTitle" class="screen-title">Weekly Menu</h1>
-      <p id="menuSub" class="screen-sub">Tailored to pantry stock, expiry &amp; pill timing</p>
+      <h1 id="menuTitle" class="screen-title"></h1>
+      <p id="menuSub" class="screen-sub"></p>
       <div class="mode-switch">
-        <button id="modeStrictBtn" class="mode-btn active" onclick="setGenerationMode('strict')">Strict Pantry Only</button>
-        <button id="modeFlexibleBtn" class="mode-btn" onclick="setGenerationMode('flexible')">Pantry + AI Ideas</button>
+        <button id="modeStrictBtn" class="mode-btn active" onclick="setGenerationMode('strict')"></button>
+        <button id="modeFlexibleBtn" class="mode-btn" onclick="setGenerationMode('flexible')"></button>
       </div>
-      <button id="generateMenuBtn" class="btn btn-primary" style="margin-bottom:12px;" onclick="generateWeeklyMenu()">✨ Generate Weekly Menu</button>
+      <button id="generateMenuBtn" class="btn btn-primary" style="margin-bottom:12px;" onclick="generateWeeklyMenu()"></button>
       <div class="days-row" id="menuDaysRow"></div>
       <div id="menuCards" class="stack-gap"></div>
     </section>
@@ -265,41 +262,41 @@
     <!-- 5. MEAL DETAIL -->
     <section id="screen-detail" class="screen">
       <div class="detail-top-actions">
-        <button id="backToMenuBtn" class="btn btn-secondary btn-sm" onclick="showScreen('menu')">← Back to Menu</button>
-        <button id="detailSaveBtn" class="btn btn-soft btn-sm" onclick="toggleSaveMeal()">🔖 Save for later</button>
+        <button id="backToMenuBtn" class="btn btn-secondary btn-sm" onclick="showScreen('menu')"></button>
+        <button id="detailSaveBtn" class="btn btn-soft btn-sm" onclick="toggleSaveMeal()"></button>
       </div>
       <div class="card">
-        <span id="detailSlotBadge" class="meal-slot-label slot-lunch">LUNCH • MON</span>
+        <span id="detailSlotBadge" class="meal-slot-label slot-lunch"></span>
         <h2 id="detailTitle" style="font-size:21px;margin-bottom:6px;"></h2>
         <p id="detailMeta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></p>
         <div id="detailMedBox"></div>
-        <button id="detailCookBtn" class="btn btn-primary" style="margin-top:10px;" onclick="toggleCookedCurrentMeal()">✓ Mark as Cooked</button>
-        <p id="detailCookHint" style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">Updates pantry stock when cooked</p>
+        <button id="detailCookBtn" class="btn btn-primary" style="margin-top:10px;" onclick="toggleCookedCurrentMeal()"></button>
+        <p id="detailCookHint" style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;"></p>
         <div class="compact-feedback-row">
-          <button id="btnLike" class="compact-feedback-btn" onclick="setMealFeedback('like')">👍 Liked it</button>
-          <button id="btnDislike" class="compact-feedback-btn" onclick="setMealFeedback('dislike')">👎 Not for me</button>
+          <button id="btnLike" class="compact-feedback-btn" onclick="setMealFeedback('like')"></button>
+          <button id="btnDislike" class="compact-feedback-btn" onclick="setMealFeedback('dislike')"></button>
         </div>
       </div>
       <div class="card">
-        <h3 id="ingredientsHeading" style="font-size:14px;margin-bottom:8px;">Ingredients</h3>
+        <h3 id="ingredientsHeading" style="font-size:14px;margin-bottom:8px;"></h3>
         <div id="detailIngredients" class="stack-gap"></div>
       </div>
       <div class="card">
-        <h3 id="stepsHeading" style="font-size:14px;margin-bottom:10px;">Cooking Steps</h3>
+        <h3 id="stepsHeading" style="font-size:14px;margin-bottom:10px;"></h3>
         <div id="detailSteps"></div>
       </div>
       <div class="card">
-        <h3 id="guidesHeading" style="font-size:14px;margin-bottom:4px;">Second Opinion &amp; Guides</h3>
+        <h3 id="guidesHeading" style="font-size:14px;margin-bottom:4px;"></h3>
         <p id="detailLangHint" style="font-size:12px;color:var(--muted);"></p>
-        <a id="detailVideoLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span>▶ Watch video tutorial</span><span>↗</span></a>
-        <a id="detailRecipeLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span>📖 Read full recipe</span><span>↗</span></a>
+        <a id="detailVideoLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span></span><span>↗</span></a>
+        <a id="detailRecipeLink" class="guide-link" href="#" target="_blank" rel="noopener noreferrer"><span></span><span>↗</span></a>
       </div>
     </section>
 
     <nav class="bottom-nav">
-      <button id="nav-pantry" class="nav-btn active" onclick="showScreen('pantry')"><span>🧺</span><span id="navPantryLabel">Pantry</span></button>
-      <button id="nav-rules" class="nav-btn" onclick="showScreen('rules')"><span>🛡️</span><span id="navRulesLabel">Rules</span></button>
-      <button id="nav-menu" class="nav-btn" onclick="showScreen('menu')"><span>📅</span><span id="navMenuLabel">Menu</span></button>
+      <button id="nav-pantry" class="nav-btn active" onclick="showScreen('pantry')"><span>🧺</span><span id="navPantryLabel"></span></button>
+      <button id="nav-rules" class="nav-btn" onclick="showScreen('rules')"><span>🛡️</span><span id="navRulesLabel"></span></button>
+      <button id="nav-menu" class="nav-btn" onclick="showScreen('menu')"><span>📅</span><span id="navMenuLabel"></span></button>
     </nav>
   </div>
 
@@ -330,14 +327,14 @@
             <option value="Drinks">🥤 Drinks</option>
             <option value="Spices">🧂 Spices &amp; Seasonings</option>
             <option value="Dry Goods">🌾 Dry Goods &amp; Pantry</option>
-            <option value="Medication">💊 Medication / Supplement (Goes to Med Cabinet)</option>
+            <option value="Medication">💊 Medication / Supplement</option>
           </select>
           <button class="btn btn-primary" onclick="saveUnknownBarcodeItem()">Continue to Best Before Date →</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="chip" onclick="prepareStep2BBD('Carrots', 'Produce', '1 bag', '🥕')">Sample: Carrots</button>
           <button class="chip" onclick="prepareStep2BBD('Garlic Powder', 'Spices', '1 jar', '🧄')">Sample: Garlic Powder</button>
-          <button class="chip" onclick="prepareStep2BBD('Vitamin D3 1000 IU', 'Medication', '1 bottle', '💊')">Sample: Medication</button>
+          <button class="chip" onclick="prepareStep2BBD('Vitamin D3 1000 IU', 'Medication', '1 bottle', '💊')">Sample: Pill</button>
         </div>
       </div>
 
@@ -355,7 +352,7 @@
             <option value="Drinks">🥤 Pantry: Drinks</option>
             <option value="Spices">🧂 Pantry: Spices &amp; Seasonings</option>
             <option value="Dry Goods">🌾 Pantry: Dry Goods &amp; Pantry</option>
-            <option value="Medication">💊 Medication Cabinet (Rules &amp; Meds)</option>
+            <option value="Medication">💊 Medication Cabinet</option>
           </select>
         </div>
         <div id="scannedMedExtraFields" style="display:none;">
@@ -434,7 +431,7 @@
   <div id="medModal" class="modal-backdrop">
     <div class="modal-card stack-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="medModalTitle" style="font-size:16px;">Add Medication</h3>
+        <h3 id="medModalTitle" style="font-size:16px;">Add Pill</h3>
         <button class="link-btn" onclick="closeMedModal()">Close</button>
       </div>
 
@@ -486,28 +483,158 @@
   <script>
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const ALLERGIES = ['Peanuts', 'Tree nuts', 'Dairy', 'Eggs', 'Gluten', 'Shellfish'];
-    const PREF_OPTIONS = { Breakfast: ['Balanced', 'Quick', 'High protein'], Lunch: ['Balanced', 'Quick & savory', 'Light'], Dinner: ['Balanced', 'Quick', 'High protein'] };
+    const PREF_OPTIONS = {
+      Breakfast: ['Balanced', 'Quick', 'High protein'],
+      Lunch: ['Balanced', 'Quick & savory', 'Light'],
+      Dinner: ['Balanced', 'Quick', 'High protein']
+    };
     const AUTO_FOOD_RULES = [
-      { key: 'dairy', label: 'dairy/calcium', medPattern: /\b(tetracycline|ciprofloxacin|levothyroxine|alendronate|iron|ferrous)\b/i, foodPattern: /\b(milk|yogurt|cheese|dairy|cream|butter|oat milk)\b/i },
-      { key: 'grapefruit', label: 'grapefruit/citrus', medPattern: /\b(atorvastatin|simvastatin|lovastatin|felodipine|nifedipine|buspirone)\b/i, foodPattern: /\b(grapefruit|pomelo|seville)\b/i },
-      { key: 'vitamin_k', label: 'high-Vit K greens', medPattern: /\b(warfarin|coumadin)\b/i, foodPattern: /\b(spinach|kale|collard|broccoli|chard)\b/i },
-      { key: 'caffeine', label: 'caffeine', medPattern: /\b(theophylline|ephedrine|tizanidine|ciprofloxacin)\b/i, foodPattern: /\b(coffee|espresso|energy drink|cola)\b/i }
+      { key: 'dairy', medPattern: /\b(tetracycline|ciprofloxacin|levothyroxine|alendronate|iron|ferrous)\b/i, foodPattern: /\b(milk|yogurt|cheese|dairy|cream|butter|oat milk|lait|yaourt|fromage|beurre|молоко|йогурт|сир|масло)\b/i },
+      { key: 'grapefruit', medPattern: /\b(atorvastatin|simvastatin|lovastatin|felodipine|nifedipine|buspirone)\b/i, foodPattern: /\b(grapefruit|pomelo|seville|pamplemousse|грейпфрут)\b/i },
+      { key: 'vitamin_k', medPattern: /\b(warfarin|coumadin)\b/i, foodPattern: /\b(spinach|kale|collard|broccoli|chard|épinard|brocoli|шпинат|броколі|капуста)\b/i },
+      { key: 'caffeine', medPattern: /\b(theophylline|ephedrine|tizanidine|ciprofloxacin)\b/i, foodPattern: /\b(coffee|espresso|energy drink|cola|café|кава)\b/i }
     ];
     const AUTO_COLLAPSE_THRESHOLD = 12;
     const PANTRY_SECTIONS = [
-      { key: 'Fridge', label: '❄️ Fridge & Dairy', headerClass: 'sec-fridge', cardClass: 'zone-fridge', defaultIcon: '🧊' },
-      { key: 'Produce', label: '🥬 Produce', headerClass: 'sec-produce', cardClass: 'zone-produce', defaultIcon: '🥦' },
-      { key: 'Drinks', label: '🥤 Drinks', headerClass: 'sec-drinks', cardClass: 'zone-drinks', defaultIcon: '🧃' },
-      { key: 'Spices', label: '🧂 Spices & Seasonings', headerClass: 'sec-spices', cardClass: 'zone-spices', defaultIcon: '🌿' },
-      { key: 'Dry Goods', label: '🌾 Dry Goods & Pantry', headerClass: 'sec-dry', cardClass: 'zone-dry', defaultIcon: '🫙' }
+      { key: 'Fridge', iconKey: 'fridge', headerClass: 'sec-fridge', cardClass: 'zone-fridge', defaultIcon: '🧊' },
+      { key: 'Produce', iconKey: 'produce', headerClass: 'sec-produce', cardClass: 'zone-produce', defaultIcon: '🥦' },
+      { key: 'Drinks', iconKey: 'drinks', headerClass: 'sec-drinks', cardClass: 'zone-drinks', defaultIcon: '🧃' },
+      { key: 'Spices', iconKey: 'spices', headerClass: 'sec-spices', cardClass: 'zone-spices', defaultIcon: '🌿' },
+      { key: 'Dry Goods', iconKey: 'dry', headerClass: 'sec-dry', cardClass: 'zone-dry', defaultIcon: '🫙' }
     ];
     const CATEGORY_ICONS = { Fridge: '🧊', Produce: '🥦', Drinks: '🧃', Spices: '🌿', 'Dry Goods': '🫙', Medication: '💊' };
+
     const RECIPES = [
-      { id: 'salmon-rice-bowl', slot: 'Lunch', title: 'Salmon Rice Bowl', prep: '10 min prep', cook: '15 min cook', ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [], allergens: [], steps: ['Rinse brown rice and simmer in salted water until tender; drain.', 'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.', 'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.', 'Serve salmon and carrots over warm brown rice.'] },
-      { id: 'carrot-oat-porridge', slot: 'Breakfast', title: 'Savory Carrot & Oat Bowl', prep: '5 min prep', cook: '10 min cook', ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [], allergens: ['Eggs', 'Gluten'], steps: ['Grate carrots finely and simmer with oats and water or broth.', 'Stir in a whisked egg gently over low heat until creamy.', 'Season lightly with salt and herbs before serving.'] },
-      { id: 'garlic-herb-chicken-rice', slot: 'Dinner', title: 'Garlic Herb Chicken & Rice', prep: '10 min prep', cook: '20 min cook', ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [], allergens: [], steps: ['Cook brown rice until fluffy.', 'Season chicken breast with salt, garlic, and herbs; sear until golden.', 'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.'] },
-      { id: 'yogurt-berry-oats', slot: 'Breakfast', title: 'Creamy Yogurt & Oat Cup', prep: '5 min prep', cook: '0 min cook', ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'], allergens: ['Dairy', 'Gluten'], steps: ['Combine rolled oats and Greek yogurt in a bowl.', 'Top with berries or sliced fruit and chill for 10 minutes.'] },
-      { id: 'veggie-egg-scramble', slot: 'Lunch', title: 'Garden Egg & Spinach Scramble', prep: '5 min prep', cook: '8 min cook', ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'], allergens: ['Eggs'], steps: ['Wilt spinach in a lightly oiled skillet over medium heat.', 'Pour in beaten eggs and stir gently until softly set.'] }
+      {
+        id: 'salmon-rice-bowl', slot: 'Lunch', allergens: [],
+        ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [],
+        i18n: {
+          en: {
+            title: 'Salmon Rice Bowl', prep: '10 min prep', cook: '15 min cook',
+            ingredients: ['Salmon Fillet', 'Brown Rice', 'Carrots'], extraNeeded: [],
+            steps: ['Rinse brown rice and simmer in salted water until tender; drain.', 'Slice carrots thinly and lightly pan-sear or steam until crisp-tender.', 'Pan-sear salmon fillet for 3–4 minutes per side until cooked through.', 'Serve salmon and carrots over warm brown rice.']
+          },
+          fr: {
+            title: 'Bol de riz au saumon', prep: '10 min prép.', cook: '15 min cuisson',
+            ingredients: ['Pavé de saumon', 'Riz complet', 'Carottes'], extraNeeded: [],
+            steps: ['Rincez le riz complet et faites-le mijoter dans l’eau salée jusqu’à tendreté ; égouttez.', 'Coupez les carottes en fines tranches et faites-les revenir ou cuire à la vapeur.', 'Saisissez le saumon 3 à 4 min de chaque côté jusqu’à cuisson complète.', 'Servez le saumon et les carottes sur le riz chaud.']
+          },
+          es: {
+            title: 'Bowl de arroz con salmón', prep: '10 min prep.', cook: '15 min cocción',
+            ingredients: ['Filete de salmón', 'Arroz integral', 'Zanahorias'], extraNeeded: [],
+            steps: ['Enjuaga el arroz integral y cuécelo en agua con sal hasta que esté tierno; escurre.', 'Corta las zanahorias en láminas finas y saltéalas o cuécelas al vapor.', 'Dora el salmón 3–4 minutos por lado hasta que esté bien cocido.', 'Sirve el salmón y las zanahorias sobre el arroz caliente.']
+          },
+          uk: {
+            title: 'Боул з лососем і рисом', prep: '10 хв підг.', cook: '15 хв готув.',
+            ingredients: ['Філе лосося', 'Бурий рис', 'Морква'], extraNeeded: [],
+            steps: ['Промийте бурий рис і варіть у підсоленій воді до готовності; злийте воду.', 'Наріжте моркву тонко та злегка обсмажте або приготуйте на парі.', 'Обсмажте філе лосося по 3–4 хвилини з кожного боку до готовності.', 'Подавайте лосось і моркву на теплому бурому рисі.']
+          }
+        }
+      },
+      {
+        id: 'carrot-oat-porridge', slot: 'Breakfast', allergens: ['Eggs', 'Gluten'],
+        ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [],
+        i18n: {
+          en: {
+            title: 'Savory Carrot & Oat Bowl', prep: '5 min prep', cook: '10 min cook',
+            ingredients: ['Rolled Oats', 'Carrots', 'Eggs'], extraNeeded: [],
+            steps: ['Grate carrots finely and simmer with oats and water or broth.', 'Stir in a whisked egg gently over low heat until creamy.', 'Season lightly with salt and herbs before serving.']
+          },
+          fr: {
+            title: 'Bol salé carottes et flocons d’avoine', prep: '5 min prép.', cook: '10 min cuisson',
+            ingredients: ['Flocons d’avoine', 'Carottes', 'Œufs'], extraNeeded: [],
+            steps: ['Râpez finement les carottes et faites-les mijoter avec les flocons et de l’eau ou du bouillon.', 'Incorporez doucement un œuf battu à feu doux jusqu’à obtenir une texture crémeuse.', 'Assaisonnez légèrement de sel et d’herbes avant de servir.']
+          },
+          es: {
+            title: 'Tazón salado de zanahoria y avena', prep: '5 min prep.', cook: '10 min cocción',
+            ingredients: ['Hojuelas de avena', 'Zanahorias', 'Huevos'], extraNeeded: [],
+            steps: ['Ralla finamente las zanahorias y cuécelas con la avena y agua o caldo.', 'Incorpora suavemente un huevo batido a fuego bajo hasta que quede cremoso.', 'Condimenta con un poco de sal y hierbas antes de servir.']
+          },
+          uk: {
+            title: 'Солона вівсянка з морквою', prep: '5 хв підг.', cook: '10 хв готув.',
+            ingredients: ['Вівсяні пластівці', 'Морква', 'Яйця'], extraNeeded: [],
+            steps: ['Натріть моркву дрібно та проваріть разом із вівсянкою у воді або бульйоні.', 'Обережно влийте збите яйце на слабкому вогні до ніжної кремовості.', 'Легко приправте сіллю та зеленню перед подачею.']
+          }
+        }
+      },
+      {
+        id: 'garlic-herb-chicken-rice', slot: 'Dinner', allergens: [],
+        ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [],
+        i18n: {
+          en: {
+            title: 'Garlic Herb Chicken & Rice', prep: '10 min prep', cook: '20 min cook',
+            ingredients: ['Chicken Breast', 'Brown Rice', 'Spinach'], extraNeeded: [],
+            steps: ['Cook brown rice until fluffy.', 'Season chicken breast with salt, garlic, and herbs; sear until golden.', 'Wilt fresh spinach in the pan for 1 minute and serve alongside rice.']
+          },
+          fr: {
+            title: 'Poulet ail et herbes avec riz', prep: '10 min prép.', cook: '20 min cuisson',
+            ingredients: ['Blanc de poulet', 'Riz complet', 'Épinards'], extraNeeded: [],
+            steps: ['Faites cuire le riz complet jusqu’à ce qu’il soit léger.', 'Assaisonnez le poulet de sel, d’ail et d’herbes ; saisissez jusqu’à coloration dorée.', 'Faites tomber les épinards frais 1 minute à la poêle et servez avec le riz.']
+          },
+          es: {
+            title: 'Pollo al ajo y hierbas con arroz', prep: '10 min prep.', cook: '20 min cocción',
+            ingredients: ['Pechuga de pollo', 'Arroz integral', 'Espinacas'], extraNeeded: [],
+            steps: ['Cuece el arroz integral hasta que quede suelto.', 'Condimenta la pechuga con sal, ajo y hierbas; dórala en la sartén.', 'Sofríe las espinacas 1 minuto hasta que reduzcan y sírvelas con el arroz.']
+          },
+          uk: {
+            title: 'Куряче філе з часником, травами та рисом', prep: '10 хв підг.', cook: '20 хв готув.',
+            ingredients: ['Куряче філе', 'Бурий рис', 'Шпинат'], extraNeeded: [],
+            steps: ['Зваріть бурий рис до розсипчастості.', 'Приправте куряче філе сіллю, часником і травами та обсмажте до рум’яності.', 'Припустіть свіжий шпинат на сковороді 1 хвилину та подавайте з рисом.']
+          }
+        }
+      },
+      {
+        id: 'yogurt-berry-oats', slot: 'Breakfast', allergens: ['Dairy', 'Gluten'],
+        ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'],
+        i18n: {
+          en: {
+            title: 'Creamy Yogurt & Oat Cup', prep: '5 min prep', cook: '0 min cook',
+            ingredients: ['Rolled Oats', 'Greek Yogurt'], extraNeeded: ['Berries'],
+            steps: ['Combine rolled oats and Greek yogurt in a bowl.', 'Top with berries or sliced fruit and chill for 10 minutes.']
+          },
+          fr: {
+            title: 'Verrine crémeuse yaourt et avoine', prep: '5 min prép.', cook: '0 min cuisson',
+            ingredients: ['Flocons d’avoine', 'Yaourt grec'], extraNeeded: ['Baies'],
+            steps: ['Mélangez les flocons d’avoine et le yaourt grec dans un bol.', 'Ajoutez des baies ou des fruits tranchés et réservez 10 minutes au frais.']
+          },
+          es: {
+            title: 'Copa cremosa de yogur y avena', prep: '5 min prep.', cook: '0 min cocción',
+            ingredients: ['Hojuelas de avena', 'Yogur griego'], extraNeeded: ['Frutos rojos'],
+            steps: ['Mezcla las hojuelas de avena y el yogur griego en un tazón.', 'Añade frutos rojos o fruta en rodajas y enfría 10 minutos.']
+          },
+          uk: {
+            title: 'Кремова вівсянка з грецьким йогуртом', prep: '5 хв підг.', cook: '0 хв готув.',
+            ingredients: ['Вівсяні пластівці', 'Грецький йогурт'], extraNeeded: ['Ягоди'],
+            steps: ['Змішайте вівсяні пластівці та грецький йогурт у мисці.', 'Додайте ягоди або нарізані фрукти та охолодіть 10 хвилин.']
+          }
+        }
+      },
+      {
+        id: 'veggie-egg-scramble', slot: 'Lunch', allergens: ['Eggs'],
+        ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'],
+        i18n: {
+          en: {
+            title: 'Garden Egg & Spinach Scramble', prep: '5 min prep', cook: '8 min cook',
+            ingredients: ['Eggs', 'Spinach'], extraNeeded: ['Whole-grain toast'],
+            steps: ['Wilt spinach in a lightly oiled skillet over medium heat.', 'Pour in beaten eggs and stir gently until softly set.']
+          },
+          fr: {
+            title: 'Œufs brouillés aux épinards', prep: '5 min prép.', cook: '8 min cuisson',
+            ingredients: ['Œufs', 'Épinards'], extraNeeded: ['Pain complet'],
+            steps: ['Faites revenir les épinards dans une poêle légèrement huilée à feu moyen.', 'Versez les œufs battus et remuez doucement jusqu’à ce qu’ils soient juste pris.']
+          },
+          es: {
+            title: 'Revuelto de huevos y espinacas', prep: '5 min prep.', cook: '8 min cocción',
+            ingredients: ['Huevos', 'Espinacas'], extraNeeded: ['Pan integral'],
+            steps: ['Sofríe las espinacas en una sartén ligeramente engrasada a fuego medio.', 'Vierte los huevos batidos y remueve suavemente hasta que cuajen.']
+          },
+          uk: {
+            title: 'Скрембл з яєць та шпинату', prep: '5 хв підг.', cook: '8 хв готув.',
+            ingredients: ['Яйця', 'Шпинат'], extraNeeded: ['Цільнозерновий тост'],
+            steps: ['Припустіть шпинат на злегка змащеній сковороді на середньому вогні.', 'Влийте збиті яйця та обережно перемішуйте до ніжної готовності.']
+          }
+        }
+      }
     ];
 
     const UI_STRINGS = {
@@ -515,25 +642,79 @@
         langName: 'English',
         welcomeSub: 'Safe meals from what you have. Less waste, fewer conflicts.',
         prefLangLabel: 'PREFERRED LANGUAGE',
-        langHelperText: 'UI labels, recipe guides, and video search links follow this choice.',
+        langHelperText: 'UI labels, meals, ingredients, pill notes, and recipe searches follow this choice.',
         signInBtn: 'Sign In & Open Pantry',
         createAcctBtn: 'Create Household Account',
         pantryTitle: 'My Pantry',
+        pantryCountSub: '{count} food items tracked across 5 sections',
         pantrySearchPlaceholder: 'Search fridge, produce, drinks, spices, dry goods...',
         scanFoodBtn: '📷 Scan Food UPC & Best Before',
         manualFoodBtn: '+ Add Food Manually',
+        collapseHintDefault: 'Tap section arrow to expand/collapse',
+        collapseHintAuto: 'Auto-folded ({threshold}+ items)',
+        collapseHintSearch: 'Showing matching items',
+        noPantryMatch: 'No matching pantry items.',
         expandAllBtn: 'Expand all',
         collapseAllBtn: 'Collapse all',
+        sections: {
+          Fridge: '❄️ Fridge & Dairy',
+          Produce: '🥬 Produce',
+          Drinks: '🥤 Drinks',
+          Spices: '🧂 Spices & Seasonings',
+          'Dry Goods': '🌾 Dry Goods & Pantry'
+        },
+        expiry: { expiring: 'Expiring soon', soon: 'Use soon', fresh: 'Fresh', soonTag: '{count} soon' },
+        bbdPrefix: 'BBD:',
+        bbdNone: 'BBD: —',
         rulesTitle: 'Rules & meds',
         rulesSub: 'Tap a day to see pills • auto-checks overlaps & overrides',
         medCabinetHeading: '💊 Medication cabinet',
         scanMedBtn: '📷 Scan Med',
         addMedBtn: '+ Add',
+        noMedsDayTitle: 'No pills',
+        noMedsDayBody: 'Nothing scheduled on {day}.',
+        scheduledCount: '{count} scheduled',
+        noMedsCabinet: 'No pills yet. Tap Scan Med or + Add.',
+        editBtn: 'Edit',
+        removeBtn: 'Remove',
+        overlapWarning: 'Same slot ({slot}) on {days} with {other}',
+        approvedLabel: '✓ Approved:',
+        allowedLabel: '✓ Allowed:',
+        autoFlagLabel: '⚠️ Auto-flag: check {group}',
+        allowBtn: 'Allow',
+        unapproveBtn: 'Unapprove',
+        flagBtn: 'Flag',
+        foodGroups: {
+          dairy: 'dairy/calcium',
+          grapefruit: 'grapefruit/citrus',
+          vitamin_k: 'high-Vit K greens',
+          caffeine: 'caffeine'
+        },
         medDisclaimer: 'ℹ️ Auto-checks are basic reference cues—always confirm combinations and meal timing with a pharmacist or doctor.',
         allergiesHeading: '🚫 Allergies & avoided foods',
+        allergies: {
+          Peanuts: 'Peanuts',
+          'Tree nuts': 'Tree nuts',
+          Dairy: 'Dairy',
+          Eggs: 'Eggs',
+          Gluten: 'Gluten',
+          Shellfish: 'Shellfish'
+        },
         customAllergyPlaceholder: 'Add food to avoid (e.g. Soy sauce, Caraway)...',
         addAllergyBtn: 'Add',
+        noCustomAllergies: 'No custom foods added.',
         prefsHeading: '🍽️ Meal preferences',
+        slots: { Breakfast: 'Breakfast', Lunch: 'Lunch', Dinner: 'Dinner', 'All Day': 'Any meal' },
+        prefs: {
+          Balanced: 'Balanced',
+          Quick: 'Quick',
+          'High protein': 'High protein',
+          'Quick & savory': 'Quick & savory',
+          Light: 'Light'
+        },
+        days: { Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat', Sun: 'Sun' },
+        dailyLabel: 'Daily',
+        weekdaysLabel: 'Weekdays',
         langCardLabel: 'Language',
         changeLangBtn: 'Change',
         menuTitle: 'Weekly Menu',
@@ -541,6 +722,15 @@
         modeStrictBtn: 'Strict Pantry Only',
         modeFlexibleBtn: 'Pantry + AI Ideas',
         generateMenuBtn: '✨ Generate Weekly Menu',
+        needBadge: '+ Need: {item}',
+        inPantryBadge: 'In pantry',
+        needIngBadge: 'Need',
+        safetyLine: '✓ Matches {rules}',
+        allergyRulesDefault: 'allergy rules',
+        freeSuffix: '{list} free',
+        cookedLabel: 'Cooked',
+        pantryUpdated: 'Pantry updated ✓',
+        updatesPantry: 'Updates pantry when checked',
         backToMenuBtn: '← Back to Menu',
         saveForLater: '🔖 Save for later',
         savedLabel: '🔖 Saved',
@@ -558,31 +748,107 @@
         navRules: 'Rules',
         navMenu: 'Menu',
         timings: { before: 'Before meal', during: 'During meal', after: 'After meal' },
-        mealPrefix: 'With'
+        mealPrefix: 'With',
+        foodNames: {
+          Eggs: 'Eggs',
+          'Salmon Fillet': 'Salmon Fillet',
+          Carrots: 'Carrots',
+          Spinach: 'Spinach',
+          'Oat Milk': 'Oat Milk',
+          'Sparkling Water': 'Sparkling Water',
+          'Paprika & Oregano': 'Paprika & Oregano',
+          'Brown Rice': 'Brown Rice',
+          'Rolled Oats': 'Rolled Oats'
+        },
+        qtyLabels: {
+          '6 count': '6 count',
+          '250g': '250g',
+          '1 bag': '1 bag',
+          '150g': '150g',
+          '1 L': '1 L',
+          '6 cans': '6 cans',
+          '2 jars': '2 jars',
+          '1 kg': '1 kg',
+          '750g': '750g'
+        }
       },
       fr: {
         langName: 'Français',
         welcomeSub: 'Des repas sûrs avec ce que vous avez. Moins de gaspillage, moins de conflits.',
         prefLangLabel: 'LANGUE PRÉFÉRÉE',
-        langHelperText: 'Les libellés, guides et recherches vidéo suivent ce choix.',
+        langHelperText: 'Les libellés, repas, ingrédients, notes de pilules et recettes suivent ce choix.',
         signInBtn: 'Connexion et ouvrir le garde-manger',
         createAcctBtn: 'Créer un compte familial',
         pantryTitle: 'Mon garde-manger',
+        pantryCountSub: '{count} aliments suivis dans 5 sections',
         pantrySearchPlaceholder: 'Rechercher frigo, fruits/légumes, boissons, épices, secs...',
         scanFoodBtn: '📷 Scanner code-barres et date',
         manualFoodBtn: '+ Ajouter un aliment',
+        collapseHintDefault: 'Touchez la flèche pour ouvrir/réduire',
+        collapseHintAuto: 'Replié auto ({threshold}+ articles)',
+        collapseHintSearch: 'Articles correspondants',
+        noPantryMatch: 'Aucun aliment correspondant.',
         expandAllBtn: 'Tout ouvrir',
         collapseAllBtn: 'Tout réduire',
+        sections: {
+          Fridge: '❄️ Frigo et produits laitiers',
+          Produce: '🥬 Fruits et légumes',
+          Drinks: '🥤 Boissons',
+          Spices: '🧂 Épices et aromates',
+          'Dry Goods': '🌾 Produits secs et garde-manger'
+        },
+        expiry: { expiring: 'Expire bientôt', soon: 'À utiliser vite', fresh: 'Frais', soonTag: '{count} urgent' },
+        bbdPrefix: 'DLC :',
+        bbdNone: 'DLC : —',
         rulesTitle: 'Règles et médicaments',
         rulesSub: 'Touchez un jour pour voir les pilules • détection auto et exceptions',
         medCabinetHeading: '💊 Armoire à médicaments',
         scanMedBtn: '📷 Scanner méd.',
         addMedBtn: '+ Ajouter',
+        noMedsDayTitle: 'Aucune pilule',
+        noMedsDayBody: 'Rien de prévu le {day}.',
+        scheduledCount: '{count} prévues',
+        noMedsCabinet: 'Aucune pilule. Touchez Scanner méd. ou + Ajouter.',
+        editBtn: 'Modifier',
+        removeBtn: 'Supprimer',
+        overlapWarning: 'Même créneau ({slot}) le {days} avec {other}',
+        approvedLabel: '✓ Approuvé :',
+        allowedLabel: '✓ Autorisé :',
+        autoFlagLabel: '⚠️ Alerte auto : vérifier {group}',
+        allowBtn: 'Autoriser',
+        unapproveBtn: 'Retirer',
+        flagBtn: 'Signaler',
+        foodGroups: {
+          dairy: 'produits laitiers/calcium',
+          grapefruit: 'pamplemousse/agrumes',
+          vitamin_k: 'légumes riches en vit. K',
+          caffeine: 'caféine'
+        },
         medDisclaimer: 'ℹ️ Repères automatiques de base — validez toujours les associations et la prise avec un pharmacien ou médecin.',
         allergiesHeading: '🚫 Allergies et aliments à éviter',
+        allergies: {
+          Peanuts: 'Arachides',
+          'Tree nuts': 'Fruits à coque',
+          Dairy: 'Produits laitiers',
+          Eggs: 'Œufs',
+          Gluten: 'Gluten',
+          Shellfish: 'Fruits de mer'
+        },
         customAllergyPlaceholder: 'Ajouter un aliment à éviter (ex. Soja, Carvi)...',
         addAllergyBtn: 'Ajouter',
+        noCustomAllergies: 'Aucun aliment personnalisé ajouté.',
         prefsHeading: '🍽️ Préférences de repas',
+        slots: { Breakfast: 'Petit-déj.', Lunch: 'Déjeuner', Dinner: 'Dîner', 'All Day': 'Tout repas' },
+        prefs: {
+          Balanced: 'Équilibré',
+          Quick: 'Rapide',
+          'High protein': 'Riche en protéines',
+          'Quick & savory': 'Rapide et salé',
+          Light: 'Léger'
+        },
+        days: { Mon: 'Lun', Tue: 'Mar', Wed: 'Mer', Thu: 'Jeu', Fri: 'Ven', Sat: 'Sam', Sun: 'Dim' },
+        dailyLabel: 'Tous les jours',
+        weekdaysLabel: 'En semaine',
         langCardLabel: 'Langue',
         changeLangBtn: 'Changer',
         menuTitle: 'Menu de la semaine',
@@ -590,6 +856,15 @@
         modeStrictBtn: 'Garde-manger strict',
         modeFlexibleBtn: 'Garde-manger + idées',
         generateMenuBtn: '✨ Générer le menu',
+        needBadge: '+ Manque : {item}',
+        inPantryBadge: 'En stock',
+        needIngBadge: 'Manque',
+        safetyLine: '✓ Conforme : {rules}',
+        allergyRulesDefault: 'règles d’allergie',
+        freeSuffix: 'sans {list}',
+        cookedLabel: 'Cuisiné',
+        pantryUpdated: 'Garde-manger mis à jour ✓',
+        updatesPantry: 'Met à jour le garde-manger',
         backToMenuBtn: '← Retour au menu',
         saveForLater: '🔖 Enregistrer',
         savedLabel: '🔖 Enregistré',
@@ -607,31 +882,107 @@
         navRules: 'Règles',
         navMenu: 'Menu',
         timings: { before: 'Avant le repas', during: 'Pendant le repas', after: 'Après le repas' },
-        mealPrefix: 'Avec'
+        mealPrefix: 'Avec',
+        foodNames: {
+          Eggs: 'Œufs',
+          'Salmon Fillet': 'Pavé de saumon',
+          Carrots: 'Carottes',
+          Spinach: 'Épinards',
+          'Oat Milk': 'Lait d’avoine',
+          'Sparkling Water': 'Eau pétillante',
+          'Paprika & Oregano': 'Paprika et origan',
+          'Brown Rice': 'Riz complet',
+          'Rolled Oats': 'Flocons d’avoine'
+        },
+        qtyLabels: {
+          '6 count': '6 pièces',
+          '250g': '250 g',
+          '1 bag': '1 sachet',
+          '150g': '150 g',
+          '1 L': '1 L',
+          '6 cans': '6 canettes',
+          '2 jars': '2 bocaux',
+          '1 kg': '1 kg',
+          '750g': '750 g'
+        }
       },
       es: {
         langName: 'Español',
         welcomeSub: 'Comidas seguras con lo que tienes. Menos desperdicio, menos choques.',
         prefLangLabel: 'IDIOMA PREFERIDO',
-        langHelperText: 'Las etiquetas, guías y enlaces de video siguen esta elección.',
+        langHelperText: 'Etiquetas, comidas, ingredientes, notas de pastillas y recetas siguen este idioma.',
         signInBtn: 'Iniciar sesión y abrir despensa',
         createAcctBtn: 'Crear cuenta del hogar',
         pantryTitle: 'Mi despensa',
+        pantryCountSub: '{count} alimentos en 5 secciones',
         pantrySearchPlaceholder: 'Buscar nevera, frescos, bebidas, especias, secos...',
         scanFoodBtn: '📷 Escanear código y fecha',
         manualFoodBtn: '+ Añadir comida manualmente',
+        collapseHintDefault: 'Toca la flecha para abrir/contraer',
+        collapseHintAuto: 'Plegado auto ({threshold}+ ítems)',
+        collapseHintSearch: 'Resultados encontrados',
+        noPantryMatch: 'No hay alimentos que coincidan.',
         expandAllBtn: 'Expandir todo',
         collapseAllBtn: 'Contraer todo',
+        sections: {
+          Fridge: '❄️ Nevera y lácteos',
+          Produce: '🥬 Frutas y verduras',
+          Drinks: '🥤 Bebidas',
+          Spices: '🧂 Especias y condimentos',
+          'Dry Goods': '🌾 Secos y despensa'
+        },
+        expiry: { expiring: 'Caduca pronto', soon: 'Usar pronto', fresh: 'Fresco', soonTag: '{count} pronto' },
+        bbdPrefix: 'Cad.:',
+        bbdNone: 'Cad.: —',
         rulesTitle: 'Reglas y pastillas',
         rulesSub: 'Toca un día para ver pastillas • revisión automática y permisos',
         medCabinetHeading: '💊 Botiquín de pastillas',
         scanMedBtn: '📷 Escanear pastilla',
         addMedBtn: '+ Añadir',
+        noMedsDayTitle: 'Sin pastillas',
+        noMedsDayBody: 'Nada programado el {day}.',
+        scheduledCount: '{count} programadas',
+        noMedsCabinet: 'Sin pastillas aún. Toca Escanear pastilla o + Añadir.',
+        editBtn: 'Editar',
+        removeBtn: 'Quitar',
+        overlapWarning: 'Mismo turno ({slot}) el {days} con {other}',
+        approvedLabel: '✓ Aprobado:',
+        allowedLabel: '✓ Permitido:',
+        autoFlagLabel: '⚠️ Aviso auto: revisar {group}',
+        allowBtn: 'Permitir',
+        unapproveBtn: 'Quitar',
+        flagBtn: 'Avisar',
+        foodGroups: {
+          dairy: 'lácteos/calcio',
+          grapefruit: 'pomelo/cítricos',
+          vitamin_k: 'verdes ricos en vit. K',
+          caffeine: 'cafeína'
+        },
         medDisclaimer: 'ℹ️ Avisos básicos de referencia — confirma siempre combinaciones y horarios con un médico o farmacéutico.',
         allergiesHeading: '🚫 Alergias y alimentos evitados',
+        allergies: {
+          Peanuts: 'Cacahuetes',
+          'Tree nuts': 'Frutos secos',
+          Dairy: 'Lácteos',
+          Eggs: 'Huevos',
+          Gluten: 'Gluten',
+          Shellfish: 'Mariscos'
+        },
         customAllergyPlaceholder: 'Añadir alimento a evitar (ej. Soya, Alcaravea)...',
         addAllergyBtn: 'Añadir',
+        noCustomAllergies: 'No hay alimentos añadidos.',
         prefsHeading: '🍽️ Preferencias de comida',
+        slots: { Breakfast: 'Desayuno', Lunch: 'Comida', Dinner: 'Cena', 'All Day': 'Cualquier comida' },
+        prefs: {
+          Balanced: 'Equilibrado',
+          Quick: 'Rápido',
+          'High protein': 'Alto en proteína',
+          'Quick & savory': 'Rápido y salado',
+          Light: 'Ligero'
+        },
+        days: { Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb', Sun: 'Dom' },
+        dailyLabel: 'Todos los días',
+        weekdaysLabel: 'Entre semana',
         langCardLabel: 'Idioma',
         changeLangBtn: 'Cambiar',
         menuTitle: 'Menú semanal',
@@ -639,6 +990,15 @@
         modeStrictBtn: 'Solo despensa',
         modeFlexibleBtn: 'Despensa + ideas',
         generateMenuBtn: '✨ Generar menú semanal',
+        needBadge: '+ Falta: {item}',
+        inPantryBadge: 'En despensa',
+        needIngBadge: 'Falta',
+        safetyLine: '✓ Cumple {rules}',
+        allergyRulesDefault: 'reglas de alergia',
+        freeSuffix: 'sin {list}',
+        cookedLabel: 'Cocinado',
+        pantryUpdated: 'Despensa actualizada ✓',
+        updatesPantry: 'Actualiza despensa al marcar',
         backToMenuBtn: '← Volver al menú',
         saveForLater: '🔖 Guardar',
         savedLabel: '🔖 Guardado',
@@ -656,31 +1016,107 @@
         navRules: 'Reglas',
         navMenu: 'Menú',
         timings: { before: 'Antes de la comida', during: 'Durante la comida', after: 'Después de la comida' },
-        mealPrefix: 'Con'
+        mealPrefix: 'Con',
+        foodNames: {
+          Eggs: 'Huevos',
+          'Salmon Fillet': 'Filete de salmón',
+          Carrots: 'Zanahorias',
+          Spinach: 'Espinacas',
+          'Oat Milk': 'Bebida de avena',
+          'Sparkling Water': 'Agua con gas',
+          'Paprika & Oregano': 'Pimentón y orégano',
+          'Brown Rice': 'Arroz integral',
+          'Rolled Oats': 'Hojuelas de avena'
+        },
+        qtyLabels: {
+          '6 count': '6 uds.',
+          '250g': '250 g',
+          '1 bag': '1 bolsa',
+          '150g': '150 g',
+          '1 L': '1 L',
+          '6 cans': '6 latas',
+          '2 jars': '2 frascos',
+          '1 kg': '1 kg',
+          '750g': '750 g'
+        }
       },
       uk: {
         langName: 'Українська',
         welcomeSub: 'Безпечні страви з того, що є вдома. Менше відходів і конфліктів.',
         prefLangLabel: 'БАЖАНА МОВА',
-        langHelperText: 'Підписи, рецепти та пошук відео підлаштовуються під мову.',
+        langHelperText: 'Підписи, страви, інгредієнти, пігулки та пошук рецептів підлаштовуються під мову.',
         signInBtn: 'Увійти та відкрити комору',
         createAcctBtn: 'Створити домашній акаунт',
         pantryTitle: 'Моя комора',
+        pantryCountSub: '{count} продуктів у 5 розділах',
         pantrySearchPlaceholder: 'Пошук: холодильник, овочі, напої, спеції, сухе...',
         scanFoodBtn: '📷 Сканувати штрихкод і дату',
         manualFoodBtn: '+ Додати продукт вручну',
+        collapseHintDefault: 'Натисніть стрілку, щоб розгорнути/згорнути',
+        collapseHintAuto: 'Автозгортання ({threshold}+ позицій)',
+        collapseHintSearch: 'Знайдені продукти',
+        noPantryMatch: 'Продуктів не знайдено.',
         expandAllBtn: 'Розгорнути все',
         collapseAllBtn: 'Згорнути все',
+        sections: {
+          Fridge: '❄️ Холодильник і молочне',
+          Produce: '🥬 Овочі та зелень',
+          Drinks: '🥤 Напої',
+          Spices: '🧂 Спеції та приправи',
+          'Dry Goods': '🌾 Бакалія та сухе'
+        },
+        expiry: { expiring: 'Спливає термін', soon: 'Використати скоро', fresh: 'Свіже', soonTag: '{count} скоро' },
+        bbdPrefix: 'Придатний до:',
+        bbdNone: 'Придатний до: —',
         rulesTitle: 'Правила та ліки',
         rulesSub: 'Натисніть день для перегляду пігулок • автоперевірка та дозволи',
         medCabinetHeading: '💊 Аптечка пігулок',
         scanMedBtn: '📷 Сканувати ліки',
         addMedBtn: '+ Додати',
-        medDisclaimer: 'ℹ️ Базові підказки — завжди узгоджуйте прийом ліків та їжі з лікарем або фармацевтом.',
+        noMedsDayTitle: 'Немає пігулок',
+        noMedsDayBody: 'На {day} нічого не заплановано.',
+        scheduledCount: '{count} за розкладом',
+        noMedsCabinet: 'Пігулок ще немає. Натисніть Сканувати ліки або + Додати.',
+        editBtn: 'Змінити',
+        removeBtn: 'Видалити',
+        overlapWarning: 'Той самий час ({slot}) у {days} разом із {other}',
+        approvedLabel: '✓ Погоджено:',
+        allowedLabel: '✓ Дозволено:',
+        autoFlagLabel: '⚠️ Автопозначка: перевірити {group}',
+        allowBtn: 'Дозволити',
+        unapproveBtn: 'Скасувати',
+        flagBtn: 'Позначити',
+        foodGroups: {
+          dairy: 'молочне/кальцій',
+          grapefruit: 'грейпфрут/цитрусові',
+          vitamin_k: 'зелень з віт. K',
+          caffeine: 'кофеїн'
+        },
+        medDisclaimer: 'ℹ️ Базові підказки — завжди узгоджуйте поєднання та час прийому з лікарем або фармацевтом.',
         allergiesHeading: '🚫 Алергії та небажані продукти',
+        allergies: {
+          Peanuts: 'Арахіс',
+          'Tree nuts': 'Горіхи',
+          Dairy: 'Молочні продукти',
+          Eggs: 'Яйця',
+          Gluten: 'Глютен',
+          Shellfish: 'Морепродукти'
+        },
         customAllergyPlaceholder: 'Додати продукт (напр. Соєвий соус, Кмин)...',
         addAllergyBtn: 'Додати',
+        noCustomAllergies: 'Додаткових продуктів немає.',
         prefsHeading: '🍽️ Уподобання щодо страв',
+        slots: { Breakfast: 'Сніданок', Lunch: 'Обід', Dinner: 'Вечеря', 'All Day': 'Будь-який прийом' },
+        prefs: {
+          Balanced: 'Збалансовано',
+          Quick: 'Швидко',
+          'High protein': 'Більше білка',
+          'Quick & savory': 'Швидко і солоне',
+          Light: 'Легке'
+        },
+        days: { Mon: 'Пн', Tue: 'Вт', Wed: 'Ср', Thu: 'Чт', Fri: 'Пт', Sat: 'Сб', Sun: 'Нд' },
+        dailyLabel: 'Щодня',
+        weekdaysLabel: 'Будні',
         langCardLabel: 'Мова',
         changeLangBtn: 'Змінити',
         menuTitle: 'Меню на тиждень',
@@ -688,6 +1124,15 @@
         modeStrictBtn: 'Лише з комори',
         modeFlexibleBtn: 'Комора + ідеї',
         generateMenuBtn: '✨ Створити меню на тиждень',
+        needBadge: '+ Потрібно: {item}',
+        inPantryBadge: 'У коморі',
+        needIngBadge: 'Потрібно',
+        safetyLine: '✓ Відповідає: {rules}',
+        allergyRulesDefault: 'правилам алергій',
+        freeSuffix: 'без {list}',
+        cookedLabel: 'Приготовано',
+        pantryUpdated: 'Комору оновлено ✓',
+        updatesPantry: 'Оновлює комору після відмітки',
         backToMenuBtn: '← Назад до меню',
         saveForLater: '🔖 Зберегти',
         savedLabel: '🔖 Збережено',
@@ -705,19 +1150,68 @@
         navRules: 'Правила',
         navMenu: 'Меню',
         timings: { before: 'До їди', during: 'Під час їди', after: 'Після їди' },
-        mealPrefix: 'До прийому:'
+        mealPrefix: 'До прийому:',
+        foodNames: {
+          Eggs: 'Яйця',
+          'Salmon Fillet': 'Філе лосося',
+          Carrots: 'Морква',
+          Spinach: 'Шпинат',
+          'Oat Milk': 'Вівсяне молоко',
+          'Sparkling Water': 'Газована вода',
+          'Paprika & Oregano': 'Паприка та орегано',
+          'Brown Rice': 'Бурий рис',
+          'Rolled Oats': 'Вівсяні пластівці'
+        },
+        qtyLabels: {
+          '6 count': '6 шт.',
+          '250g': '250 г',
+          '1 bag': '1 пакет',
+          '150g': '150 г',
+          '1 L': '1 л',
+          '6 cans': '6 банок',
+          '2 jars': '2 банки',
+          '1 kg': '1 кг',
+          '750g': '750 г'
+        }
       }
     };
 
     function t() { return UI_STRINGS[state.lang] || UI_STRINGS.en; }
+    function formatMsg(template, vars = {}) {
+      return Object.keys(vars).reduce((acc, k) => acc.replaceAll(`{${k}}`, String(vars[k])), template);
+    }
+    function formatDayLabel(day) { return t().days[day] || day; }
+    function formatSlotLabel(slot) { return t().slots[slot] || slot; }
     function formatMealTiming(timing) {
       const tr = t().timings;
       return tr[timing] || tr.during;
     }
+    function translateFoodName(name) {
+      return (t().foodNames && t().foodNames[name]) || name;
+    }
+    function translateQty(qty) {
+      return (t().qtyLabels && t().qtyLabels[qty]) || qty;
+    }
+    function getLocalizedRecipe(recipe) {
+      const baseEn = recipe.i18n.en;
+      const loc = recipe.i18n[state.lang] || baseEn;
+      return {
+        id: recipe.id,
+        slot: recipe.slot,
+        allergens: recipe.allergens,
+        canonicalIngredients: recipe.ingredients,
+        title: loc.title || baseEn.title,
+        prep: loc.prep || baseEn.prep,
+        cook: loc.cook || baseEn.cook,
+        ingredients: loc.ingredients || baseEn.ingredients,
+        extraNeeded: loc.extraNeeded || baseEn.extraNeeded,
+        steps: loc.steps || baseEn.steps
+      };
+    }
 
-    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV6';
-    const APP_STATE_KEY = 'pantryPlateAppStateV6';
-    const SESSION_NAV_KEY = 'pantryPlateSessionNavV3';
+    const BARCODE_CACHE_KEY = 'pantryPlateBarcodeCacheV7';
+    const APP_STATE_KEY = 'pantryPlateAppStateV7';
+    const SESSION_NAV_KEY = 'pantryPlateSessionNavV4';
 
     function loadBarcodeCache() { try { return JSON.parse(localStorage.getItem(BARCODE_CACHE_KEY) || '{}'); } catch (_) { return {}; } }
     function saveBarcodeCache(c) { try { localStorage.setItem(BARCODE_CACHE_KEY, JSON.stringify(c)); } catch (_) {} }
@@ -734,9 +1228,13 @@
       return diffDays <= 2 ? 'expiring' : diffDays <= 5 ? 'soon' : 'fresh';
     }
     function formatBbdLabel(bbd) {
-      if (!bbd) return 'BBD: —';
+      if (!bbd) return t().bbdNone;
       const target = new Date(bbd + 'T00:00:00');
-      return isNaN(target.getTime()) ? `BBD: ${bbd}` : 'BBD: ' + target.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      const localeMap = { en: 'en-CA', fr: 'fr-CA', es: 'es-ES', uk: 'uk-UA' };
+      const formatted = isNaN(target.getTime())
+        ? bbd
+        : target.toLocaleDateString(localeMap[state.lang] || undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      return `${t().bbdPrefix} ${formatted}`;
     }
 
     const state = {
@@ -864,7 +1362,7 @@
       persistAppState();
       renderPantry();
       renderRules();
-      renderMenuCards();
+      generateWeeklyMenu();
       if (state.activeDetailMeal) renderMealDetail();
     }
     function showScreen(name) {
@@ -878,9 +1376,10 @@
     }
 
     function expiryBadge(status) {
-      if (status === 'expiring') return '<span class="badge badge-expiring">Expiring soon</span>';
-      if (status === 'soon') return '<span class="badge badge-soon">Use soon</span>';
-      return '<span class="badge badge-fresh">Fresh</span>';
+      const tr = t().expiry;
+      if (status === 'expiring') return `<span class="badge badge-expiring">${tr.expiring}</span>`;
+      if (status === 'soon') return `<span class="badge badge-soon">${tr.soon}</span>`;
+      return `<span class="badge badge-fresh">${tr.fresh}</span>`;
     }
     function normalizeSectionKey(cat) {
       if (cat === 'Medication') return 'Medication';
@@ -902,14 +1401,23 @@
       persistAppState(); renderPantry();
     }
     function renderPantry() {
+      const tr = t();
       const q = (document.getElementById('pantrySearch').value || '').toLowerCase().trim();
       const isSearching = q.length > 0;
-      const filtered = state.pantry.filter(i => i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+      const filtered = state.pantry.filter(i => {
+        const localizedName = translateFoodName(i.name).toLowerCase();
+        const secLabel = (tr.sections[normalizeSectionKey(i.category)] || i.category).toLowerCase();
+        return i.name.toLowerCase().includes(q) || localizedName.includes(q) || i.category.toLowerCase().includes(q) || secLabel.includes(q);
+      });
       const autoModeActive = !state.manualCollapseOverride && state.pantry.length >= AUTO_COLLAPSE_THRESHOLD;
-      document.getElementById('pantryCountSub').textContent = `${state.pantry.length} food items tracked across 5 sections`;
-      document.getElementById('pantryCollapseHint').textContent = isSearching ? 'Showing matching items' : autoModeActive ? `Auto-folded (${AUTO_COLLAPSE_THRESHOLD}+ items)` : 'Tap section arrow to expand/collapse';
+      document.getElementById('pantryCountSub').textContent = formatMsg(tr.pantryCountSub, { count: state.pantry.length });
+      document.getElementById('pantryCollapseHint').textContent = isSearching
+        ? tr.collapseHintSearch
+        : autoModeActive
+          ? formatMsg(tr.collapseHintAuto, { threshold: AUTO_COLLAPSE_THRESHOLD })
+          : tr.collapseHintDefault;
       const list = document.getElementById('pantryList');
-      if (!filtered.length) { list.innerHTML = '<div class="card" style="margin-top:10px;"><p class="screen-sub" style="margin:0;">No matching pantry items.</p></div>'; return; }
+      if (!filtered.length) { list.innerHTML = `<div class="card" style="margin-top:10px;"><p class="screen-sub" style="margin:0;">${tr.noPantryMatch}</p></div>`; return; }
       list.innerHTML = PANTRY_SECTIONS.map(sec => {
         const itemsInSec = filtered.filter(i => normalizeSectionKey(i.category) === sec.key);
         if (!itemsInSec.length) return '';
@@ -917,13 +1425,15 @@
         const expiringCount = itemsInSec.filter(i => !i.used && getExpiryStatusFromBbd(i.bbd) === 'expiring').length;
         const cardsHtml = itemsInSec.map(item => {
           const status = getExpiryStatusFromBbd(item.bbd);
+          const displayName = translateFoodName(item.name);
+          const displayQty = translateQty(item.qty);
           return `
             <div class="card pantry-item ${sec.cardClass}" style="opacity:${item.used ? '0.55' : '1'}">
               <div class="pantry-left">
                 <div class="item-icon">${item.icon || sec.defaultIcon}</div>
                 <div>
-                  <div class="item-name-row"><span class="item-name" style="text-decoration:${item.used ? 'line-through' : 'none'}">${item.name}</span>${expiryBadge(status)}</div>
-                  <div class="item-meta">${item.qty}</div>
+                  <div class="item-name-row"><span class="item-name" style="text-decoration:${item.used ? 'line-through' : 'none'}">${displayName}</span>${expiryBadge(status)}</div>
+                  <div class="item-meta">${displayQty}</div>
                 </div>
               </div>
               <div class="pantry-right">
@@ -932,11 +1442,12 @@
               </div>
             </div>`;
         }).join('');
+        const secLabel = tr.sections[sec.key] || sec.key;
         return `
           <div class="pantry-section">
             <button type="button" class="section-header ${sec.headerClass}" onclick="toggleSectionCollapse('${sec.key}')">
-              <span class="section-header-left"><span class="chev ${isCollapsed ? 'collapsed' : ''}">▾</span><span>${sec.label}</span></span>
-              <span class="section-header-right">${expiringCount > 0 ? `<span class="section-alert">${expiringCount} soon</span>` : ''}<span class="section-count">${itemsInSec.length}</span></span>
+              <span class="section-header-left"><span class="chev ${isCollapsed ? 'collapsed' : ''}">▾</span><span>${secLabel}</span></span>
+              <span class="section-header-right">${expiringCount > 0 ? `<span class="section-alert">${formatMsg(tr.expiry.soonTag, { count: expiringCount })}</span>` : ''}<span class="section-count">${itemsInSec.length}</span></span>
             </button>
             <div class="section-items ${isCollapsed ? 'collapsed' : ''}">${cardsHtml}</div>
           </div>`;
@@ -950,7 +1461,7 @@
       const item = state.pantry.find(x => x.id === itemId);
       if (!item) return;
       state.editingBbdItemId = itemId;
-      document.getElementById('editBbdTitle').textContent = `BBD: ${item.name}`;
+      document.getElementById('editBbdTitle').textContent = `${t().bbdPrefix} ${translateFoodName(item.name)}`;
       document.getElementById('editBbdInput').value = item.bbd || '';
       document.getElementById('editBbdModal').classList.add('open');
     }
@@ -1189,15 +1700,17 @@
     }
 
     function formatDaysSummary(days) {
-      if (!days || days.length === 7) return 'Daily';
-      if (days.length === 5 && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].every(d => days.includes(d))) return 'Weekdays';
-      return days.join(', ');
+      const tr = t();
+      if (!days || days.length === 7) return tr.dailyLabel;
+      if (days.length === 5 && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].every(d => days.includes(d))) return tr.weekdaysLabel;
+      return days.map(formatDayLabel).join(', ');
     }
     function getAutoFoodGroupForMed(medName) {
       const match = AUTO_FOOD_RULES.find(r => r.medPattern.test(medName || ''));
       return match ? match.key : null;
     }
     function getMedOverlapWarnings(med, allMeds) {
+      const tr = t();
       const warnings = [];
       allMeds.forEach(other => {
         if (other.id === med.id) return;
@@ -1207,7 +1720,11 @@
         if (!sameSlot) return;
         warnings.push({
           id: `pair:${[med.id, other.id].sort().join('+')}:${med.slot}`,
-          text: `Same slot (${med.slot === 'All Day' ? 'any meal' : med.slot}) on ${sharedDays.join(', ')} with ${other.name}`
+          text: formatMsg(tr.overlapWarning, {
+            slot: formatSlotLabel(med.slot),
+            days: sharedDays.map(formatDayLabel).join(', '),
+            other: other.name
+          })
         });
       });
       return warnings;
@@ -1223,20 +1740,22 @@
     }
     function selectRulesDay(day) { state.selectedRulesDay = day; renderRules(); }
     function renderRules() {
+      const tr = t();
       const normalizedMeds = state.meds.map(normalizeMedRecord);
 
       document.getElementById('rulesDayBar').innerHTML = DAYS.map(d => {
         const isSel = state.selectedRulesDay === d;
         const hasMed = normalizedMeds.some(m => m.days.includes(d));
-        return `<button type="button" class="day-pill ${isSel ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectRulesDay('${d}')">${d}</button>`;
+        return `<button type="button" class="day-pill ${isSel ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectRulesDay('${d}')">${formatDayLabel(d)}</button>`;
       }).join('');
 
       const dayMeds = normalizedMeds.filter(m => m.days.includes(state.selectedRulesDay));
       const summaryBox = document.getElementById('dayMedSummaryBox');
+      const selectedDayLabel = formatDayLabel(state.selectedRulesDay);
       summaryBox.innerHTML = !dayMeds.length
-        ? `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay}</span><span>—</span></div><div style="font-size:12px;color:var(--muted);">No pills scheduled on ${state.selectedRulesDay}.</div>`
-        : `<div class="day-schedule-title"><span>📅 ${state.selectedRulesDay}</span><span>${dayMeds.length}</span></div>` +
-          dayMeds.map(m => `<div class="day-schedule-line"><span><strong>${m.slot}:</strong> ${m.name}</span><span>${formatMealTiming(m.timing)}</span></div>`).join('');
+        ? `<div class="day-schedule-title"><span>📅 ${selectedDayLabel}</span><span>${tr.noMedsDayTitle}</span></div><div style="font-size:12px;color:var(--muted);">${formatMsg(tr.noMedsDayBody, { day: selectedDayLabel })}</div>`
+        : `<div class="day-schedule-title"><span>📅 ${selectedDayLabel}</span><span>${formatMsg(tr.scheduledCount, { count: dayMeds.length })}</span></div>` +
+          dayMeds.map(m => `<div class="day-schedule-line"><span><strong>${formatSlotLabel(m.slot)}:</strong> ${m.name}</span><span>${formatMealTiming(m.timing)}</span></div>`).join('');
 
       document.getElementById('medList').innerHTML = normalizedMeds.map(med => {
         const activeToday = med.days.includes(state.selectedRulesDay);
@@ -1250,17 +1769,19 @@
           const approved = isOverrideApproved(w.id);
           return `
             <div class="conflict-pill ${approved ? 'approved' : ''}">
-              <span>${approved ? '✓ Approved:' : '⚠️'} ${w.text}</span>
-              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${w.id}')">${approved ? 'Unapprove' : 'Allow'}</button>
+              <span>${approved ? tr.approvedLabel : '⚠️'} ${w.text}</span>
+              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${w.id}')">${approved ? tr.unapproveBtn : tr.allowBtn}</button>
             </div>`;
         }).join('');
 
         const foodHtml = foodRule ? (() => {
           const approved = isOverrideApproved(foodOverrideId);
+          const groupLabel = tr.foodGroups[foodRule.key] || foodRule.key;
+          const statusPrefix = approved ? tr.allowedLabel : formatMsg(tr.autoFlagLabel, { group: groupLabel });
           return `
             <div class="conflict-pill ${approved ? 'approved' : ''}">
-              <span>${approved ? '✓ Allowed:' : '⚠️ Auto-flag:'} check ${foodRule.label}</span>
-              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${foodOverrideId}')">${approved ? 'Flag' : 'Allow'}</button>
+              <span>${statusPrefix}</span>
+              <button type="button" class="override-btn" onclick="toggleOverrideApproval('${foodOverrideId}')">${approved ? tr.flagBtn : tr.allowBtn}</button>
             </div>`;
         })() : '';
 
@@ -1269,36 +1790,40 @@
             <div class="med-compact-top">
               <div>
                 <div style="font-size:14px;font-weight:700;">💊 ${med.name}</div>
-                <div class="med-compact-meta">${formatMealTiming(med.timing)} • ${med.slot} • ${formatDaysSummary(med.days)}</div>
+                <div class="med-compact-meta">${formatMealTiming(med.timing)} • ${formatSlotLabel(med.slot)} • ${formatDaysSummary(med.days)}</div>
               </div>
               <span class="bbd-corner ${bbdStatus}" onclick="openMedModal('${med.id}')">${formatBbdLabel(med.bbd)}</span>
             </div>
             ${overlapHtml}
             ${foodHtml}
             <div class="med-compact-foot">
-              <button type="button" class="link-btn-edit" onclick="openMedModal('${med.id}')">Edit</button>
-              <button type="button" class="link-btn" onclick="removeMed('${med.id}')">Remove</button>
+              <button type="button" class="link-btn-edit" onclick="openMedModal('${med.id}')">${tr.editBtn}</button>
+              <button type="button" class="link-btn" onclick="removeMed('${med.id}')">${tr.removeBtn}</button>
             </div>
           </div>`;
-      }).join('') || '<p style="font-size:12px;color:var(--muted);padding:8px 0;">No pills yet. Tap Scan Med or + Add.</p>';
+      }).join('') || `<p style="font-size:12px;color:var(--muted);padding:8px 0;">${tr.noMedsCabinet}</p>`;
 
       document.getElementById('allergyChips').innerHTML = ALLERGIES.map(a => {
         const sel = state.allergies.includes(a);
-        return `<button class="chip ${sel ? 'selected' : ''}" onclick="toggleAllergy('${a}')">${sel ? '✓ ' : ''}${a}</button>`;
+        const label = tr.allergies[a] || a;
+        return `<button class="chip ${sel ? 'selected' : ''}" onclick="toggleAllergy('${a}')">${sel ? '✓ ' : ''}${label}</button>`;
       }).join('');
 
       document.getElementById('customAllergyChips').innerHTML = !state.customAllergies.length
-        ? '<span style="font-size:11px;color:var(--muted);">No custom foods added.</span>'
+        ? `<span style="font-size:11px;color:var(--muted);">${tr.noCustomAllergies}</span>`
         : state.customAllergies.map((item, idx) => `<button class="chip custom-avoid" onclick="removeCustomAllergy(${idx})">✕ ${item}</button>`).join('');
 
       document.getElementById('prefGroups').innerHTML = Object.keys(PREF_OPTIONS).map(slot => `
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">${slot}</div>
-          <div class="chip-wrap">${PREF_OPTIONS[slot].map(opt => `<button class="chip ${state.prefs[slot] === opt ? 'selected' : ''}" onclick="setPref('${slot}','${opt}')">${opt}</button>`).join('')}</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">${formatSlotLabel(slot)}</div>
+          <div class="chip-wrap">${PREF_OPTIONS[slot].map(opt => {
+            const optLabel = tr.prefs[opt] || opt;
+            return `<button class="chip ${state.prefs[slot] === opt ? 'selected' : ''}" onclick="setPref('${slot}','${opt}')">${optLabel}</button>`;
+          }).join('')}</div>
         </div>`).join('');
     }
     function renderModalMedDays() {
-      document.getElementById('modalMedDaysRow').innerHTML = DAYS.map(d => `<button type="button" class="day-pill ${state.modalMedDays.includes(d) ? 'active' : ''}" onclick="toggleModalMedDay('${d}')">${d}</button>`).join('');
+      document.getElementById('modalMedDaysRow').innerHTML = DAYS.map(d => `<button type="button" class="day-pill ${state.modalMedDays.includes(d) ? 'active' : ''}" onclick="toggleModalMedDay('${d}')">${formatDayLabel(d)}</button>`).join('');
     }
     function toggleModalMedDay(day) {
       if (state.modalMedDays.includes(day)) { if (state.modalMedDays.length > 1) state.modalMedDays = state.modalMedDays.filter(d => d !== day); }
@@ -1312,7 +1837,7 @@
         const existing = state.meds.find(m => m.id === editId);
         if (existing) {
           const med = normalizeMedRecord(existing);
-          document.getElementById('medModalTitle').textContent = 'Edit Pill';
+          document.getElementById('medModalTitle').textContent = t().editBtn;
           document.getElementById('newMedName').value = med.name;
           document.getElementById('newMedBbd').value = med.bbd || '';
           state.modalMedDays = [...med.days];
@@ -1320,7 +1845,7 @@
           document.getElementById('newMedTiming').value = med.timing;
         }
       } else {
-        document.getElementById('medModalTitle').textContent = 'Add Pill';
+        document.getElementById('medModalTitle').textContent = t().addMedBtn;
         document.getElementById('newMedName').value = '';
         document.getElementById('newMedBbd').value = '';
         state.modalMedDays = ['Mon', 'Wed', 'Fri'];
@@ -1361,13 +1886,22 @@
       document.getElementById('modeFlexibleBtn').classList.toggle('active', mode === 'flexible');
       persistAppState(); generateWeeklyMenu();
     }
-    function availablePantryNames() { return state.pantry.filter(i => !i.used).map(i => i.name.toLowerCase()); }
+    function availablePantryNames() {
+      return state.pantry.filter(i => !i.used).flatMap(i => [i.name.toLowerCase(), translateFoodName(i.name).toLowerCase()]);
+    }
     function getScheduledMedsForMeal(day, slot) {
       return state.meds.map(normalizeMedRecord).filter(m => m.days.includes(day) && (m.slot === slot || (m.slot === 'All Day' && slot === 'Breakfast')));
     }
-    function isMealSafeForSlot(recipe, day, slot) {
-      if (recipe.allergens.some(a => state.allergies.includes(a))) return false;
-      const recipeText = [recipe.title, ...recipe.ingredients, ...(recipe.extraNeeded || []), ...(recipe.steps || [])].join(' ').toLowerCase();
+    function isMealSafeForSlot(rawRecipe, day, slot) {
+      const loc = getLocalizedRecipe(rawRecipe);
+      if (rawRecipe.allergens.some(a => state.allergies.includes(a))) return false;
+      const recipeText = [
+        loc.title,
+        ...loc.ingredients,
+        ...rawRecipe.ingredients,
+        ...(loc.extraNeeded || []),
+        ...(loc.steps || [])
+      ].join(' ').toLowerCase();
       if (state.customAllergies.some(t => t.trim() && recipeText.includes(t.toLowerCase().trim()))) return false;
 
       const slotMeds = state.meds.map(normalizeMedRecord).filter(m => m.days.includes(day) && (m.slot === 'All Day' || m.slot === slot));
@@ -1386,19 +1920,44 @@
         nextMenu[day] = slots.map((slot, sIdx) => {
           const safe = RECIPES.filter(r => r.slot === slot && isMealSafeForSlot(r, day, slot));
           const pool = safe.length ? safe : RECIPES.filter(r => r.slot === slot);
-          let chosen = pool[(idx + sIdx) % pool.length];
+          let chosenRaw = pool[(idx + sIdx) % pool.length];
+          const matchesAvail = (ingEn, ingLoc) => {
+            const cEn = ingEn.toLowerCase();
+            const cLoc = ingLoc.toLowerCase();
+            return avail.some(a => a.includes(cEn) || cEn.includes(a) || a.includes(cLoc) || cLoc.includes(a));
+          };
           if (state.generationMode === 'strict') {
-            const full = pool.find(r => r.ingredients.every(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a))));
-            if (full) chosen = full;
+            const full = pool.find(r => {
+              const loc = getLocalizedRecipe(r);
+              return r.ingredients.every((ingEn, i) => matchesAvail(ingEn, loc.ingredients[i] || ingEn));
+            });
+            if (full) chosenRaw = full;
           } else {
-            const best = pool.find(r => r.ingredients.some(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a))));
-            if (best) chosen = best;
+            const best = pool.find(r => {
+              const loc = getLocalizedRecipe(r);
+              return r.ingredients.some((ingEn, i) => matchesAvail(ingEn, loc.ingredients[i] || ingEn));
+            });
+            if (best) chosenRaw = best;
           }
-          const matched = chosen.ingredients.filter(ing => avail.some(a => a.includes(ing.toLowerCase()) || ing.toLowerCase().includes(a)));
-          const missing = chosen.ingredients.filter(ing => !matched.includes(ing));
+          const chosen = getLocalizedRecipe(chosenRaw);
+          const matched = [];
+          const missing = [];
+          chosen.ingredients.forEach((ingDisp, i) => {
+            const ingCanon = chosenRaw.ingredients[i] || ingDisp;
+            if (matchesAvail(ingCanon, ingDisp)) {
+              matched.push({ display: ingDisp, canonical: ingCanon });
+            } else {
+              missing.push({ display: ingDisp, canonical: ingCanon });
+            }
+          });
+          const extraDisp = state.generationMode === 'flexible'
+            ? [...missing.map(x => x.display), ...(chosen.extraNeeded || [])]
+            : missing.map(x => x.display);
           return {
-            key: `${day}-${slot}`, day, slot, recipe: chosen, matched,
-            extraItems: state.generationMode === 'flexible' ? [...missing, ...chosen.extraNeeded] : missing
+            key: `${day}-${slot}`, day, slot, recipe: chosen,
+            matched: matched.map(x => x.display),
+            matchedCanonical: matched.map(x => x.canonical),
+            extraItems: extraDisp
           };
         });
       });
@@ -1408,38 +1967,46 @@
       const normalizedMeds = state.meds.map(normalizeMedRecord);
       document.getElementById('menuDaysRow').innerHTML = DAYS.map(d => {
         const hasMed = normalizedMeds.some(m => m.days.includes(d));
-        return `<button class="day-pill ${state.selectedMenuDay === d ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectMenuDay('${d}')">${d}</button>`;
+        return `<button class="day-pill ${state.selectedMenuDay === d ? 'active' : ''} ${hasMed ? 'has-med' : ''}" onclick="selectMenuDay('${d}')">${formatDayLabel(d)}</button>`;
       }).join('');
     }
     function selectMenuDay(day) { state.selectedMenuDay = day; renderMenuDays(); renderMenuCards(); }
     function buildMealMedHtml(day, slot) {
+      const tr = t();
       const meds = getScheduledMedsForMeal(day, slot);
       if (!meds.length) return '';
-      return `<div class="meal-pill-strip"><strong>💊 ${t().mealPrefix} ${slot}:</strong> ` +
+      return `<div class="meal-pill-strip"><strong>💊 ${tr.mealPrefix} ${formatSlotLabel(slot)}:</strong> ` +
         meds.map(m => `${m.name} (${formatMealTiming(m.timing)})`).join(', ') +
         `</div>`;
     }
     function renderMenuCards() {
+      const tr = t();
       const items = state.weeklyMenu[state.selectedMenuDay] || [];
       document.getElementById('menuCards').innerHTML = items.map(entry => {
         const isCooked = Boolean(state.cookedMeals[entry.key]);
         const slotClass = entry.slot === 'Breakfast' ? 'slot-breakfast' : entry.slot === 'Lunch' ? 'slot-lunch' : 'slot-dinner';
         const fb = state.feedback[entry.recipe.id];
         const fbBadge = fb === 'like' ? ' • 👍' : fb === 'dislike' ? ' • 👎' : '';
-        const allBlocked = [...state.allergies, ...state.customAllergies];
+        const allBlocked = [
+          ...state.allergies.map(a => tr.allergies[a] || a),
+          ...state.customAllergies
+        ];
+        const safetyText = allBlocked.length
+          ? formatMsg(tr.safetyLine, { rules: formatMsg(tr.freeSuffix, { list: allBlocked.join(', ') }) })
+          : formatMsg(tr.safetyLine, { rules: tr.allergyRulesDefault });
         return `
           <div class="card">
-            <span class="meal-slot-label ${slotClass}">${entry.slot.toUpperCase()} • ${entry.day.toUpperCase()}${fbBadge}</span>
+            <span class="meal-slot-label ${slotClass}">${formatSlotLabel(entry.slot).toUpperCase()} • ${formatDayLabel(entry.day).toUpperCase()}${fbBadge}</span>
             <div class="meal-title" onclick="openMealDetail('${entry.key}')">${entry.recipe.title}</div>
             <div class="chip-wrap" style="margin-top:4px;">
               ${entry.matched.map(m => `<span class="badge badge-fresh">${m}</span>`).join('')}
-              ${entry.extraItems.map(x => `<span class="badge badge-need">+ Need: ${x}</span>`).join('')}
+              ${entry.extraItems.map(x => `<span class="badge badge-need">${formatMsg(tr.needBadge, { item: x })}</span>`).join('')}
             </div>
             ${buildMealMedHtml(entry.day, entry.slot)}
-            <p class="safety-note">✓ Matches ${allBlocked.length ? allBlocked.join(', ') + ' free' : 'allergy rules'}</p>
+            <p class="safety-note">${safetyText}</p>
             <div class="cooked-bar">
-              <label class="cooked-toggle"><input type="checkbox" ${isCooked ? 'checked' : ''} onchange="toggleCookedByKey('${entry.key}')" /><span>Cooked</span></label>
-              <span style="color:var(--muted);">${isCooked ? 'Pantry updated ✓' : 'Updates pantry when checked'}</span>
+              <label class="cooked-toggle"><input type="checkbox" ${isCooked ? 'checked' : ''} onchange="toggleCookedByKey('${entry.key}')" /><span>${tr.cookedLabel}</span></label>
+              <span style="color:var(--muted);">${isCooked ? tr.pantryUpdated : tr.updatesPantry}</span>
             </div>
           </div>`;
       }).join('');
@@ -1453,8 +2020,9 @@
       const nowCooked = !state.cookedMeals[key];
       state.cookedMeals[key] = nowCooked;
 
-      entry.matched.forEach(ingName => {
-        const pantryItem = state.pantry.find(p => p.name.toLowerCase() === ingName.toLowerCase());
+      const targets = [...(entry.matchedCanonical || []), ...(entry.matched || [])];
+      targets.forEach(ingName => {
+        const pantryItem = state.pantry.find(p => p.name.toLowerCase() === ingName.toLowerCase() || translateFoodName(p.name).toLowerCase() === ingName.toLowerCase());
         if (pantryItem) pantryItem.used = nowCooked;
       });
 
@@ -1469,7 +2037,7 @@
       const entry = state.activeDetailMeal; if (!entry) return;
       const tr = t();
       const r = entry.recipe, isCooked = Boolean(state.cookedMeals[entry.key]), isSaved = Boolean(state.savedMeals[r.id]), fb = state.feedback[r.id];
-      document.getElementById('detailSlotBadge').textContent = `${entry.slot.toUpperCase()} • ${entry.day.toUpperCase()}`;
+      document.getElementById('detailSlotBadge').textContent = `${formatSlotLabel(entry.slot).toUpperCase()} • ${formatDayLabel(entry.day).toUpperCase()}`;
       document.getElementById('detailTitle').textContent = r.title;
       document.getElementById('detailMeta').textContent = `⏱ ${r.prep} • 🔥 ${r.cook}`;
       document.getElementById('detailMedBox').innerHTML = buildMealMedHtml(entry.day, entry.slot);
@@ -1479,11 +2047,11 @@
       document.getElementById('btnDislike').className = `compact-feedback-btn ${fb === 'dislike' ? 'active-dislike' : ''}`;
       document.getElementById('detailIngredients').innerHTML = r.ingredients.map(ing => {
         const inPantry = entry.matched.includes(ing);
-        return `<div style="display:flex;justify-content:space-between;font-size:13px;"><span>${ing}</span><span class="badge ${inPantry ? 'badge-fresh' : 'badge-need'}">${inPantry ? 'In pantry' : 'Need'}</span></div>`;
+        return `<div style="display:flex;justify-content:space-between;font-size:13px;"><span>${ing}</span><span class="badge ${inPantry ? 'badge-fresh' : 'badge-need'}">${inPantry ? tr.inPantryBadge : tr.needIngBadge}</span></div>`;
       }).join('');
       document.getElementById('detailSteps').innerHTML = r.steps.map((s, idx) => `<div class="step-item"><span class="step-num">${idx + 1}</span><span>${s}</span></div>`).join('');
       document.getElementById('detailLangHint').textContent = `${tr.langCardLabel}: ${tr.langName}`;
-      const query = encodeURIComponent(`${r.title} recipe ${tr.langName}`);
+      const query = encodeURIComponent(`${r.title} ${tr.ingredientsHeading} ${tr.langName}`);
       document.getElementById('detailVideoLink').href = `https://www.youtube.com/results?search_query=${query}`;
       document.getElementById('detailRecipeLink').href = `https://www.google.com/search?q=${query}`;
     }
@@ -1496,7 +2064,6 @@
     setLanguage(state.lang);
     document.getElementById('modeStrictBtn').classList.toggle('active', state.generationMode === 'strict');
     document.getElementById('modeFlexibleBtn').classList.toggle('active', state.generationMode === 'flexible');
-    generateWeeklyMenu();
 
     const sessionNav = loadSessionNav();
     if (sessionNav && sessionNav.screen && sessionNav.screen !== 'welcome') showScreen(sessionNav.screen);
